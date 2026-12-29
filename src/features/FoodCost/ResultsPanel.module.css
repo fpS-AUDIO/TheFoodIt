@@ -1,24 +1,20 @@
-/* The same sheet of paper of the homepage: white in the dark theme too */
+/* It follows the theme, like the other cards of the site */
 .sheet {
   --side: 2.2rem;
   padding: var(--side);
-  color: #232a22;
-  background-color: #fff;
-  color-scheme: light;
+  color: var(--color-light--2);
+  background-color: var(--color-dark--1);
+  border: 0.1rem solid var(--color-dark--0);
   border-radius: 0.4rem;
   box-shadow: var(--box-shadow--standrd);
-}
-
-.sheet :focus-visible {
-  outline-color: #1b5fc1 !important;
 }
 
 .title {
   padding-bottom: 1.2rem;
   font-size: 2.6rem;
-  color: #0f150e;
+  color: var(--color-light--3);
   overflow-wrap: anywhere;
-  border-bottom: 0.3rem solid #0f150e;
+  border-bottom: 0.3rem solid var(--color-light--3);
 }
 
 .empty {
@@ -106,7 +102,7 @@
 .warning {
   margin-top: 1.4rem;
   font-weight: 500;
-  color: #b3261e;
+  color: var(--color-delete--1);
 }
 
 .target {
@@ -128,9 +124,9 @@
   padding: 0 3rem 0 1.2rem;
   font: inherit;
   text-align: right;
-  color: #0f150e;
-  background-color: #fff;
-  border: 0.1rem solid #7c877a;
+  color: var(--color-light--3);
+  background-color: var(--color-dark--2);
+  border: 0.1rem solid var(--color-control);
   border-radius: var(--border-radius--standard);
 }
 
@@ -138,7 +134,7 @@
   position: absolute;
   right: 1.1rem;
   line-height: 4.4rem;
-  color: #4a5548;
+  color: var(--color-light--1);
 }
 
 .price {
@@ -157,18 +153,18 @@
 .status {
   font-size: 1.4rem;
   line-height: 1.45;
-  color: #4a5548;
+  color: var(--color-light--1);
 }
 
 .shares {
   padding: 1.6rem 0;
-  border-top: 0.1rem solid #dce2da;
+  border-top: 0.1rem solid var(--color-dark--0);
 }
 
 .shares h3 {
   margin-bottom: 1rem;
   font-size: 2rem;
-  color: #0f150e;
+  color: var(--color-light--3);
 }
 
 .shares ul {
@@ -192,20 +188,20 @@
 .shareBar {
   grid-column: 1 / -1;
   height: 0.6rem;
-  background-color: #e9ede7;
+  background-color: var(--color-dark--0);
 }
 
 .shareBar span {
   display: block;
   height: 100%;
-  background-color: #2f6f1c;
+  background-color: var(--color-leaf);
 }
 
 .actions {
   display: grid;
   gap: 1rem;
   padding: 1.6rem 0;
-  border-bottom: 0.1rem solid #dce2da;
+  border-bottom: 0.1rem solid var(--color-dark--0);
 }
 
 .secondary {
@@ -214,15 +210,15 @@
   font: inherit;
   font-weight: 700;
   line-height: 1.2;
-  color: #2f6f1c;
+  color: var(--color-link);
   background: none;
-  border: 0.2rem solid #2f6f1c;
+  border: 0.2rem solid var(--color-link);
   border-radius: var(--border-radius--standard);
   cursor: pointer;
 }
 
 .secondary:hover {
-  background-color: #eef4ec;
+  background-color: var(--color-dark--0);
 }
 
 .status {

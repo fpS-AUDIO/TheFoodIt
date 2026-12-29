@@ -34,7 +34,7 @@
 
   --color-leaf: #6fbf52;
   --color-link: #93d67a;
-  --color-focus: #ffc93c;
+  --color-focus: #93d67a;
 
   --color-brand-lightest: #cfeec3;
   --color-brand-lighter: #93d67a;
@@ -65,7 +65,7 @@
 
   --color-leaf: #367d21;
   --color-link: #2f6f1c;
-  --color-focus: #1b5fc1;
+  --color-focus: #2f6f1c;
 
   --color-brand-lightest: #2f6f1c;
   --color-brand-lighter: #2f6f1c;
@@ -135,6 +135,14 @@ h1 {
 :focus-visible {
   outline: 0.3rem solid var(--color-focus) !important;
   outline-offset: 0.2rem;
+}
+
+/* on the fields it replaces the border, without a second frame around it */
+input:not([type="range"], [type="checkbox"], [type="radio"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-width: 0.2rem !important;
+  outline-offset: -0.1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -91,6 +91,11 @@
   box-shadow: 0 -0.6rem 1.6rem rgba(0, 0, 0, 0.18);
 }
 
+.bar:focus-visible {
+  outline-color: #1d1a08 !important;
+  outline-offset: -0.5rem;
+}
+
 .bar strong {
   display: block;
   font-size: 2rem;
@@ -151,6 +156,7 @@
     max-height: calc(100vh - 9.6rem);
     overflow-y: auto;
     scrollbar-width: thin;
+    scrollbar-color: var(--color-control) transparent;
     border-radius: 0.4rem;
   }
 
