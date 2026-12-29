@@ -1,5 +1,6 @@
 import styles from "./FoodCostIngredientRow.module.css";
 
+import NumberInput from "../../../components/NumberInput/NumberInput";
 import { unitPriceConversion } from "../../../pages/FoodCost/FoodCostHelper";
 
 function FoodCostIngredientRow({
@@ -13,8 +14,7 @@ function FoodCostIngredientRow({
 
   return (
     <div key={index} className={styles.ingredientRow}>
-      <input
-        type="number"
+      <NumberInput
         placeholder="Quantity"
         name="quantity"
         value={ingredient.quantity}
@@ -46,8 +46,7 @@ function FoodCostIngredientRow({
         className={`${styles.formInput} ${styles.thirdChild}`}
       />
 
-      <input
-        type="number"
+      <NumberInput
         placeholder="Price"
         name="price"
         value={ingredient.price}

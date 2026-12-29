@@ -28,6 +28,11 @@ function Settings() {
   }
 
   function handleDeleteLocalData() {
+    const isConfirmed = window.confirm(
+      "Delete all your saved data and preferences? This cannot be undone."
+    );
+    if (!isConfirmed) return;
+
     dispatch(deleteAllLocalData());
   }
 

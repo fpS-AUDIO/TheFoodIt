@@ -10,6 +10,7 @@ import {
 import { setUserKcalData } from "../../../store/slices/kcalCalculatorSlice";
 
 import Button from "../../../components/Button/Button";
+import NumberInput from "../../../components/NumberInput/NumberInput";
 
 function KcalCalculatorForm() {
   const dispatch = useDispatch();
@@ -55,9 +56,10 @@ function KcalCalculatorForm() {
 
     // guard clause check the data for zeros
     if (
-      Number(formData.weight) <= 0 ||
-      Number(formData.height) <= 0 ||
-      Number(formData.pal) <= 0
+      !(Number(formData.weight) > 0) ||
+      !(Number(formData.height) > 0) ||
+      !(Number(formData.age) > 0) ||
+      !(Number(formData.pal) > 0)
     ) {
       dispatch(setErrorMessage("Please enter the data above zero."));
       return;
@@ -159,10 +161,9 @@ function KcalCalculatorForm() {
 
         <div className={styles.formRow}>
           <label className={styles.formLabel}>Height</label>
-          <input
+          <NumberInput
             name="height"
             required
-            type="number"
             className={styles.formInput}
             placeholder="cm"
             value={formData.height}
@@ -172,10 +173,9 @@ function KcalCalculatorForm() {
 
         <div className={styles.formRow}>
           <label className={styles.formLabel}>Weight</label>
-          <input
+          <NumberInput
             name="weight"
             required
-            type="number"
             className={styles.formInput}
             placeholder="kg"
             value={formData.weight}
@@ -185,10 +185,9 @@ function KcalCalculatorForm() {
 
         <div className={styles.formRow}>
           <label className={styles.formLabel}>Age</label>
-          <input
+          <NumberInput
             name="age"
             required
-            type="number"
             className={styles.formInput}
             placeholder="years"
             value={formData.age}

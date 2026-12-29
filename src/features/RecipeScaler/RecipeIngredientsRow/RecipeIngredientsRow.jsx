@@ -1,5 +1,7 @@
 import styles from "./RecipeIngredientsRow.module.css";
 
+import NumberInput from "../../../components/NumberInput/NumberInput";
+
 function RecipeIngredientsRow({
   index,
   ingredient,
@@ -8,8 +10,7 @@ function RecipeIngredientsRow({
 }) {
   return (
     <div key={index} className={styles.ingredientRow}>
-      <input
-        type="number"
+      <NumberInput
         placeholder="Quantity"
         name="quantity"
         value={ingredient.quantity}

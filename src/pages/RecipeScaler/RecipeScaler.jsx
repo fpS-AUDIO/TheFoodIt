@@ -23,6 +23,7 @@ import {
 // general components
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 import Button from "../../components/Button/Button";
+import NumberInput from "../../components/NumberInput/NumberInput";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
 
 // feature components
@@ -191,8 +192,7 @@ function RecipeScaler() {
 
             <div className={styles.recipeHeader}>
               <label htmlFor="initialQuantityRecipe">Initial Portions №</label>
-              <input
-                type="number"
+              <NumberInput
                 id="initialQuantityRecipe"
                 name="initialQuantityPortions"
                 placeholder="4"
@@ -217,17 +217,16 @@ function RecipeScaler() {
 
             <div className={styles.recipeFooter}>
               <div className={styles.footerBtnBox}>
-                <Button type={"add"} onClick={addIngredient}>
+                <Button type={"add"} htmlType="button" onClick={addIngredient}>
                   Add ingredient
                 </Button>
-                <Button type={"delete"} onClick={removeLastIngredient}>
+                <Button type={"delete"} htmlType="button" onClick={removeLastIngredient}>
                   —
                 </Button>
               </div>
               <div className={styles.footerSubmitBtnBox}>
                 <label htmlFor="finalQuantityRecipe">Desired portions №</label>
-                <input
-                  type="number"
+                <NumberInput
                   id="finalQuantityRecipe"
                   name="desiredQuantityPortions"
                   placeholder="7"

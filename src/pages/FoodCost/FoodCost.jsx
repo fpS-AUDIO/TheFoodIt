@@ -24,6 +24,7 @@ import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 import Footer from "../../components/Footer/Footer";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
 import Button from "../../components/Button/Button";
+import NumberInput from "../../components/NumberInput/NumberInput";
 
 // feature components
 import FoodCostIngredientRow from "../../features/FoodCost/FoodCostIngredientRow/FoodCostIngredientRow";
@@ -186,8 +187,8 @@ function FoodCost() {
 
     // Check if sellingPrice and numPortionsIngredients are positive numbers greater than zero
     if (
-      parseFloat(localState.sellingPrice) <= 0 ||
-      parseFloat(localState.numPortionsIngredients) <= 0
+      !(Number(localState.sellingPrice) > 0) ||
+      !(Number(localState.numPortionsIngredients) > 0)
     ) {
       return "Selling price and servings must be positive numbers greater than zero.";
     }
@@ -203,8 +204,8 @@ function FoodCost() {
         return "Please fill out all the required fields for each ingredient.";
       }
       if (
-        parseFloat(ingredient.quantity) <= 0 ||
-        parseFloat(ingredient.price) <= 0
+        !(Number(ingredient.quantity) > 0) ||
+        !(Number(ingredient.price) > 0)
       ) {
         return "Quantity and price for each ingredient must be positive numbers greater than zero.";
       }
@@ -333,10 +334,9 @@ function FoodCost() {
                 <label htmlFor="sellingPrice" className={styles.label}>
                   Selling Price:
                 </label>
-                <input
+                <NumberInput
                   id="sellingPrice"
                   name="sellingPrice"
-                  type="number"
                   required
                   placeholder="12"
                   className={styles.inputNumber}
@@ -353,10 +353,9 @@ function FoodCost() {
                 >
                   Ingredients for:
                 </label>
-                <input
+                <NumberInput
                   id="numPortionsIngredients"
                   name="numPortionsIngredients"
-                  type="number"
                   required
                   placeholder="8"
                   className={styles.inputNumber}
@@ -380,10 +379,10 @@ function FoodCost() {
             </div>
             <div className={styles.contentFooter}>
               <div className={styles.footerBtnBox}>
-                <Button type={"add"} onClick={handleAddIngredient}>
+                <Button type={"add"} htmlType="button" onClick={handleAddIngredient}>
                   + Add ingredient
                 </Button>
-                <Button type={"delete"} onClick={handleRemoveIngredient}>
+                <Button type={"delete"} htmlType="button" onClick={handleRemoveIngredient}>
                   —
                 </Button>
               </div>

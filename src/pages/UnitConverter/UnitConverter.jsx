@@ -13,6 +13,7 @@ import {
 // general components
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 import Button from "../../components/Button/Button";
+import NumberInput from "../../components/NumberInput/NumberInput";
 // import Advertisement01 from "../../components/Advertisement01/Advertisement01";
 
 const kitchenUnits = [
@@ -33,6 +34,9 @@ const kitchenUnits = [
   "F", // Fahrenheit
 ];
 
+// temperatures are the only units that can be zero or negative
+const temperatureUnits = ["C", "F"];
+
 function UnitConverter() {
   // local state
   const [value, setValue] = useState("");
@@ -40,6 +44,8 @@ function UnitConverter() {
   const [toUnit, setToUnit] = useState("");
   const [result, setResult] = useState(null);
   const [possibleUnits, setPossibleUnits] = useState([]);
+
+  const isTemperature = temperatureUnits.includes(fromUnit);
 
   // global state
   const dispatch = useDispatch();
@@ -77,7 +83,10 @@ function UnitConverter() {
     }
 
     try {
-      if (Number(value) <= 0) throw new Error("Please insert a positive value");
+      if (Number.isNaN(Number(value)))
+        throw new Error("Please insert a valid number");
+      if (!isTemperature && Number(value) <= 0)
+        throw new Error("Please insert a positive value");
       const convertedValue = convert(Number(value)).from(fromUnit).to(toUnit);
       setResult(convertedValue);
     } catch (err) {
@@ -121,9 +130,9 @@ function UnitConverter() {
           <label className={styles.label} htmlFor="initialValue">
             Value:
           </label>
-          <input
-            type="number"
+          <NumberInput
             id="initialValue"
+            allowNegative={!fromUnit || isTemperature}
             name="initialValueNum"
             placeholder="e.g. 4"
             required
