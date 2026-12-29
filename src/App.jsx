@@ -19,6 +19,7 @@ const RecipeScaler = lazy(() => import("./pages/RecipeScaler/RecipeScaler"));
 const UnitConverter = lazy(() => import("./pages/UnitConverter/UnitConverter"));
 const About = lazy(() => import("./pages/About/About"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy/PrivacyPolicy"));
+const Terms = lazy(() => import("./pages/Terms/Terms"));
 const PageNotFound = lazy(() => import("./pages/PageNotFound/PageNotFound"));
 
 // CUSTOM COMPONENTS
@@ -55,6 +56,10 @@ const router = createBrowserRouter([
           {
             element: <PrivacyPolicy />,
             path: "/privacypolicy",
+          },
+          {
+            element: <Terms />,
+            path: "/terms",
           },
           {
             element: <FoodCost />,

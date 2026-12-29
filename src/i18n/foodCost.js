@@ -206,6 +206,14 @@ const it = {
         "Se scrivi l'aliquota nel campo \"IVA compresa nel prezzo\", lo strumento la toglie dal prezzo di vendita. In quel caso scrivi senza IVA anche i prezzi degli ingredienti, che lo strumento usa così come sono. Per sapere quali aliquote e quale criterio valgono per la tua attività, chiedi al tuo commercialista.",
     },
     {
+      question: "Basta questa scheda per informare i clienti sugli allergeni?",
+      answer:
+        "No, è un promemoria per la cucina. Il sito non riconosce gli allergeni e non considera le contaminazioni: li segni tu dopo aver controllato etichette e fornitori.",
+      question2: "Che cosa chiede la legge italiana?",
+      answer2:
+        "In breve, nei locali l'informazione va data prima di servire il piatto, su menu, registro, cartello o sistema digitale ben visibile. Se è digitale o data a voce dal personale, deve esserci anche una documentazione scritta facile da consultare (art. 19 del D.Lgs. 231/2017). Per il tuo locale chiedi conferma al consulente HACCP o alla ASL.",
+    },
+    {
       question: "Dove finiscono le mie schede?",
       answer:
         "Restano nella memoria di questo browser, sul tuo dispositivo. Non vengono inviate a TheFoodIt o ad altri. Chi usa lo stesso browser può vederle.",

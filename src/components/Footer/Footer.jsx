@@ -27,6 +27,7 @@ function Footer() {
           <ul>
             <li><Link to="/about">{t.nav.about}</Link></li>
             <li><Link to="/privacypolicy">{t.footer.privacy}</Link></li>
+            <li><Link to="/terms">{t.footer.terms}</Link></li>
             <li><Link to="/settings">{t.nav.settings}</Link></li>
             <li><a href="/third-party-licenses.txt">{t.footer.licenses}</a></li>
           </ul>

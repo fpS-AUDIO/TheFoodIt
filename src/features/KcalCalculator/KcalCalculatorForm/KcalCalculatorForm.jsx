@@ -248,6 +248,8 @@ function KcalCalculatorForm() {
           </select>
         </div>
 
+        <p className={styles.notFor}>{t.form.notFor}</p>
+
         <div className={styles.btnContainer}>
           <Button type={"submit"}>{t.form.submit}</Button>
         </div>

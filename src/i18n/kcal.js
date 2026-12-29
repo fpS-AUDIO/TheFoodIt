@@ -37,6 +37,8 @@ const it = {
     activity: "Livello di attività fisica",
     goal: "Obiettivo",
     choose: "Scegli un'opzione",
+    notFor:
+      "Non usare questo strumento in gravidanza o allattamento, se hai o pensi di avere un disturbo alimentare, o se hai una malattia che influisce su peso o alimentazione. Chiedi a un medico.",
     submit: "Calcola",
   },
 
@@ -52,18 +54,21 @@ const it = {
     multiplier: "Moltiplicatore attività",
     goal: "Obiettivo",
     weightNotice:
-      "Per l'obiettivo \"Perdere peso\" sono state tolte 500 kcal al giorno dal TDEE. Per un piano adatto a te rivolgiti a un medico o a un dietista.",
+      "Per l'obiettivo \"Perdere peso\" lo strumento toglie fino a 500 kcal al giorno, senza scendere sotto il metabolismo basale stimato. È un calcolo generale, non una dieta: prima di ridurre le calorie parla con un medico o un dietista.",
+    underweightNotice:
+      "Il BMI stimato è sotto 18,5, cioè nella fascia del sottopeso. Per questo lo strumento non calcola una riduzione delle calorie. Parla con un medico prima di cambiare alimentazione.",
     kcal: "Stima delle calorie",
     bmi: "Indice di massa corporea (BMI)",
     bmr: "Metabolismo basale (BMR)",
     tdee: "Fabbisogno giornaliero (TDEE)",
-    tdeeWithTef: "TDEE con TEF (+10%)",
+    goalKcal: "Stima per il tuo obiettivo",
     macros: "Macronutrienti al giorno",
     carbs: "Carboidrati",
     proteins: "Proteine",
     fats: "Grassi",
-    calculating: "Calcolo in corso...",
     pdf: "Scarica il PDF",
+    delete: "Cancella questi dati",
+    deleteConfirm: "Vuoi cancellare i dati del calcolo calorie da questo browser?",
   },
 
   pdf: {
@@ -72,7 +77,7 @@ const it = {
   },
 
   disclaimer:
-    "I valori di BMI, BMR e TDEE e la ripartizione di carboidrati, proteine e grassi sono stime generali, non un consiglio medico né una dieta. Ogni persona è diversa e i risultati non sono garantiti. Prima di cambiare alimentazione, soprattutto per perdere peso, parla con un medico o un dietista.",
+    "I valori di BMI, BMR e TDEE e la ripartizione di carboidrati, proteine e grassi sono stime generali, non un consiglio medico né una dieta, e non servono a diagnosticare o curare malattie. Ogni persona è diversa e i risultati non sono garantiti. Prima di cambiare alimentazione, soprattutto per perdere peso, parla con un medico o un dietista.",
 
   faq: [
     {
@@ -96,7 +101,7 @@ const it = {
         "Il TEF, o effetto termico del cibo, è l'energia che il corpo spende per digerire, assorbire e utilizzare i nutrienti. Le proteine hanno l'effetto più alto, seguite da carboidrati e grassi.",
       question2: "Come si stima?",
       answer2:
-        "Si usa una percentuale delle calorie assunte. Valori indicativi:\nProteine: 20-30%\nCarboidrati: 5-10%\nGrassi: 0-3%\nQuesto strumento usa un valore medio del 10%.",
+        "Si usa una percentuale delle calorie assunte. Valori indicativi:\nProteine: 20-30%\nCarboidrati: 5-10%\nGrassi: 0-3%\nQuesto strumento non lo aggiunge a parte: è già compreso nel fabbisogno giornaliero (TDEE).",
     },
     {
       question: "Che cos'è il TDEE?",
@@ -109,7 +114,7 @@ const it = {
     {
       question: "Come vengono divisi i macronutrienti?",
       answer:
-        "I macronutrienti sono carboidrati, proteine e grassi. Lo strumento divide le calorie stimate (TDEE con TEF) tra i tre, in base all'obiettivo che scegli.",
+        "I macronutrienti sono carboidrati, proteine e grassi. Lo strumento divide le calorie stimate tra i tre, in base all'obiettivo che scegli.",
       question2: "Quali percentuali usa lo strumento?",
       answer2:
         "Perdere peso: 40% carboidrati, 35% proteine, 25% grassi\nAumentare la massa muscolare: 50% carboidrati, 30% proteine, 20% grassi\nMantenere il peso: 50% carboidrati, 20% proteine, 30% grassi\nSono indicazioni generali: le esigenze cambiano da persona a persona.",

@@ -1,6 +1,8 @@
 // ----- HELPER FUNCTIONS TO CALUCLATE NUTRITION STATS -----
 
-// function to calculate BMR
+const UNDERWEIGHT_BMI = 18.5;
+
+// function to calculate BMI
 export function calculateBMI(dataStats) {
   // FORMULA to Calculate Body Mass Index:
   // BMI = weight / (height * height)
@@ -33,23 +35,40 @@ export function calculateBMR(dataStats) {
   return Math.round(correctBMR);
 }
 
-export function calculateTDEE(bmr, pal, goal) {
-  // Calculate TDEE
-  let tdee = bmr * pal;
+// PAL = total daily energy / BMR (FAO/WHO/UNU 2001), so the result already
+// includes the energy used for digestion (TEF): nothing is added for it.
+export function calculateTDEE(bmr, pal) {
+  return bmr * pal;
+}
 
-  // Adjust TDEE for weight loss
-  if (goal === "weight") {
-    tdee -= 500; // Suggest a moderate deficit
-  }
+// Calories for the chosen goal. The reduction is a general estimate: it never goes
+// below the BMR and is not applied to people who are already underweight.
+export function calculateGoalKcal(tdee, bmr, bmi, goal) {
+  if (goal !== "weight" || bmi < UNDERWEIGHT_BMI) return tdee;
+  return Math.max(tdee - 500, bmr);
+}
 
-  // Calculate TDEE with estimated +10% TEF
-  const tdeeWithTEF = tdee * 1.1;
-
-  return { tdee, tdeeWithTEF };
+export function calculateStats(data) {
+  const bmi = calculateBMI(data);
+  const bmr = calculateBMR(data);
+  const tdee = calculateTDEE(bmr, data.pal);
+  const isUnderweight = bmi < UNDERWEIGHT_BMI;
+  const goalKcal = calculateGoalKcal(tdee, bmr, bmi, data.goal);
+  // without a reduction the split is the one for keeping the weight
+  const goal =
+    data.goal === "weight" && isUnderweight ? "maintenance" : data.goal;
+  return {
+    bmi,
+    bmr,
+    tdee,
+    goalKcal,
+    isUnderweight,
+    macros: calculateMacronutrientDistribution({ goal }, goalKcal),
+  };
 }
 
 // function to calculate Macronutrient Distribution
-export function calculateMacronutrientDistribution(data, tdeeWithTEF) {
+export function calculateMacronutrientDistribution(data, kcal) {
   // Default percentages
   let carbsPercentage;
   let proteinPercentage;
@@ -71,9 +90,9 @@ export function calculateMacronutrientDistribution(data, tdeeWithTEF) {
   }
 
   // Calculate actual grams of macronutrients
-  const carbsGrams = (tdeeWithTEF * carbsPercentage) / 4;
-  const proteinGrams = (tdeeWithTEF * proteinPercentage) / 4;
-  const fatGrams = (tdeeWithTEF * fatPercentage) / 9;
+  const carbsGrams = (kcal * carbsPercentage) / 4;
+  const proteinGrams = (kcal * proteinPercentage) / 4;
+  const fatGrams = (kcal * fatPercentage) / 9;
 
   // Return the calculated distribution
   return {

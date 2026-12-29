@@ -54,6 +54,13 @@ export const pages = [
     description:
       "Che cosa salva TheFoodIt nel tuo browser, quali dati tecnici riceve l'hosting e come cancellare i tuoi dati. Nessun cookie pubblicitario o di tracciamento.",
   },
+  {
+    path: "/terms",
+    lang: "it",
+    title: "Note legali e condizioni d'uso | TheFoodIt",
+    description:
+      "Condizioni d'uso degli strumenti gratuiti di TheFoodIt: limiti dei calcoli, allergeni, salute, diritti d'autore, licenze e segnalazioni.",
+  },
 ];
 
 // Pages that search engines should not list

@@ -162,3 +162,10 @@
     outline-offset: -0.2rem;
   }
 }
+
+.notFor {
+  margin-bottom: 1.2rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--color-light--1);
+}

@@ -1,4 +1,5 @@
 import { pick } from "./language";
+import { contactIt } from "./contacts";
 
 // Links are written as [text](address). "list" is shown as a bullet list.
 // When the site changes the way it handles data, update the text and the date.
@@ -12,7 +13,7 @@ const it = {
           list: [
             "Quello che scrivi negli strumenti resta nel tuo browser.",
             "Io non lo ricevo, non lo vedo e non lo vendo.",
-            "Non ci sono account, pubblicità, statistiche sulle visite o profilazione.",
+            "Non ci sono account, pubblicità, statistiche sulle visite, profilazione o decisioni automatizzate.",
           ],
         },
       ],
@@ -36,13 +37,18 @@ const it = {
           ],
         },
         "Ricalcolo porzioni e Convertitore non salvano quello che scrivi. I PDF e i file di backup vengono creati sul tuo dispositivo: decidi tu dove conservarli e a chi darli. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
+        "Questa memoria serve solo a darti le funzioni che chiedi. Per questo uso tecnico la legge italiana richiede di informarti, ma non il tuo consenso (art. 122 del Codice privacy).",
+        "Peso, altezza ed età possono dire qualcosa sulla tua salute. Se usi un dispositivo condiviso, cancellali quando hai finito con il pulsante \"Cancella questi dati\" nei risultati. Fai attenzione anche a chi dai il PDF.",
         "Questi dati non vengono inviati a me né ad altre aziende. Restano nel tuo browser finché non li cancelli. Chi usa lo stesso dispositivo e lo stesso browser potrebbe vederli.",
       ],
     },
     {
       title: "Hosting e dati tecnici",
       blocks: [
-        "Il sito è ospitato da [Netlify](https://www.netlify.com/privacy/). Come ogni servizio di hosting, riceve i dati tecnici necessari per mostrarti le pagine e proteggerle, come indirizzo IP, tipo di browser e orario della richiesta. La base giuridica è il legittimo interesse a offrire un sito funzionante e sicuro. Netlify ha sede negli Stati Uniti, quindi questi dati possono essere trattati fuori dallo Spazio economico europeo. Nella sua pagina sulla privacy trovi i dettagli su tempi di conservazione e garanzie.",
+        "Il sito è ospitato da [Netlify, Inc.](https://www.netlify.com/privacy/), 101 2nd Street, San Francisco, CA 94105, Stati Uniti. Per mostrarti le pagine e proteggerle, Netlify tratta per mio conto, come responsabile del trattamento, alcuni dati tecnici: indirizzo IP, tipo di browser e dispositivo, pagina richiesta e orario.",
+        "La base giuridica è il legittimo interesse a offrire un sito funzionante e sicuro (art. 6, par. 1, lett. f del GDPR). Non uso questi dati per riconoscerti o seguirti. Senza questi dati tecnici il sito non può esserti mostrato.",
+        "I dati possono essere trattati negli Stati Uniti. Netlify dichiara di aderire al Data Privacy Framework tra UE e Stati Uniti e usa le clausole contrattuali standard della Commissione europea. Trovi le garanzie nel suo [accordo sul trattamento dei dati](https://www.netlify.com/pdf/netlify-dpa.pdf).",
+        "I registri tecnici vengono cancellati secondo i tempi interni di Netlify. I suoi documenti pubblici che ho consultato non indicano una durata precisa. Io non ne tengo copie.",
       ],
     },
     {
@@ -60,7 +66,8 @@ const it = {
     {
       title: "Se mi scrivi",
       blocks: [
-        "Se mi contatti, uso il tuo messaggio e il tuo nome di contatto solo per risponderti. Anche il servizio che scegli per scrivermi tratta i tuoi dati, secondo la propria informativa.",
+        "Scrivermi è facoltativo. Se lo fai, uso il messaggio e il tuo nome di contatto solo per risponderti. La base giuridica è il legittimo interesse a rispondere a chi mi scrive.",
+        "Conservo i messaggi per il tempo necessario a gestire la richiesta, salvo che servano più a lungo per un obbligo di legge o per difendere un diritto. Puoi chiedermi di cancellarli. Non mandarmi dati sulla salute o altri dati delicati. Anche il servizio che scegli per scrivermi tratta i tuoi dati, secondo la propria informativa.",
       ],
     },
     {
@@ -70,6 +77,8 @@ const it = {
           list: [
             "Puoi cancellare in qualsiasi momento tutti i dati salvati dagli strumenti, dalla pagina [Impostazioni](/settings) o dalle impostazioni del browser.",
             "Il GDPR ti permette di chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati personali e di opporti al loro trattamento. I dati inseriti negli strumenti non arrivano a me, quindi non posso vederli né recuperarli.",
+            "Per i dati trattati in base al legittimo interesse puoi opporti in qualsiasi momento, per motivi legati alla tua situazione.",
+            "Per usare questi diritti scrivimi: ti rispondo entro un mese, come prevede il GDPR.",
             "Puoi presentare un reclamo all'autorità di controllo. In Italia è il [Garante per la protezione dei dati personali](https://www.garanteprivacy.it/).",
           ],
         },
@@ -90,12 +99,13 @@ const it = {
     {
       title: "Contatti",
       blocks: [
-        "Per qualsiasi domanda su questa pagina o sui tuoi dati, scrivimi su [Telegram](https://t.me/MrAlex_OFF) o [Instagram](https://www.instagram.com/mr.alex_i/).",
+        `Per qualsiasi domanda su questa pagina o sui tuoi dati, ${contactIt}.`,
       ],
     },
     {
       title: "Modifiche a questa pagina",
       blocks: [
+        "Per le regole d'uso degli strumenti leggi le [Note legali](/terms).",
         "Se cambia il modo in cui il sito tratta i dati, aggiornerò questa pagina e la data qui sotto.",
         "Ultimo aggiornamento: 30 dicembre 2026",
       ],

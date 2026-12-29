@@ -1,0 +1,101 @@
+import { pick } from "./language";
+import { contactIt } from "./contacts";
+
+// Links are written as [text](address). "list" is shown as a bullet list.
+const it = {
+  title: "Note legali e condizioni d'uso",
+  sections: [
+    {
+      title: "In breve",
+      blocks: [
+        {
+          list: [
+            "Gli strumenti sono gratuiti, senza registrazione e senza pubblicità.",
+            "I risultati sono stime: controllali prima di usarli.",
+            "Il sito non sostituisce il commercialista, il medico, il dietista o chi segue la sicurezza alimentare del tuo locale.",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Chi gestisce il sito",
+      blocks: [
+        "TheFoodIt è un progetto personale di Alexander Ivanov. Oggi il sito non vende prodotti o servizi e non contiene pubblicità.",
+      ],
+    },
+    {
+      title: "Food cost, prezzi e IVA",
+      blocks: [
+        "I calcoli dipendono dai dati che inserisci e considerano solo gli ingredienti. Non comprendono personale, energia, affitto, imposte e altre spese. Non sono una consulenza fiscale, contabile o finanziaria. Per aliquote IVA e adempimenti rivolgiti al tuo commercialista. I prezzi degli esempi sono indicativi.",
+      ],
+    },
+    {
+      title: "Allergeni e sicurezza alimentare",
+      blocks: [
+        "Il sito non riconosce gli allergeni dagli ingredienti: nella scheda compaiono solo quelli che segni tu. Se non ne segni nessuno, non significa che il piatto ne sia privo.",
+        "La scheda è un promemoria interno. Non sostituisce le informazioni che un'attività deve dare ai clienti, il controllo delle etichette, il piano di autocontrollo HACCP o le regole di igiene. Chi prepara e serve il cibo resta responsabile di queste informazioni. Se hai un'allergia, chiedi sempre al locale e non basarti su una scheda creata qui.",
+      ],
+    },
+    {
+      title: "Calorie e salute",
+      blocks: [
+        "Il Calcolo calorie è solo per adulti e dà stime generali a scopo informativo. Non serve a diagnosticare, prevenire, controllare o curare malattie e non fornisce diete personalizzate.",
+        "Non usarlo in gravidanza o allattamento, se hai o pensi di avere un disturbo alimentare, o se hai una malattia o una condizione che influisce su peso, altezza o alimentazione. In questi casi, e prima di cambiare alimentazione, parla con un medico o un dietista.",
+      ],
+    },
+    {
+      title: "Responsabilità",
+      blocks: [
+        "Curo il sito con attenzione, ma può contenere errori, cambiare o non essere disponibile. Non posso garantire che i risultati siano sempre esatti o adatti al tuo caso.",
+        "Nei limiti permessi dalla legge, non rispondo dei danni causati da dati inseriti in modo sbagliato, da risultati usati senza controllarli o dalla perdita delle schede salvate nel tuo browser. Per non perderle, esporta un backup.",
+        "Niente in questa pagina esclude o limita la responsabilità per dolo o colpa grave, per danni alla persona o in altri casi in cui la legge non lo permette. Restano validi tutti i diritti che la legge riconosce ai consumatori.",
+      ],
+    },
+    {
+      title: "Le tue schede",
+      blocks: [
+        "Le ricette e i testi che scrivi restano tuoi. Non li ricevo e non li uso. Inserisci solo contenuti che hai il diritto di usare, soprattutto se poi distribuisci i PDF.",
+      ],
+    },
+    {
+      title: "Diritti d'autore e licenze",
+      blocks: [
+        "Il codice è pubblicato su [GitHub](https://github.com/fpS-AUDIO/TheFoodIt) con la licenza Apache 2.0, che stabilisce che cosa puoi farne. Quella licenza non dà il diritto di usare il nome o il logo TheFoodIt, salvo per indicare l'origine del codice. Per tutto ciò che non è coperto da quella o da altre licenze, i diritti restano riservati.",
+        "Il video della pagina iniziale è di [cottonbro studio](https://www.pexels.com/@cottonbro), da Pexels, usato secondo la [licenza Pexels](https://www.pexels.com/license/). Programmi, icone e caratteri di altri autori mantengono le proprie [licenze](/third-party-licenses.txt). Gli altri nomi e marchi appartengono ai rispettivi proprietari.",
+      ],
+    },
+    {
+      title: "Segnalazioni",
+      blocks: [
+        `Se pensi che un contenuto violi i tuoi diritti, sia sbagliato o sia difficile da usare per motivi di accessibilità, ${contactIt}. Indica la pagina e il motivo: controllerò e, se la segnalazione è fondata, correggerò o toglierò il contenuto.`,
+      ],
+    },
+    {
+      title: "Collegamenti ad altri siti",
+      blocks: [
+        "Alcuni collegamenti portano a siti che non gestisco. Per i loro contenuti e servizi valgono le loro regole.",
+      ],
+    },
+    {
+      title: "Uso dell'intelligenza artificiale",
+      blocks: [
+        "Una parte del codice e dei testi è stata creata con l'aiuto di strumenti di AI. I risultati degli strumenti non sono generati dall'AI: vengono da formule fisse.",
+      ],
+    },
+    {
+      title: "Legge applicabile",
+      blocks: [
+        "Si applica la legge italiana. Se sei un consumatore, restano valide le tutele obbligatorie del Paese in cui vivi e puoi rivolgerti al giudice previsto dalla legge per i consumatori.",
+      ],
+    },
+    {
+      title: "Modifiche a questa pagina",
+      blocks: [
+        "Se il sito cambia, aggiornerò questa pagina e la data qui sotto. Per i dati personali leggi [Privacy e cookie](/privacypolicy).",
+        "Ultimo aggiornamento: 30 dicembre 2026",
+      ],
+    },
+  ],
+};
+
+export default pick({ it });

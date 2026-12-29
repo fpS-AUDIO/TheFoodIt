@@ -1,15 +1,10 @@
 import styles from "./KcalStats.module.css";
 
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { deleteUserKcalData } from "../../../store/slices/kcalCalculatorSlice";
 
 
-import {
-  calculateBMI,
-  calculateBMR,
-  calculateTDEE,
-  calculateMacronutrientDistribution,
-} from "./calculateHelpers";
+import { calculateStats } from "./calculateHelpers";
 
 import Button from "../../../components/Button/Button";
 import t from "../../../i18n/kcal";
@@ -18,50 +13,14 @@ import { formatNumber } from "../../../i18n";
 function KcalStats() {
   const kcalCalculator = useSelector((store) => store.kcalCalculator);
 
-  // calculating local state with helper function basing on global state
-  const [statsResults, setStatsResults] = useState({
-    bmi: null,
-    bmr: null,
-    tdee: null,
-    tdeeWithTEF: null,
-    macronutrientsDistribution: {
-      carbs: null,
-      proteins: null,
-      fats: null,
-    },
-  });
+  const dispatch = useDispatch();
+  const statsResults = kcalCalculator.isUserKcalFormDataLoaded
+    ? calculateStats(kcalCalculator.userKcalFormData)
+    : null;
 
-  // effect to calculate the statsResults
-  useEffect(() => {
-    function updateStats(dataStats) {
-      const bmi = calculateBMI(dataStats);
-      const bmr = calculateBMR(dataStats);
-      const { tdee, tdeeWithTEF } = calculateTDEE(
-        bmr,
-        dataStats.pal,
-        dataStats.goal
-      );
-      const macronutrientDistribution = calculateMacronutrientDistribution(
-        dataStats,
-        tdeeWithTEF
-      );
-
-      setStatsResults({
-        bmi,
-        bmr,
-        tdee,
-        tdeeWithTEF,
-        macronutrientsDistribution: macronutrientDistribution,
-      });
-    }
-
-    if (kcalCalculator.isUserKcalFormDataLoaded) {
-      updateStats(kcalCalculator.userKcalFormData);
-    }
-  }, [
-    kcalCalculator.isUserKcalFormDataLoaded,
-    kcalCalculator.userKcalFormData,
-  ]);
+  function handleDelete() {
+    if (window.confirm(t.results.deleteConfirm)) dispatch(deleteUserKcalData());
+  }
 
   // path to logo file
   const logoPath = `${import.meta.env.VITE_PUBLIC_URL}TheFoodIt-logo.png`;
@@ -121,7 +80,9 @@ function KcalStats() {
         {kcalCalculator.userKcalFormData.goal === "weight" && (
           <div className={styles.notice}>
             <p>
-              {t.results.weightNotice}
+              {statsResults.isUnderweight
+                ? t.results.underweightNotice
+                : t.results.weightNotice}
             </p>
           </div>
         )}
@@ -132,61 +93,57 @@ function KcalStats() {
           <div className={styles.statsRow}>
             <p className={styles.label}>{t.results.bmi}: </p>
             <p>
-              {statsResults.bmi !== null
-                ? formatNumber(statsResults.bmi)
-                : t.results.calculating}
+              {formatNumber(statsResults.bmi)}
             </p>
           </div>
 
           <div className={styles.statsRow}>
             <p className={styles.label}>{t.results.bmr}: </p>
             <p>
-              {statsResults.bmr !== null
-                ? `${formatNumber(statsResults.bmr, 0)} kcal`
-                : t.results.calculating}
+              {formatNumber(statsResults.bmr, 0)} kcal
             </p>
           </div>
 
           <div className={styles.statsRow}>
             <p className={styles.label}>{t.results.tdee}: </p>
             <p>
-              {statsResults.tdee !== null
-                ? `${formatNumber(statsResults.tdee, 0)} kcal`
-                : t.results.calculating}
+              {formatNumber(statsResults.tdee, 0)} kcal
             </p>
           </div>
 
-          <div className={styles.statsRow}>
-            <p className={styles.label}>{t.results.tdeeWithTef}: </p>
-            <p>
-              {statsResults.tdeeWithTEF !== null
-                ? `${formatNumber(statsResults.tdeeWithTEF, 0)} kcal`
-                : t.results.calculating}
-            </p>
-          </div>
+          {kcalCalculator.userKcalFormData.goal === "weight" &&
+            !statsResults.isUnderweight && (
+              <div className={styles.statsRow}>
+                <p className={styles.label}>{t.results.goalKcal}: </p>
+                <p>{formatNumber(statsResults.goalKcal, 0)} kcal</p>
+              </div>
+            )}
         </div>
 
         <h2 className={styles.subTitle}>{t.results.macros}</h2>
         <div className={styles.subContainer}>
           <div className={styles.statsRow}>
             <p className={styles.label}>{t.results.carbs}: </p>
-            <p>{statsResults.macronutrientsDistribution.carbs} g</p>
+            <p>{statsResults.macros.carbs} g</p>
           </div>
 
           <div className={styles.statsRow}>
             <p className={styles.label}>{t.results.proteins}: </p>
-            <p>{statsResults.macronutrientsDistribution.proteins} g</p>
+            <p>{statsResults.macros.proteins} g</p>
           </div>
 
           <div className={styles.statsRow}>
             <p className={styles.label}>{t.results.fats}: </p>
-            <p>{statsResults.macronutrientsDistribution.fats} g</p>
+            <p>{statsResults.macros.fats} g</p>
           </div>
         </div>
 
         <div className={styles.btnBox}>
           <Button onClick={handleGeneratePDF} type="cta">
             {t.results.pdf}
+          </Button>
+          <Button onClick={handleDelete} type="deleteLarge">
+            {t.results.delete}
           </Button>
         </div>
       </div>

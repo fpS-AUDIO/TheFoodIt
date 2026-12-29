@@ -85,12 +85,14 @@ export function generatePDF(userKcalFormData, statsResults, logoPath) {
     currentY += 10;
     doc.text(`${t.results.tdee}: ${formatNumber(statsResults.tdee, 0)} kcal`, margin, currentY);
     currentY += 10;
-    doc.text(
-      `${t.results.tdeeWithTef}: ${formatNumber(statsResults.tdeeWithTEF, 0)} kcal`,
-      margin,
-      currentY
-    );
-    currentY += 10;
+    if (userKcalFormData.goal === "weight" && !statsResults.isUnderweight) {
+      doc.text(
+        `${t.results.goalKcal}: ${formatNumber(statsResults.goalKcal, 0)} kcal`,
+        margin,
+        currentY
+      );
+      currentY += 10;
+    }
 
     // Draw a line before macronutrient distribution section
     doc.line(margin, currentY, margin + lineWidth, currentY);
@@ -106,23 +108,31 @@ export function generatePDF(userKcalFormData, statsResults, logoPath) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     doc.text(
-      `${t.results.carbs}: ${statsResults.macronutrientsDistribution.carbs} g`,
+      `${t.results.carbs}: ${statsResults.macros.carbs} g`,
       margin,
       currentY
     );
     currentY += 10;
     doc.text(
-      `${t.results.proteins}: ${statsResults.macronutrientsDistribution.proteins} g`,
+      `${t.results.proteins}: ${statsResults.macros.proteins} g`,
       margin,
       currentY
     );
     currentY += 10;
     doc.text(
-      `${t.results.fats}: ${statsResults.macronutrientsDistribution.fats} g`,
+      `${t.results.fats}: ${statsResults.macros.fats} g`,
       margin,
       currentY
     );
     currentY += 10;
+
+    // Warnings: who reads the PDF may not have seen the page
+    doc.setFontSize(9);
+    const warning =
+      userKcalFormData.goal === "weight" && statsResults.isUnderweight
+        ? `${t.results.underweightNotice} ${t.disclaimer}`
+        : t.disclaimer;
+    doc.text(doc.splitTextToSize(warning, lineWidth), margin, currentY);
 
     // Add footer
     addFooter();

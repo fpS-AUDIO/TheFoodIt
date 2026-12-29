@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { setStorageItem, getStorageItem } from "../storageHelpers";
+import { setStorageItem, getStorageItem, removeStorageItem } from "../storageHelpers";
 import t from "../../i18n";
 import { setErrorMessage } from "./appLayoutSlice"; // Import the error handling action from appWrapperSlice
 
@@ -26,19 +26,29 @@ export const setUserKcalData = createAsyncThunk(
   }
 );
 
+const emptyFormData = {
+  gender: "",
+  height: "",
+  weight: "",
+  age: "",
+  pal: "",
+  goal: "",
+};
+
+// The data talk about the body: the user can delete them without losing the rest
+export const deleteUserKcalData = createAsyncThunk(
+  "kcalCalculator/deleteUserKcalData",
+  async (_, { dispatch }) => {
+    removeStorageItem("TheFoodItUserKcalData", dispatch);
+  }
+);
+
 // Initial state for the kcal calculator slice
 const initialState = {
   isUserKcalFormDataLoaded: getBooleanValue(
     getStorageItem("TheFoodItUserKcalData")
   ), // Check if the kcal data is loaded from storage
-  userKcalFormData: getStorageItem("TheFoodItUserKcalData") || {
-    gender: "",
-    height: "",
-    weight: "",
-    age: "",
-    pal: "",
-    goal: "",
-  }, // Default user kcal data
+  userKcalFormData: getStorageItem("TheFoodItUserKcalData") || emptyFormData, // Default user kcal data
 };
 
 // Create a slice for kcal calculator state management
@@ -51,6 +61,10 @@ const kcalCalculatorSlice = createSlice({
     builder.addCase(setUserKcalData.fulfilled, (state, action) => {
       state.userKcalFormData = action.payload; // Update the state with the new user data
       state.isUserKcalFormDataLoaded = true; // Mark the data as loaded
+    });
+    builder.addCase(deleteUserKcalData.fulfilled, (state) => {
+      state.userKcalFormData = emptyFormData;
+      state.isUserKcalFormDataLoaded = false;
     });
     // No need to manage errorMessage here as it's handled by appWrapperSlice
   },

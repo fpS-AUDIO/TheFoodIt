@@ -5,6 +5,8 @@
   padding: var(--padding--medium);
 }
 .btnBox {
+  display: grid;
+  gap: 1.2rem;
   margin-top: 2.4rem;
 }
 

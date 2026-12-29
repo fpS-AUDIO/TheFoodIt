@@ -30,6 +30,7 @@ const it = {
     tools: "Strumenti",
     site: "Il sito",
     privacy: "Privacy e cookie",
+    terms: "Note legali",
     licenses: "Licenze di terzi",
     disclaimer:
       "I risultati sono stime: verificali prima di usarli per prezzi, ordini o ricette. Non sono una consulenza fiscale, medica o nutrizionale e non sostituiscono le regole su allergeni e igiene alimentare.",
