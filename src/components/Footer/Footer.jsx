@@ -1,6 +1,12 @@
 import styles from "./Footer.module.css";
 
+import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { closeMenu } from "../../store/slices/navigationSlice";
+
 function Footer({ children }) {
+  const dispatch = useDispatch();
+
   return (
     <>
       <footer className={styles.footer}>
@@ -15,6 +21,15 @@ function Footer({ children }) {
           >
             Alexander Ivanov
           </a>
+        </p>
+        <p className={styles.copyright}>
+          <Link
+            className={styles.link}
+            to="/PrivacyPolicy"
+            onClick={() => dispatch(closeMenu())}
+          >
+            Privacy Policy
+          </Link>
         </p>
       </footer>
     </>

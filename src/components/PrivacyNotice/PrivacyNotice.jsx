@@ -30,23 +30,11 @@ function PrivacyNotice() {
   return (
     <div className={styles.privacyNoticeWrapper}>
       <div className={styles.privacyNotice}>
-        {/* <div className={styles.privacyContent}>
-          <p>
-            We use local storage to save your preferences and personal
-            information, and cookies for Google AdSense to serve personalized
-            ads. By using our app, you agree to this data being stored and used.
-            For details, please review our{" "}
-            <Link className={styles.privacyLink} to="/PrivacyPolicy">
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </div> */}
         <div className={styles.privacyContent}>
           <p>
-            We use local storage to save your preferences and personal
-            information. By using our app, you agree to this data being stored
-            and used. For details, please review our{" "}
+            TheFoodIt saves your settings and calculations only in this browser,
+            so that its tools can work. No advertising or tracking cookies are
+            used. For details, please read our{" "}
             <Link className={styles.privacyLink} to="/PrivacyPolicy">
               Privacy Policy
             </Link>
@@ -54,7 +42,7 @@ function PrivacyNotice() {
           </p>
         </div>
         <Button type={"cta"} onClick={handleAccept}>
-          Accept
+          OK, got it
         </Button>
       </div>
     </div>

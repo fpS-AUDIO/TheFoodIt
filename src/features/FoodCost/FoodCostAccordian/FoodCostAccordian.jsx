@@ -33,7 +33,7 @@ const topics = [
   {
     question: "How Does Our App Manage Food Cost and VAT?",
     answer:
-      "Our app simplifies food cost management by allowing you to input the cost of ingredients and the selling price of a dish, both including VAT. It calculates the total cost of ingredients, food cost percentage, and helps you understand your pricing to ensure compliance and profitability.",
+      "Our app simplifies food cost management by allowing you to input the cost of ingredients and the selling price of a dish, both including VAT. It calculates the total cost of ingredients, food cost percentage, and helps you understand your pricing. It is an estimate, not tax or accounting advice.",
     question2: "Steps to Use the App for Accurate Calculations",
     answer2: `1. Enter the name, quantity, unit, and price of each ingredient (including VAT).
       2. Input the dish's selling price (including VAT) and the number of servings obtained from the provided ingredients.

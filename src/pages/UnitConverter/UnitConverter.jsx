@@ -14,7 +14,6 @@ import {
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
-// import Advertisement01 from "../../components/Advertisement01/Advertisement01";
 
 const kitchenUnits = [
   "tsp", // Teaspoons
@@ -117,12 +116,11 @@ function UnitConverter() {
 
   return (
     <>
-      {/* <Advertisement01 /> */}
       <FeatureIntro>
         Convert between various units of measurement used in cooking. Whether
         you need to switch from ounces to cups, grams to ounces, or any other
-        measurement, our tool provides accurate and quick conversions to ensure
-        your recipes are precise every time.
+        measurement, our tool gives you quick conversions for your recipes.
+        Results are rounded: please double-check important quantities.
       </FeatureIntro>
 
       <div className={styles.wrapper}>

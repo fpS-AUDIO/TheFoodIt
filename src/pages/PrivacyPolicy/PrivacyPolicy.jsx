@@ -11,256 +11,168 @@ function PrivacyPolicy() {
       <h2 className={styles.mainTitle}>Privacy Policy</h2>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Data Collection</h3>
-        <p className={styles.content}>
-          I collect the following personal and non-personal information to
-          provide my services with your explicit consent:
-        </p>
+        <h3 className={styles.secondaryTitle}>In Short</h3>
         <ul>
-          <li>Gender</li>
-          <li>Height</li>
-          <li>Weight</li>
-          <li>Age</li>
-          <li>Physical Activity Level</li>
-          <li>Health and Fitness Goal</li>
-          <li>
-            Dish Information: Ingredients, ingredient costs, weight, selling
-            price, etc., for calculating food cost.
-          </li>
-          <li>
-            Theme Preference: Your preferred display theme (dark or light mode).
-          </li>
-          <li>
-            Privacy Consent: Whether you have accepted the privacy policy to
-            avoid showing the disclaimer banner repeatedly.
-          </li>
+          <li>What you type into the tools stays in your browser.</li>
+          <li>I do not receive it, see it or sell it.</li>
+          <li>There are no accounts, advertising, analytics or profiling.</li>
         </ul>
+      </div>
+
+      <div className={`${styles.block} ${styles.blockUnderlined}`}>
+        <h3 className={styles.secondaryTitle}>Who Is Responsible</h3>
         <p className={styles.content}>
-          This data is collected through forms that you voluntarily fill out to
-          receive personalized services, such as nutrition and fitness
-          calculations, food cost analysis, and user interface preferences.
+          This site is run by Alexander Ivanov, who is the data controller for
+          the processing described on this page. You can find how to reach me in
+          the &quot;Contact&quot; section below.
         </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Data Usage</h3>
+        <h3 className={styles.secondaryTitle}>Data Saved in Your Browser</h3>
         <p className={styles.content}>
-          The collected data is used solely to provide the following features:
+          The site uses your browser&apos;s local storage, a small archive on
+          your own device, only to make the tools you ask for work:
         </p>
         <ul>
           <li>
-            KCALCULATOR: Analysis of body metrics and nutrition recommendations.
+            Food Cost: your last calculation (dish, ingredients, quantities and
+            prices).
           </li>
           <li>
-            Food Cost Calculator: Calculate and store the cost of ingredients
-            for your recipes.
+            kCalculator: the data you enter (gender, height, weight, age,
+            activity level and goal).
           </li>
-          <li>
-            Recipe Scaler: Adjust ingredient quantities based on the desired
-            number of portions.
-          </li>
-          <li>
-            Nutrition Finder: Provides detailed nutritional information using
-            data from the USDA Food and Nutrient Database for Dietary Studies
-            (FNDDS).
-          </li>
-          <li>
-            Theme Preference: Stores your preferred display theme (dark or light
-            mode).
-          </li>
-          <li>
-            Privacy Consent: Stores your consent to the privacy policy to
-            prevent the disclaimer banner from showing repeatedly.
-          </li>
+          <li>Your theme choice (dark or light).</li>
+          <li>The fact that you have closed the privacy notice.</li>
         </ul>
         <p className={styles.content}>
-          Your data is only used for these purposes and is not shared with third
-          parties.
+          Recipe Scaler and Unit Converter do not save what you type. The PDF
+          files are created on your device. If local storage is not available,
+          the data is kept only until you close or reload the page.
+        </p>
+        <p className={styles.content}>
+          This data is not sent to me or to other companies. It stays in your
+          browser until you delete it. Anyone who uses the same device and
+          browser may be able to see it.
         </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Data Storage and Security</h3>
-        <ul>
-          <li>
-            Your data is stored locally in your browser's local storage. If
-            local storage is unavailable, data is stored within the session.
-          </li>
-          <li>I do not store your personal data on external servers.</li>
-          <li>
-            Your data is only accessible within your browser and is not shared
-            with third parties.
-          </li>
-          <li>
-            Your last food cost calculations, theme preference, and privacy
-            consent are saved in local storage for convenience.
-          </li>
-        </ul>
+        <h3 className={styles.secondaryTitle}>Hosting and Technical Data</h3>
         <p className={styles.content}>
-          Although I strive to protect your data, no method of electronic
-          storage is completely secure. Therefore, I cannot guarantee absolute
-          security. I recommend using the latest browser versions to maximize
-          protection.
+          The site is hosted by{" "}
+          <a target="_blank" href="https://www.netlify.com/privacy/" rel="noopener noreferrer">
+            Netlify
+          </a>
+          . Like any web host, it receives the technical data needed to show you
+          the pages and keep them secure, such as your IP address, browser type
+          and the time of the request. The legal basis is the legitimate
+          interest in providing a working and secure site. Netlify is based in
+          the United States, so this data may be processed outside the European
+          Economic Area. See its privacy page for details on retention and
+          safeguards.
         </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Third-Party Services</h3>
+        <h3 className={styles.secondaryTitle}>Cookies and External Services</h3>
+        <ul>
+          <li>The site does not use advertising or tracking cookies.</li>
+          <li>
+            Fonts and software libraries are hosted together with the site and
+            do not send your data to other companies.
+          </li>
+          <li>
+            Links to other sites (for example Instagram, Telegram, Discord,
+            GitHub or Pexels) open services with their own privacy rules.
+          </li>
+        </ul>
+      </div>
+
+      <div className={`${styles.block} ${styles.blockUnderlined}`}>
+        <h3 className={styles.secondaryTitle}>If You Contact Me</h3>
+        <p className={styles.content}>
+          If you write to me, I use your message and contact name only to reply
+          to you. The service you choose for writing also processes your data
+          under its own privacy policy.
+        </p>
+      </div>
+
+      <div className={`${styles.block} ${styles.blockUnderlined}`}>
+        <h3 className={styles.secondaryTitle}>Your Rights</h3>
         <ul>
           <li>
-            The application uses third-party libraries like{" "}
-            <a
-              target="_blank"
-              href="https://www.npmjs.com/package/convert-units"
-              rel="noopener noreferrer"
-            >
-              convert-units
-            </a>{" "}
-            to provide specific functionalities. These libraries do not collect
-            or store your personal data.
+            You can delete all the data saved by the tools at any time from the
+            Settings page or from your browser settings.
           </li>
           <li>
-            I use the{" "}
-            <a
-              target="_blank"
-              href="https://github.com/parallax/jsPDF"
-              rel="noopener noreferrer"
-            >
-              jsPDF
-            </a>{" "}
-            library to generate PDF documents for the Food Cost Calculator,
-            KCALCULATOR, and Recipe Scaler features. This library does not
-            collect or store your personal data.
+            Under the GDPR you can ask for access, correction, deletion,
+            restriction or portability of your personal data, and you can object
+            to its processing. Because the data entered in the tools never
+            reaches me, I cannot see it or recover it for you.
           </li>
           <li>
-            My website is hosted on{" "}
-            <a
-              target="_blank"
-              href="https://www.netlify.com/"
-              rel="noopener noreferrer"
-            >
-              Netlify
+            You can lodge a complaint with your data protection authority. In
+            Italy it is the{" "}
+            <a target="_blank" href="https://www.garanteprivacy.it/" rel="noopener noreferrer">
+              Garante per la protezione dei dati personali
             </a>
-            , and I use a custom domain purchased from{" "}
-            <a
-              target="_blank"
-              href="https://www.namecheap.com/"
-              rel="noopener noreferrer"
-            >
-              Namecheap
-            </a>
-            . These services may collect non-personal data for operational
-            purposes. Please refer to their respective privacy policies for more
-            information.
+            .
           </li>
         </ul>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Data Source Acknowledgment</h3>
-        <ul>
-          <li>
-            The nutritional data provided in the Nutrition Finder feature is
-            sourced from the USDA Food and Nutrient Database for Dietary Studies
-            (FNDDS). The data includes information on various dishes and is used
-            to provide users with detailed nutritional content. The source is
-            cited as follows: "U.S. Department of Agriculture, Agricultural
-            Research Service. 2022. USDA Food and Nutrient Database for Dietary
-            Studies 2019-2020. Food Surveys Research Group Home Page,
-            http://www.ars.usda.gov/nea/bhnrc/fsrg."
-          </li>
-        </ul>
-      </div>
-
-      <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Generated Content</h3>
-        <ul>
-          <li>
-            Some content on the site, such as feature descriptions, is generated
-            using AI tools like ChatGPT. This content generation does not
-            involve the collection or storage of personal data.
-          </li>
-        </ul>
-      </div>
-
-      <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>User Rights</h3>
-        <ul>
-          <li>
-            You can remove your data from local storage at any time through your
-            browser settings.
-          </li>
-          <li>
-            If you clear your browser's local storage, all data collected by
-            this application will be deleted.
-          </li>
-        </ul>
-      </div>
-
-      <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Children's Privacy</h3>
+        <h3 className={styles.secondaryTitle}>Minors</h3>
         <p className={styles.content}>
-          This application is not intended for use by children under the age of
-          13. I do not knowingly collect personal data from children. By using
-          this application and agreeing to this Privacy Policy, you confirm that
-          you are at least 13 years old.
+          The site is not aimed at children. The kCalculator is only for adults
+          (18+).
         </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Contact Information</h3>
-        <ul>
-          <li>
-            If you have any questions or concerns about this Privacy Policy,
-            please contact me via{" "}
-            <a
-              target="_blank"
-              href="https://t.me/MrAlex_OFF"
-              rel="noopener noreferrer"
-            >
-              Telegram
-            </a>
-            ,{" "}
-            <a
-              target="_blank"
-              href="https://discordapp.com/users/SAUDIO#5715"
-              rel="noopener noreferrer"
-            >
-              Discord
-            </a>
-            , or through any other social links on my{" "}
-            <a
-              target="_blank"
-              href="https://github.com/fpS-AUDIO"
-              rel="noopener noreferrer"
-            >
-              Github
-            </a>
-            . I do not publicly display my email to minimize spam and protect
-            privacy.
-          </li>
-          <li>
-            For users in the European Union, you have the right to lodge a
-            complaint with your local data protection authority.
-          </li>
-        </ul>
+        <h3 className={styles.secondaryTitle}>Use of Artificial Intelligence</h3>
+        <p className={styles.content}>
+          Part of the code and texts of this site was created with the help of AI
+          tools. The data you enter in the calculators is not sent to any AI
+          service.
+        </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>
-          Changes to This Privacy Policy
-        </h3>
-        <ul>
-          <li>
-            I may update this Privacy Policy from time to time. You are advised
-            to review this Privacy Policy periodically for any changes. Changes
-            to this Privacy Policy are effective when posted on this page.
-          </li>
-        </ul>
+        <h3 className={styles.secondaryTitle}>Contact</h3>
+        <p className={styles.content}>
+          For any question about this page or your data, write to me on{" "}
+          <a
+            target="_blank"
+            href="https://t.me/MrAlex_OFF"
+            rel="noopener noreferrer"
+          >
+            Telegram
+          </a>{" "}
+          or{" "}
+          <a
+            target="_blank"
+            href="https://www.instagram.com/mr.alex_i/"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          .
+        </p>
+      </div>
+
+      <div className={`${styles.block} ${styles.blockUnderlined}`}>
+        <h3 className={styles.secondaryTitle}>Changes to This Page</h3>
+        <p className={styles.content}>
+          If the site changes the way it handles data, this page will be updated
+          together with the date below.
+        </p>
       </div>
 
       <div className={`${styles.block}`}>
-        <p className={styles.content}>Effective Date: August 22, 2024</p>
+        <p className={styles.content}>Last updated: December 29, 2026</p>
       </div>
 
       <ButtonBack />

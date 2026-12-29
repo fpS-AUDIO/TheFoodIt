@@ -18,9 +18,6 @@ const KcalCalculator = lazy(() =>
 );
 const RecipeScaler = lazy(() => import("./pages/RecipeScaler/RecipeScaler"));
 const UnitConverter = lazy(() => import("./pages/UnitConverter/UnitConverter"));
-const NutritionFinder = lazy(() =>
-  import("./pages/NutritionFinder/NutritionFinder")
-);
 const About = lazy(() => import("./pages/About/About"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy/PrivacyPolicy"));
 const PageNotFound = lazy(() => import("./pages/PageNotFound/PageNotFound"));
@@ -86,10 +83,6 @@ const router = createBrowserRouter([
               {
                 element: <UnitConverter />,
                 path: "/unitconverter",
-              },
-              {
-                element: <NutritionFinder />,
-                path: "/nutritionfinder",
               },
               {
                 element: <Settings />,

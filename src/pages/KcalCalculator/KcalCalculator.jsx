@@ -1,8 +1,6 @@
 import styles from "./KcalCalculator.module.css";
 import { Outlet } from "react-router-dom";
 
-// import Advertisement01 from "../../components/Advertisement01/Advertisement01";
-
 // general components
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
@@ -14,8 +12,6 @@ import KcalAccordian from "../../features/KcalCalculator/KcalAccordian/KcalAccor
 function KcalCalculator() {
   return (
     <>
-      {/* <Advertisement01 /> */}
-
       <div className={styles.wrapper}>
         <FeatureIntro>
           Receive a comprehensive analysis of your body metrics, including BMI,

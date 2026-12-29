@@ -11,7 +11,6 @@ import {
   HiOutlineCalculator,
   HiOutlineScale,
   HiOutlineSwitchHorizontal,
-  HiOutlineSearch,
   HiOutlineCog,
   HiOutlineInformationCircle,
 } from "react-icons/hi";
@@ -64,16 +63,6 @@ function NavbarQuickButtons() {
         <NavLink className={styles.navLink} to="/unitconverter">
           <abbr title="Unit Converter">
             <HiOutlineSwitchHorizontal />
-          </abbr>
-        </NavLink>
-      </li>
-
-      <hr className={styles.verticalLine} />
-
-      <li className={styles.navItem}>
-        <NavLink className={styles.navLink} to="/nutritionfinder">
-          <abbr title="Nutrition Finder">
-            <HiOutlineSearch />
           </abbr>
         </NavLink>
       </li>

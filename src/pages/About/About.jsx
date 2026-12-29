@@ -10,61 +10,60 @@ function About() {
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
         <h3 className={styles.secondaryTitle}>Introduction</h3>
         <p className={styles.content}>
-          Welcome to TheFoodIt, where I simplify the science of cooking to help
-          you create delicious meals with ease. My mission is to empower cooks,
-          chefs, and food enthusiasts by providing practical tools that enhance
-          your culinary experience. With TheFoodIt, you focus on the cooking,
-          and I handle the technicalities.
+          Welcome to TheFoodIt, a small set of free tools for chefs, cooks and
+          anyone who loves cooking. It helps you with everyday kitchen maths:
+          food cost, recipe portions, unit conversions and daily calorie
+          estimates.
         </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
         <h3 className={styles.secondaryTitle}>My Story</h3>
         <p className={styles.content}>
-          Hi, I&apos;m Alexander Ivanov. I started my career as a chef and later
-          transitioned into web development. My journey in the kitchen taught me
-          invaluable lessons in organization, creativity, and problem-solving,
-          which I now bring to the tech world. TheFoodIt is a product of my
-          passion for both cooking and technology, designed to make life easier
-          for those who share a love for culinary arts. I aim to blend my
-          experiences in both fields to create a tool that simplifies kitchen
-          tasks while encouraging creativity.
+          Hi, I&apos;m Alexander Ivanov, a professional cook with more than 10
+          years of experience in the kitchen.
+        </p>
+        <br />
+        <p className={styles.content}>
+          I started this project in the past, while I was studying web
+          development. Today I don&apos;t remember programming very well, so I
+          rely on the help of artificial intelligence (AI) tools to write the
+          code and some of the texts of this site. The ideas and the choices
+          come from my work in the kitchen.
+        </p>
+        <br />
+        <p className={styles.content}>
+          The tools can contain mistakes: please always check important results
+          before using them.
         </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
         <h3 className={styles.secondaryTitle}>My Vision</h3>
         <p className={styles.content}>
-          I&apos;m dedicated to continuous learning and innovation. Looking
-          ahead, I plan to introduce new features that will help chefs and cooks
-          manage their kitchens more efficiently. My goal is to develop a
-          comprehensive platform that not only simplifies cooking processes but
-          also fosters creativity and precision. I highly value your feedback
-          and strive to tailor TheFoodIt to better serve your needs.
+          I want TheFoodIt to stay simple, useful and respectful of your
+          privacy. Step by step, I plan to add features that solve real kitchen
+          problems. Your feedback helps me understand what to improve.
         </p>
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Thank You</h3>
+        <h3 className={styles.secondaryTitle}>Credits</h3>
         <p className={styles.content}>
-          I want to extend a sincere thank you to{" "}
-          <a target="_blank" href="https://www.pexels.com">
-            Pexels
-          </a>{" "}
-          for offering a wide array of free-to-use media. A special thanks to{" "}
-          <a target="_blank" href="https://www.pexels.com/@cottonbro">
+          The homepage video is by{" "}
+          <a target="_blank" rel="noopener noreferrer" href="https://www.pexels.com/@cottonbro">
             cottonbro studio
           </a>{" "}
-          for the video featured on our landing page. You can view and download
-          the video{" "}
-          <a
-            target="_blank"
-            href="https://www.pexels.com/video/a-serving-of-cooked-soybean-pod-in-a-bowl-3298718/"
-          >
-            here
+          and comes from{" "}
+          <a target="_blank" rel="noopener noreferrer" href="https://www.pexels.com/video/a-serving-of-cooked-soybean-pod-in-a-bowl-3298718/">
+            Pexels
           </a>
-          . Your contributions help make the site more visually appealing and
-          engaging.
+          . It has been resized and compressed. The site also uses open source
+          software and fonts: see the{" "}
+          <a target="_blank" rel="noopener noreferrer" href="/third-party-licenses.txt">
+            third-party licenses
+          </a>
+          .
         </p>
       </div>
 
@@ -74,15 +73,15 @@ function About() {
           I&apos;d love to hear from you! Whether you have feedback, questions,
           or simply want to connect, don&apos;t hesitate to reach out. Follow me
           on{" "}
-          <a target="_blank" href="https://www.instagram.com/mr.alex_i/">
+          <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/mr.alex_i/">
             Instagram
           </a>
           , join me on{" "}
-          <a target="_blank" href="https://t.me/MrAlex_OFF">
+          <a target="_blank" rel="noopener noreferrer" href="https://t.me/MrAlex_OFF">
             Telegram
           </a>
           , or contact me on{" "}
-          <a target="_blank" href="https://discordapp.com/users/SAUDIO#5715">
+          <a target="_blank" rel="noopener noreferrer" href="https://discordapp.com/users/SAUDIO#5715">
             Discord
           </a>
           . Your input is invaluable in helping me improve TheFoodIt and make it

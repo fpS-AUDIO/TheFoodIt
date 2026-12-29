@@ -1,6 +1,6 @@
-# TheFoodIt - Your Ultimate Nutrition Tool
+# TheFoodIt - Kitchen Calculators for Chefs and Cooks
 
-Welcome to the repository for TheFoodIt, your ultimate nutrition companion. This project helps users calculate food costs, daily calorie needs, scale recipes, convert units, and more. Explore the code, suggest improvements, or use it as inspiration for your own projects.
+Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This project helps users calculate food costs, daily calorie needs, scale recipes, convert units, and more. Explore the code, suggest improvements, or use it as inspiration for your own projects.
 
 ## Table of Contents
 
@@ -18,7 +18,6 @@ Welcome to the repository for TheFoodIt, your ultimate nutrition companion. This
 - **Kcal Calculator:** Determine your daily calorie needs based on personal metrics.
 - **Recipe Scaler:** Easily scale recipes up or down to suit your needs.
 - **Unit Converter:** Convert between various units of measurement for cooking and nutrition.
-- **and many more...**
 
 ## Main Technologies Used
 
@@ -76,6 +75,11 @@ Contributions are welcome! Please open an issue or submit a pull request if you 
 ## License
 
 This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for more details.
+
+## Credits
+
+- Homepage video by [cottonbro studio](https://www.pexels.com/@cottonbro) on Pexels.
+- Third-party software and font licenses: [public/third-party-licenses.txt](public/third-party-licenses.txt).
 
 ## Contact
 

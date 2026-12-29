@@ -20,7 +20,6 @@ import {
   HiOutlineCalculator,
   HiOutlineScale,
   HiOutlineSwitchHorizontal,
-  HiOutlineSearch,
   HiOutlineCog,
   HiOutlineInformationCircle,
 } from "react-icons/hi";
@@ -124,17 +123,6 @@ function Navigation() {
             >
               <HiOutlineSwitchHorizontal />
               <span>UNIT CONVERTER</span>
-            </NavLink>
-          </li>
-
-          <li className={styles.navItem}>
-            <NavLink
-              onClick={handleNavLinkClick}
-              className={styles.navLink}
-              to="/nutritionfinder"
-            >
-              <HiOutlineSearch />
-              <span>Nutrition Finder</span>
             </NavLink>
           </li>
 
