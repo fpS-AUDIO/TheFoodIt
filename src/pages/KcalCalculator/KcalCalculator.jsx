@@ -13,7 +13,7 @@ function KcalCalculator() {
   return (
     <>
       <div className={styles.wrapper}>
-        <FeatureIntro>
+        <FeatureIntro title="Daily Calorie Calculator">
           Receive a comprehensive analysis of your body metrics, including BMI,
           BMR, TDEE, TDEE with TEF, and a macronutrient distribution guide
           tailored to your fitness goals. Review personalized results to make

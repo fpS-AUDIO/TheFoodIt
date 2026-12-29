@@ -1,5 +1,4 @@
 import styles from "./FoodCostResults.module.css";
-import { generatePDF } from "./FoodCostResultsPdfHelper";
 
 // redux
 import { useSelector, useDispatch } from "react-redux";
@@ -22,7 +21,9 @@ function FoodCostResults() {
 
   // path to logo file
   const logoPath = `${import.meta.env.VITE_PUBLIC_URL}TheFoodIt-logo.png`;
-  function handleGeneratePDF() {
+  async function handleGeneratePDF() {
+    // the PDF library is heavy: it is downloaded only when needed
+    const { generatePDF } = await import("./FoodCostResultsPdfHelper");
     generatePDF(foodCost.userFoodCostData, logoPath);
   }
 

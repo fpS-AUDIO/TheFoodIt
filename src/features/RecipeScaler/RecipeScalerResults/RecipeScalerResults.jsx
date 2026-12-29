@@ -1,6 +1,5 @@
 import styles from "./RecipeScalerResults.module.css";
 
-import { generatePDF } from "./RecipeScalerResultsPdfHelper";
 
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -26,7 +25,9 @@ function RecipeScalerResults() {
 
   // path to logo file
   const logoPath = `${import.meta.env.VITE_PUBLIC_URL}TheFoodIt-logo.png`;
-  function handleGeneratePDF() {
+  async function handleGeneratePDF() {
+    // the PDF library is heavy: it is downloaded only when needed
+    const { generatePDF } = await import("./RecipeScalerResultsPdfHelper");
     generatePDF(
       recipeScaler.updatedRecipeScalerIngredients,
       recipeScaler.recipeScalerTotPortions,

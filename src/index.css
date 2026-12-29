@@ -1,84 +1,93 @@
-/* z-indexes:
-  * 10  navbar
-  * 90  overlay
-  * 100 navigation  */
+/* 1rem = 10px */
 
 /* SPACING SYSTEM (px):
  2, 4, 8, 12, 16, 24, 32, 48, 64, 80, 96, 128, 160, 192, 224  */
 
 /* These CSS variables are global, so available in all CSS modules */
 :root {
-  --color-brand-lightest: #b5e1bf;
-  --color-brand-lighter: #83c892;
-  --color-brand: #56ac68;
-  --color-brand-darker: #328e46;
-  --color-brand-darkest: #18722c;
-
-  --color-delete--1: #9b3638;
-  --color-delete--2: #831b1d;
-
-  --color-dark--0: #353a3a;
-  --color-dark--1: #2c3035;
-  --color-dark--2: #222530;
-  --color-dark--3: #02080c;
-
-  --color-light--0: #686d71;
-  --color-light--1: #adb5bd;
-  --color-light--2: #e2eae2;
-  --color-light--3: #fafafa;
-
-  --color-homepage-overlay--1: rgba(35, 37, 47, 1);
-  --color-homepage-overlay--2: rgba(35, 37, 47, 0.7);
-
+  /* sizes */
+  --page-width: 120rem;
+  --gutter: clamp(1.6rem, 5vw, 4rem);
+  --header-height: 6.4rem;
   --padding--standard: 1.2rem;
   --padding--medium: 2.4rem;
+  --border-radius--standard: 0.6rem;
+  --border-radius--big: 1rem;
 
-  --border-radius--standard: 0.8rem;
-  --border-radius--big: 1.2rem;
+  /* fonts */
+  --font-title: "Barlow Condensed", "Arial Narrow", sans-serif;
 
-  --box-shadow--standrd: rgba(0, 0, 0, 0.15) 0rem 1rem 2rem,
-    rgba(0, 0, 0, 0.2) 0rem 0.6rem 0.6rem;
-  --box-shadow--right: rgba(0, 0, 0, 0.15) 1rem 0rem 2rem,
-    rgba(0, 0, 0, 0.2) 0.6rem 0rem 0.6rem;
-  --box-shadow--btn: rgba(0, 0, 0, 0.1) 0rem 1rem 1.5rem -0.3rem,
-    rgba(0, 0, 0, 0.05) 0rem 0.4rem 0.6rem -0.2rem;
-
-  /* color which not change in light/dark theme: */
+  /* colors that don't change with the theme: leaf green comes from the logo */
+  --color-basil: #173d14;
+  --color-yolk: #ffc93c;
+  --on-brand: #ffffff;
   --standard-light: #fafafa;
   --standard-lightgrey: #dadada;
-  --standard-grey: #686d71;
+  --standard-grey: #5c665b;
+}
+
+/* "dark" = backgrounds and lines, "light" = texts. In the light theme they swap */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-leaf: #6fbf52;
+  --color-link: #93d67a;
+  --color-focus: #ffc93c;
+
+  --color-brand-lightest: #cfeec3;
+  --color-brand-lighter: #93d67a;
+  --color-brand: #6fbf52;
+  --color-brand-darker: #3f8a29;
+  --color-brand-darkest: #357a21;
+
+  --color-delete--1: #ff9d94;
+  --color-delete--2: #ff9d94;
+
+  --color-dark--0: #343d33; /* lines */
+  --color-dark--1: #1c221b; /* header, footer, cards */
+  --color-dark--2: #131812; /* page */
+  --color-dark--3: #0a0d09;
+  --color-control: #758073; /* borders of fields */
+
+  --color-light--0: #9aa598; /* placeholders */
+  --color-light--1: #b9c3b7; /* secondary texts */
+  --color-light--2: #e6ebe4; /* texts */
+  --color-light--3: #ffffff; /* titles */
+
+  --box-shadow--standrd: 0 1rem 2.4rem rgba(0, 0, 0, 0.35);
+  --box-shadow--btn: none;
 }
 
 [data-theme="light"] {
-  --color-brand-lightest: #6dbe7f;
-  --color-brand-lighter: #4aaa5f;
-  --color-brand: #56ac68;
-  --color-brand-darker: #45c761;
-  --color-brand-darkest: #42bd5d;
+  color-scheme: light;
 
-  --color-delete--1: #f0282b;
-  --color-delete--2: #d62528;
+  --color-leaf: #367d21;
+  --color-link: #2f6f1c;
+  --color-focus: #1b5fc1;
 
-  --color-dark--0: #e7e7e7;
+  --color-brand-lightest: #2f6f1c;
+  --color-brand-lighter: #2f6f1c;
+  --color-brand: #367d21;
+  --color-brand-darker: #265c16;
+  --color-brand-darkest: #2f6f1c;
+
+  --color-delete--1: #b3261e;
+  --color-delete--2: #b3261e;
+
+  --color-dark--0: #dce2da;
   --color-dark--1: #ffffff;
-  --color-dark--2: #fafafa;
+  --color-dark--2: #f7f9f6;
   --color-dark--3: #999999;
+  --color-control: #7c877a;
 
-  --color-light--0: #353a3a;
-  --color-light--1: #2c3035;
-  --color-light--2: #222530;
-  --color-light--3: #02080c;
+  --color-light--0: #667064;
+  --color-light--1: #4a5548;
+  --color-light--2: #232a22;
+  --color-light--3: #0f150e;
 
-  --color-homepage-overlay--1: rgba(255, 255, 255, 1);
-  --color-homepage-overlay--2: rgba(255, 255, 255, 0.7);
-
-  --box-shadow--standrd: rgba(0, 0, 0, 0.03) 0rem 1rem 2rem,
-    rgba(190, 190, 190, 0.1) 0rem 0.6rem 0.6rem;
-
-  --box-shadow--right: rgba(0, 0, 0, 0.05) 1rem 0rem 2rem,
-    rgba(190, 190, 190, 0.1) 0.6rem 0rem 0.6rem;
-  --box-shadow--btn: rgba(0, 0, 0, 0.03) 0rem 1rem 1.5rem -0.3rem,
-    rgba(190, 190, 190, 0.02) 0rem 0.4rem 0.6rem -0.2rem;
+  --box-shadow--standrd: 0 1rem 2.4rem rgba(20, 40, 15, 0.1);
 }
 
 /* ----- GLOBAL STYLING RESET ----- */
@@ -93,50 +102,45 @@ html {
   /* to make default 1rem = 10px */
   font-size: 62.5%;
   box-sizing: border-box;
-  background-color: var(--color-brand);
-  background: linear-gradient(
-    135deg,
-    var(--color-brand-darker) 0%,
-    var(--color-brand-darkest) 50%
-  );
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 6.4rem;
 }
 
 body {
   min-height: 100vh;
-
+  background-color: var(--color-dark--2);
   color: var(--color-light--2);
   font-family: "Roboto", sans-serif;
+  font-size: 1.6rem;
   font-weight: 400;
-  letter-spacing: 0.05rem;
   line-height: 1.6;
-  /* font-size: 3.6rem; */
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  overflow-x: clip;
 }
 
-/* ----- FORMS ----- */
-
-/* ----- MOBILE FIRST APPROACH ----- */
-
-@media (min-width: 600px) {
-  html {
-    /* to make default 1rem = 12px */
-    font-size: 75%;
-  }
+h1,
+h2,
+h3 {
+  color: var(--color-light--3);
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-@media (min-width: 1920px) {
-  html {
-    /* to make default 1rem = 14px */
-    font-size: 87.5%;
-  }
+h1 {
+  font-size: clamp(3.6rem, 6vw, 5.2rem);
 }
 
-@media (min-width: 2560px) {
-  html {
-    /* to make default 1rem = 16px */
-    font-size: 100%;
+:focus-visible {
+  outline: 0.3rem solid var(--color-focus) !important;
+  outline-offset: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -144,43 +148,7 @@ body {
 
 ::selection {
   background: var(--color-brand-darkest);
-  color: var(--color-light--3);
-}
-
-/* ----- GLOBAL STYLING SCROLLBAR STYLING ----- */
-
-::-webkit-scrollbar {
-  /* Affects vertical scrollbar */
-  width: 1rem;
-  /* Affects horizontal scrollbar */
-  height: 1rem;
-}
-
-/* track is the entire scrollbar itself */
-::-webkit-scrollbar-track {
-  background: transparent;
-  /* border-radius: 20px; */
-  /* Top and bottom margin */
-  margin-block: 0.125em;
-}
-
-/* thumb is the moving part of scrollbar */
-::-webkit-scrollbar-thumb {
-  background: var(--color-light--0);
-  border-radius: var(--border-radius--big);
-  border: 0.25rem solid var(--color-dark--2);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-light--1);
-}
-
-/* Firefox Scrollbar Styling */
-@supports (scrollbar-color: red blue) {
-  * {
-    scrollbar-color: var(--color-light--0) transparent;
-    scrollbar-width: thin;
-  }
+  color: var(--on-brand);
 }
 
 /* ----- GLOBAL HELPER CLASSES ----- */
@@ -195,9 +163,6 @@ body {
   user-select: none;
 }
 
-.noSelect:focus {
-  outline: none !important;
-}
 
 /* ----- TOASTER ----- */
 
@@ -208,7 +173,7 @@ body {
 
 .toast {
   color: var(--color-light--2);
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   background: var(--color-dark--2);
   box-shadow: var(--box-shadow--standrd);
   border: 0.2rem solid var(--color-dark--0);

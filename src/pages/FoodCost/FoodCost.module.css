@@ -38,7 +38,7 @@
   font-size: 1.6rem;
   color: var(--color-light--3);
 
-  border: 0.2rem solid var(--color-dark--0);
+  border: 0.1rem solid var(--color-control);
   border-radius: var(--border-radius--standard);
 
   transition: all 0.3s ease;
@@ -68,7 +68,7 @@
   font-size: 1.6rem;
 
   padding: 0.5rem;
-  border: 0.2rem solid var(--color-dark--0);
+  border: 0.1rem solid var(--color-control);
   color: var(--color-light--2);
   background-color: var(--color-dark--2);
   border-radius: var(--border-radius--standard);

@@ -1,17 +1,16 @@
 import styles from "./PrivacyPolicy.module.css";
 
 import ButtonBack from "../../components/ButtonBack/ButtonBack";
-import Footer from "../../components/Footer/Footer";
 
 function PrivacyPolicy() {
   return (
     <div className={styles.wrapper}>
       <ButtonBack />
 
-      <h2 className={styles.mainTitle}>Privacy Policy</h2>
+      <h1 className={styles.mainTitle}>Privacy Policy</h1>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>In Short</h3>
+        <h2 className={styles.secondaryTitle}>In Short</h2>
         <ul>
           <li>What you type into the tools stays in your browser.</li>
           <li>I do not receive it, see it or sell it.</li>
@@ -20,7 +19,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Who Is Responsible</h3>
+        <h2 className={styles.secondaryTitle}>Who Is Responsible</h2>
         <p className={styles.content}>
           This site is run by Alexander Ivanov, who is the data controller for
           the processing described on this page. You can find how to reach me in
@@ -29,7 +28,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Data Saved in Your Browser</h3>
+        <h2 className={styles.secondaryTitle}>Data Saved in Your Browser</h2>
         <p className={styles.content}>
           The site uses your browser&apos;s local storage, a small archive on
           your own device, only to make the tools you ask for work:
@@ -59,7 +58,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Hosting and Technical Data</h3>
+        <h2 className={styles.secondaryTitle}>Hosting and Technical Data</h2>
         <p className={styles.content}>
           The site is hosted by{" "}
           <a target="_blank" href="https://www.netlify.com/privacy/" rel="noopener noreferrer">
@@ -76,7 +75,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Cookies and External Services</h3>
+        <h2 className={styles.secondaryTitle}>Cookies and External Services</h2>
         <ul>
           <li>The site does not use advertising or tracking cookies.</li>
           <li>
@@ -91,7 +90,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>If You Contact Me</h3>
+        <h2 className={styles.secondaryTitle}>If You Contact Me</h2>
         <p className={styles.content}>
           If you write to me, I use your message and contact name only to reply
           to you. The service you choose for writing also processes your data
@@ -100,7 +99,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Your Rights</h3>
+        <h2 className={styles.secondaryTitle}>Your Rights</h2>
         <ul>
           <li>
             You can delete all the data saved by the tools at any time from the
@@ -124,7 +123,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Minors</h3>
+        <h2 className={styles.secondaryTitle}>Minors</h2>
         <p className={styles.content}>
           The site is not aimed at children. The kCalculator is only for adults
           (18+).
@@ -132,7 +131,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Use of Artificial Intelligence</h3>
+        <h2 className={styles.secondaryTitle}>Use of Artificial Intelligence</h2>
         <p className={styles.content}>
           Part of the code and texts of this site was created with the help of AI
           tools. The data you enter in the calculators is not sent to any AI
@@ -141,7 +140,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Contact</h3>
+        <h2 className={styles.secondaryTitle}>Contact</h2>
         <p className={styles.content}>
           For any question about this page or your data, write to me on{" "}
           <a
@@ -164,7 +163,7 @@ function PrivacyPolicy() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Changes to This Page</h3>
+        <h2 className={styles.secondaryTitle}>Changes to This Page</h2>
         <p className={styles.content}>
           If the site changes the way it handles data, this page will be updated
           together with the date below.
@@ -177,7 +176,6 @@ function PrivacyPolicy() {
 
       <ButtonBack />
 
-      <Footer />
     </div>
   );
 }

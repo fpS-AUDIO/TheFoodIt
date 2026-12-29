@@ -111,7 +111,7 @@ function KcalCalculatorForm() {
     resetFormData();
 
     // change route automatically
-    navigate("/kcalCalculator/stats");
+    navigate("/kcalcalculator/stats");
   }
 
   return (

@@ -174,7 +174,7 @@ function RecipeScaler() {
 
   return (
     <>
-      <FeatureIntro>
+      <FeatureIntro title="Recipe Scaler">
         Adjust your recipe quantities to fit any number of servings. Simply
         enter the initial and desired portions, and our tool will scale the
         ingredients for you.

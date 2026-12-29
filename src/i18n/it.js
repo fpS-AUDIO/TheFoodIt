@@ -1,0 +1,136 @@
+// All the Italian texts of the shared parts of the site and of the homepage.
+// To add a language: copy this file (e.g. en.js), translate it, add it to index.js
+const it = {
+  lang: "it",
+  locale: "it-IT",
+
+  nav: {
+    label: "Menu principale",
+    skip: "Vai al contenuto",
+    open: "Apri il menu",
+    close: "Chiudi il menu",
+    logo: "TheFoodIt, pagina iniziale",
+    foodCost: "Food cost",
+    scaler: "Porzioni",
+    converter: "Convertitore",
+    kcal: "Calorie",
+    about: "Chi sono",
+    settings: "Impostazioni",
+  },
+
+  notice: {
+    label: "Avviso sulla privacy",
+    text: "TheFoodIt salva impostazioni e calcoli solo in questo browser, per far funzionare gli strumenti. Nessun cookie pubblicitario o di tracciamento.",
+    link: "Leggi la privacy",
+    close: "Ho capito",
+  },
+
+  footer: {
+    tools: "Strumenti",
+    site: "Il sito",
+    privacy: "Privacy e cookie",
+    licenses: "Licenze di terzi",
+    disclaimer:
+      "I risultati sono stime: verificali prima di usarli per prezzi, ordini o ricette. Non sono una consulenza fiscale, medica o nutrizionale e non sostituiscono le regole su allergeni e igiene alimentare.",
+    by: "Creato da",
+  },
+
+  notFound: {
+    title: "Questa pagina non c'è",
+    text: "Forse il collegamento è vecchio o l'indirizzo contiene un errore.",
+    button: "Torna alla pagina iniziale",
+  },
+
+  home: {
+    title: "Quanto ti costa davvero quel piatto?",
+    intro:
+      "Calcola il food cost, ricalcola le porzioni e converti le misure con strumenti gratuiti, pensati da uno chef professionista per chi lavora in cucina o ama la cucina tecnica.",
+    cta: "Calcola il food cost",
+    ctaSecondary: "Guarda tutti gli strumenti",
+    facts: "Gratis e senza registrazione. I tuoi dati restano nel tuo browser.",
+
+    sheet: {
+      name: "Spaghetti alla carbonara",
+      portion: "1 porzione",
+      ingredient: "Ingrediente",
+      dose: "Dose",
+      cost: "Costo",
+      total: "Ingredienti",
+      price: "Prezzo di vendita",
+      result: "Food cost",
+      rest: "Restano per personale, spese, IVA e utile",
+      note: "Esempio con prezzi indicativi. Muovi il prezzo e guarda cosa cambia.",
+      rows: [
+        { name: "Spaghetti", dose: "100 g", cost: 0.18 },
+        { name: "Guanciale", dose: "40 g", cost: 0.66 },
+        { name: "Tuorli", dose: "2 pz", cost: 0.5 },
+        { name: "Pecorino Romano", dose: "25 g", cost: 0.48 },
+        { name: "Pepe nero", dose: "1 g", cost: 0.02 },
+      ],
+    },
+
+    main: {
+      title: "Food Cost & Schede Tecniche",
+      intro:
+        "Lo strumento principale di TheFoodIt. Parti dalla ricetta che usi in cucina e ottieni il costo di una porzione, ingrediente per ingrediente.",
+      steps: [
+        {
+          title: "Inserisci il piatto",
+          text: "Nome, prezzo di vendita e numero di porzioni della ricetta.",
+        },
+        {
+          title: "Aggiungi gli ingredienti",
+          text: "Quantità e prezzo d'acquisto al chilo, al litro o al pezzo. Puoi scrivere 12,50 o 12.50.",
+        },
+        {
+          title: "Scarica la scheda in PDF",
+          text: "Dosi per porzione, costo di ogni ingrediente, costo totale e percentuale di food cost.",
+        },
+      ],
+      cta: "Crea la tua scheda",
+      note: "La scheda non comprende ancora procedimento, foto e allergeni.",
+    },
+
+    tools: {
+      title: "Altri strumenti gratuiti",
+      intro: "Per i conti di tutti i giorni, dal telefono in cucina o dal PC in ufficio.",
+      items: [
+        {
+          to: "/recipescaler",
+          title: "Ricalcolo porzioni",
+          text: "Porta una ricetta al numero di coperti che ti serve. Tutte le dosi si aggiornano in proporzione.",
+          from: "4 porzioni",
+          result: "26 porzioni",
+          cta: "Ricalcola una ricetta",
+        },
+        {
+          to: "/unitconverter",
+          title: "Convertitore di unità",
+          text: "Once, libbre, cup, cucchiai e gradi Fahrenheit: utile con le ricette straniere.",
+          from: "350 °F",
+          result: "176,67 °C",
+          cta: "Converti una misura",
+        },
+        {
+          to: "/kcalcalculator/calculator",
+          title: "Calcolo calorie",
+          text: "Stima del fabbisogno giornaliero e dei macronutrienti. Solo per adulti: non è un consiglio medico.",
+          from: "Età, peso, attività",
+          result: "kcal al giorno",
+          cta: "Stima le calorie",
+        },
+      ],
+    },
+
+    story: {
+      title: "Creato da uno chef professionista",
+      text: [
+        "Sono Alexander Ivanov, chef professionista con più di 10 anni di esperienza in cucina. Ho iniziato TheFoodIt mentre studiavo sviluppo web e oggi lo porto avanti un passo alla volta.",
+        "Oggi il codice e una parte dei testi nascono con l'aiuto dell'intelligenza artificiale. Le idee e le scelte vengono dal lavoro ai fornelli.",
+      ],
+      cta: "La mia storia",
+    },
+  },
+};
+
+export default it;

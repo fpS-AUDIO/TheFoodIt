@@ -1,0 +1,13 @@
+{
+  "name": "TheFoodIt",
+  "short_name": "TheFoodIt",
+  "lang": "it",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#173d14",
+  "theme_color": "#173d14",
+  "icons": [
+    { "src": "/favicon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/favicon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

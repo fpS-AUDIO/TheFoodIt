@@ -30,7 +30,7 @@
 }
 
 .questionText {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 500;
   color: var(--color-light--3);
   cursor: pointer;
@@ -60,21 +60,21 @@
 
 .hiddenBox .answer {
   line-height: 1.6;
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   color: var(--color-light--2);
   margin-bottom: var(--padding--standard);
 }
 
 .hiddenBox .questionSecondary {
   line-height: 1.6;
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   color: var(--color-light--1);
   margin-bottom: var(--padding--standard);
 }
 
 .hiddenBox .answerSecondary {
   line-height: 1.6;
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   color: var(--color-light--1);
   margin-bottom: var(--padding--standard);
 }

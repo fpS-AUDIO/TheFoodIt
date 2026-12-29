@@ -16,15 +16,14 @@
   padding-top: 0.6rem;
   /* background-color: slategrey; */
   text-align: center;
-  text-wrap: balance;
-  color: var(--color-light--0);
+    color: var(--color-light--0);
 }
 
 .disclaimerTitle {
-  font-size: 1.3rem;
+  font-size: 1.6rem;
 }
 
 .disclaimerDescription {
-  font-size: 1.1rem;
+  font-size: 1.6rem;
   /* color: var(--color-dark--0) */
 }

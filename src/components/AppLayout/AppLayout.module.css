@@ -1,32 +1,21 @@
 .wrapper {
-  /* sizes */
-  width: 100vw;
-  height: 100vh;
-  margin: auto;
-
-  /* additional styles */
-  overflow: hidden;
-  background-color: var(--color-dark--2);
-
-  /* layout */
-  display: grid;
-  grid-template-rows: 6rem 1fr;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* ===== DEPRECATED BELOW (OLD VERSION)  ===== */
-
-/* THIS MEDIA QUERY AFFECTS ALSO:
-  - Navigation.module.css
-  - Navigation.jsx
-  - appLayoutSlice.js
-
-@media (min-width: 1366px) {
-  .wrapper {
-    width: 98vw;
-    height: 96vh;
-
-    border-radius: var(--border-radius--standard);
-    box-shadow: var(--box-shadow--standrd);
-  }
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 20;
+  padding: 1rem 1.6rem;
+  font-size: 1.6rem;
+  color: var(--on-brand);
+  background-color: var(--color-brand-darkest);
 }
-*/
+
+.skip:focus {
+  top: 1rem;
+}

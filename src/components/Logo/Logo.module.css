@@ -1,11 +1,15 @@
-.logobox {
-  width: 12rem;
-  /* margin-right: auto; */
+.logo {
+  display: block;
+  width: 13.6rem;
+  color: var(--color-light--3);
 }
 
-.logo {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-  object-position: center;
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.leaf {
+  fill: var(--color-leaf);
 }

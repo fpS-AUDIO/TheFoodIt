@@ -1,80 +1,95 @@
-// 3rd party libraries
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-
-// styles
 import styles from "./Homepage.module.css";
+import { Link } from "react-router-dom";
 
-// add files
-import videoSrc from "../../assets/home-video.mp4";
-import posterSrc from "../../assets/home-poster.webp";
-
-// components
 import Button from "../../components/Button/Button";
+import CostSheet from "../../components/CostSheet/CostSheet";
+import LazyVideo from "./LazyVideo";
+import t from "../../i18n";
 
-// users who asked for less motion or less data only get the still image
-function shouldPlayVideo() {
-  const prefersLessMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  return !prefersLessMotion && !navigator.connection?.saveData;
-}
+const { home } = t;
 
 function Homepage() {
-  // useNavigate just returns function to chnage route
-  const navigate = useNavigate();
-
-  // useRef to maintain the reference to video instance across renderings
-  const videoRef = useRef(null);
-
-  const [isVideoAllowed] = useState(shouldPlayVideo);
-
-  // effect to adjust the playback speed of the video
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 0.85;
-    }
-  }, []);
-
-  function handleClickButton() {
-    navigate("/foodcost");
-  }
-
   return (
     <>
-      <div className={styles.homepage}>
-        <div className={styles.bgVideo}>
-          {isVideoAllowed ? (
-            <video
-              ref={videoRef}
-              className={styles.bgVideoContent}
-              src={videoSrc}
-              poster={posterSrc}
-              autoPlay
-              muted
-              loop
-              // without playsInline iPhones don't play the video inside the page
-              playsInline
-              // the video is only a decoration
-              aria-hidden="true"
-            />
-          ) : (
-            <img className={styles.bgVideoContent} src={posterSrc} alt="" />
-          )}
-          <div className={styles.homeOverlay}></div>
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <div className={styles.heroText}>
+            <h1>{home.title}</h1>
+            <p>{home.intro}</p>
+            <div className={styles.actions}>
+              <Button type="accent" to="/foodcost">
+                {home.cta}
+              </Button>
+              <a className={styles.heroLink} href="#strumenti">
+                {home.ctaSecondary}
+              </a>
+            </div>
+            <p className={styles.facts}>{home.facts}</p>
+          </div>
+          <CostSheet />
         </div>
-        <div className={styles.content}>
-          <h1 className={styles.heading1}>You Create the Meals.</h1>
-          <h3 className={styles.heading3}>TheFoodIt Does the Math.</h3>
-          <p className={styles.paragraph}>
-            Discover the true cost of your culinary creations with our Food Cost
-            Calculator.
-          </p>
-          <Button onClick={handleClickButton} type={"cta"}>
-            Try the Food Cost Calculator Now
+      </section>
+
+      <section className={styles.band}>
+        <div className={styles.main}>
+          <div className={styles.mainText}>
+            <h2>{home.main.title}</h2>
+            <p>{home.main.intro}</p>
+            <Button type="cta" to="/foodcost">
+              {home.main.cta}
+            </Button>
+            <p className={styles.small}>{home.main.note}</p>
+          </div>
+          <ol className={styles.steps}>
+            {home.main.steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="strumenti" className={`${styles.band} ${styles.raised}`}>
+        <div className={styles.inner}>
+          <h2>{home.tools.title}</h2>
+          <p className={styles.lead}>{home.tools.intro}</p>
+          <ul className={styles.tools}>
+            {home.tools.items.map((tool) => (
+              <li key={tool.to}>
+                <div className={styles.toolText}>
+                  <h3>
+                    <Link to={tool.to}>{tool.title}</Link>
+                  </h3>
+                  <p>{tool.text}</p>
+                </div>
+                <p className={styles.example}>
+                  <span>{tool.from}</span>
+                  <span aria-hidden="true">→</span>
+                  <strong>{tool.result}</strong>
+                </p>
+                <span className={styles.toolCta} aria-hidden="true">
+                  {tool.cta}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.story}>
+        <LazyVideo className={styles.video} />
+        <div className={styles.storyText}>
+          <h2>{home.story.title}</h2>
+          {home.story.text.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <Button type="ghost" to="/about">
+            {home.story.cta}
           </Button>
         </div>
-      </div>
+      </section>
     </>
   );
 }

@@ -38,22 +38,20 @@ export const saveUserPreferenceTheme = createAsyncThunk(
 );
 
 const initialState = {
-  isDesktop: window.innerWidth >= 1366,
   isUserAcceptedPrivacy:
     getStorageItem("TheFoodItUserAcceptedPrivacy") === true,
   errorMessage: "",
   secondsAutoRemoveError: 5,
-  darkMode: getStorageItem("TheFoodItUserIsDarkMode") ?? true,
+  // the user's choice or, without one, the theme of the device
+  darkMode:
+    getStorageItem("TheFoodItUserIsDarkMode") ??
+    window.matchMedia("(prefers-color-scheme: dark)").matches,
 };
 
 const appLayoutSlice = createSlice({
   name: "appLayout",
   initialState,
   reducers: {
-    // Reducer to set the state indicating whether the app is on a desktop
-    setIsDesktop(state, action) {
-      state.isDesktop = action.payload;
-    },
     // Reducer to set an error message in the state
     setErrorMessage(state, action) {
       state.errorMessage = action.payload;
@@ -112,7 +110,6 @@ const appLayoutSlice = createSlice({
 
 // named exports actions
 export const {
-  setIsDesktop,
   setErrorMessage,
   clearErrorMessage,
   setDarkMode,

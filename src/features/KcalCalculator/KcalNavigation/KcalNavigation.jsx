@@ -6,10 +6,10 @@ function KcalNavigation() {
     <nav className={`noSelect ${styles.kcalNav}`}>
       <ul>
         <li>
-          <NavLink to="/kcalCalculator/stats">stats</NavLink>
+          <NavLink to="/kcalcalculator/stats">stats</NavLink>
         </li>
         <li>
-          <NavLink to="/kcalCalculator/calculator">calculator</NavLink>
+          <NavLink to="/kcalcalculator/calculator">calculator</NavLink>
         </li>
       </ul>
     </nav>

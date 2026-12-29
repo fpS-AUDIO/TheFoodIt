@@ -3,14 +3,14 @@
   /* background-color: slategrey; */
   text-align: center;
   text-wrap: balance;
-  color: var(--color-light--0);
+  color: var(--color-light--1);
 }
 
 .disclaimerTitle {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 
 .disclaimerDescription {
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   /* color: var(--color-dark--0) */
 }

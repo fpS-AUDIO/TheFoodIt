@@ -23,8 +23,7 @@
 .initialMessage {
   font-size: 1.6rem;
   text-align: center;
-  text-wrap: balance;
-}
+  }
 
 .statsRow {
   display: grid;
@@ -38,26 +37,26 @@
 }
 
 .statsRow p {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
 }
 
 .statsRowLong .ingredientStats {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
 }
 
 .statsRowLong .ingredientStatsCost {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 600;
 }
 
 .label {
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   font-weight: 600;
   /* text-transform: uppercase; */
 }
 .notice {
   margin-top: 1.2rem;
-  font-size: 1.1rem;
+  font-size: 1.6rem;
 }
 
 .btnsBox{

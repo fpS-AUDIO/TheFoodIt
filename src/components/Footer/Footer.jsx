@@ -1,38 +1,43 @@
 import styles from "./Footer.module.css";
-
 import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { closeMenu } from "../../store/slices/navigationSlice";
+import Logo from "../Logo/Logo";
+import t from "../../i18n";
 
-function Footer({ children }) {
-  const dispatch = useDispatch();
-
+function Footer() {
   return (
-    <>
-      <footer className={styles.footer}>
-        {children}
-        <p className={styles.copyright}>
-          &copy; Copyright {new Date().getFullYear()} by{" "}
-          <a
-            className={styles.link}
-            href="https://github.com/fpS-AUDIO"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Alexander Ivanov
-          </a>
-        </p>
-        <p className={styles.copyright}>
-          <Link
-            className={styles.link}
-            to="/PrivacyPolicy"
-            onClick={() => dispatch(closeMenu())}
-          >
-            Privacy Policy
-          </Link>
-        </p>
-      </footer>
-    </>
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.brand}>
+          <Logo />
+          <p>{t.footer.disclaimer}</p>
+        </div>
+
+        <nav aria-label={t.footer.tools}>
+          <h2>{t.footer.tools}</h2>
+          <ul>
+            <li><Link to="/foodcost">{t.nav.foodCost}</Link></li>
+            <li><Link to="/recipescaler">{t.nav.scaler}</Link></li>
+            <li><Link to="/unitconverter">{t.nav.converter}</Link></li>
+            <li><Link to="/kcalcalculator">{t.nav.kcal}</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label={t.footer.site}>
+          <h2>{t.footer.site}</h2>
+          <ul>
+            <li><Link to="/about">{t.nav.about}</Link></li>
+            <li><Link to="/privacypolicy">{t.footer.privacy}</Link></li>
+            <li><Link to="/settings">{t.nav.settings}</Link></li>
+            <li><a href="/third-party-licenses.txt">{t.footer.licenses}</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p className={styles.copyright}>
+        &copy; {new Date().getFullYear()} TheFoodIt. {t.footer.by} Alexander
+        Ivanov.
+      </p>
+    </footer>
   );
 }
 

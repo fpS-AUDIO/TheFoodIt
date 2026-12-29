@@ -5,10 +5,10 @@ import { Link } from "react-router-dom";
 function About() {
   return (
     <div className={styles.wrapper}>
-      <h2 className={styles.mainTitle}>About TheFoodIt</h2>
+      <h1 className={styles.mainTitle}>About TheFoodIt</h1>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Introduction</h3>
+        <h2 className={styles.secondaryTitle}>Introduction</h2>
         <p className={styles.content}>
           Welcome to TheFoodIt, a small set of free tools for chefs, cooks and
           anyone who loves cooking. It helps you with everyday kitchen maths:
@@ -18,7 +18,7 @@ function About() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>My Story</h3>
+        <h2 className={styles.secondaryTitle}>My Story</h2>
         <p className={styles.content}>
           Hi, I&apos;m Alexander Ivanov, a professional cook with more than 10
           years of experience in the kitchen.
@@ -39,7 +39,7 @@ function About() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>My Vision</h3>
+        <h2 className={styles.secondaryTitle}>My Vision</h2>
         <p className={styles.content}>
           I want TheFoodIt to stay simple, useful and respectful of your
           privacy. Step by step, I plan to add features that solve real kitchen
@@ -48,7 +48,7 @@ function About() {
       </div>
 
       <div className={`${styles.block} ${styles.blockUnderlined}`}>
-        <h3 className={styles.secondaryTitle}>Credits</h3>
+        <h2 className={styles.secondaryTitle}>Credits</h2>
         <p className={styles.content}>
           The homepage video is by{" "}
           <a target="_blank" rel="noopener noreferrer" href="https://www.pexels.com/@cottonbro">
@@ -68,7 +68,7 @@ function About() {
       </div>
 
       <div className={styles.block}>
-        <h3 className={styles.secondaryTitle}>Get in Touch</h3>
+        <h2 className={styles.secondaryTitle}>Get in Touch</h2>
         <p className={styles.content}>
           I&apos;d love to hear from you! Whether you have feedback, questions,
           or simply want to connect, don&apos;t hesitate to reach out. Follow me
@@ -91,7 +91,7 @@ function About() {
         <br />
         <p className={styles.content}>
           For more details on how your data is handled, please review our{" "}
-          <Link to="/PrivacyPolicy">Privacy Policy</Link>.
+          <Link to="/privacypolicy">Privacy Policy</Link>.
         </p>
       </div>
     </div>

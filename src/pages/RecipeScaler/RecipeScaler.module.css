@@ -17,13 +17,17 @@
 
 .title {
   color: var(--color-light--2);
-  font-size: 1.7rem;
+  font-size: 2.4rem;
   font-weight: 800;
 }
 
 .titleSecondary {
+  margin-top: 0.6rem;
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--color-light--0);
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 800;
   padding-bottom: var(--padding--medium);
 }
@@ -40,7 +44,7 @@
   font-size: 1.6rem;
   color: var(--color-light--3);
 
-  border: 0.2rem solid var(--color-dark--0);
+  border: 0.1rem solid var(--color-control);
   border-radius: var(--border-radius--standard);
 
   transition: all 0.3s ease;
@@ -72,7 +76,7 @@
 }
 
 .recipeHeader label {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 600;
 }
 
@@ -116,7 +120,7 @@
 }
 
 .recipeFooter label {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 600;
 }
 

@@ -21,7 +21,6 @@ import {
 
 // general components
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
-import Footer from "../../components/Footer/Footer";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
@@ -302,7 +301,7 @@ function FoodCost() {
 
   return (
     <>
-      <FeatureIntro>
+      <FeatureIntro title="Food Cost Calculator">
         Easily calculate the food cost for any dish. Enter the ingredients and
         their quantities, and our tool will provide a cost analysis, helping you
         manage your budget and pricing with confidence. Consider verifying

@@ -1,79 +1,97 @@
 .button {
-  text-transform: uppercase;
-  padding: 0.9rem 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.8rem;
+  padding: 0.9rem 2rem;
   font-family: inherit;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
   color: var(--color-light--3);
   background-color: transparent;
-  outline: none;
   border: 0.2rem solid currentColor;
-  border-radius: var(--border-radius--standard); /* Slightly rounded corners */
-  cursor: pointer; /* Pointer cursor on hover */
-  text-decoration: none; /* No underline for the button text */
-  box-shadow: var(--box-shadow--btn);
-  transition: all 0.3s ease;
-}
-.button:hover {
-  outline: none;
-  transform: translateY(-0.3rem);
-}
-.button:active {
-  outline: none;
-  transform: translateY(0.3rem) scale(0.98);
+  border-radius: var(--border-radius--standard);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 /* ----- ALL VARIATIONS (PROP 'type') ----- */
 
-.button.back {
-  width: 10rem;
-  border: none;
-  box-shadow: none;
-}
-.button.back:hover {
-  transform: none;
-  background-color: var(--color-dark--0);
-}
-.button.back:active {
-  transform: none;
-}
-
-.button.cta {
+.button.cta,
+.button.submit,
+.button.submitLarge {
+  color: var(--on-brand);
   background-color: var(--color-brand-darkest);
-  border: 0.2rem solid transparent;
+  border-color: transparent;
 }
-.button.cta:hover {
+
+.button.cta:hover,
+.button.submit:hover,
+.button.submitLarge:hover {
   background-color: var(--color-brand-darker);
-}
-
-.button.add {
-  width: 100%;
-  padding: 0.6rem 1.2rem;
-  color: var(--color-light--1);
-  border: 0.2rem solid var(--color-light--0);
-}
-
-.button.delete {
-  width: 4rem;
-  padding: 0.6rem 1.2rem;
-  color: var(--color-delete--2);
-  border: 0.2rem solid var(--color-delete--2);
-}
-
-.button.deleteLarge {
-  padding: 0.6rem 1.2rem;
-  color: var(--color-delete--2);
-  border: 0.2rem solid var(--color-delete--2);
-}
-
-.button.submit {
-  padding: 0.7rem 1.4rem;
-  color: var(--color-brand-darker);
-  border: 0.2rem solid var(--color-brand-darkest);
 }
 
 .button.submitLarge {
   width: 100%;
-  padding: 0.7rem 1.4rem;
-  color: var(--color-brand-darker);
-  border: 0.2rem solid var(--color-brand-darkest);
+}
+
+/* on the green band of the homepage */
+.button.accent {
+  color: #1d1a08;
+  background-color: var(--color-yolk);
+  border-color: transparent;
+}
+
+.button.accent:hover {
+  background-color: #ffd95c;
+}
+
+.button.ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.button.ghost:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.button.back {
+  align-self: flex-start;
+  margin-left: -1.2rem;
+  padding: 0.9rem 1.2rem;
+  border-color: transparent;
+}
+
+.button.back:hover {
+  background-color: var(--color-dark--0);
+}
+
+.button.add {
+  width: 100%;
+  color: var(--color-light--2);
+  border-color: var(--color-control);
+}
+
+.button.add:hover {
+  background-color: var(--color-dark--0);
+}
+
+.button.delete {
+  width: 4.8rem;
+  padding: 0.6rem;
+}
+
+.button.delete,
+.button.deleteLarge {
+  color: var(--color-delete--2);
+}
+
+.button.delete:hover,
+.button.deleteLarge:hover {
+  color: var(--color-dark--2);
+  background-color: var(--color-delete--2);
+  border-color: var(--color-delete--2);
 }

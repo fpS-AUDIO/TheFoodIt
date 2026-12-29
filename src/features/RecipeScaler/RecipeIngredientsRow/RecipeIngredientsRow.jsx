@@ -12,6 +12,7 @@ function RecipeIngredientsRow({
     <div key={index} className={styles.ingredientRow}>
       <NumberInput
         placeholder="Quantity"
+        aria-label={`Quantity ${index + 1}`}
         name="quantity"
         value={ingredient.quantity}
         onChange={(e) => handleIngredientChange(index, e)}
@@ -19,6 +20,7 @@ function RecipeIngredientsRow({
         className={styles.formInput}
       />
       <select
+        aria-label={`Unit ${index + 1}`}
         name="unit"
         value={ingredient.unit}
         onChange={(e) => handleIngredientChange(index, e)}
@@ -34,6 +36,7 @@ function RecipeIngredientsRow({
       <input
         type="text"
         placeholder="Ingredient"
+        aria-label={`Ingredient ${index + 1}`}
         name="name"
         value={ingredient.name}
         onChange={(e) => handleIngredientChange(index, e)}

@@ -39,6 +39,7 @@ function Settings() {
   return (
     <div className={styles.settingsBox}>
       <ButtonBack />
+      <h1>Settings</h1>
       <div className={styles.mainSettings}>
         {/* DARK MODE */}
         <div className={styles.settingsRow}>

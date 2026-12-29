@@ -1,9 +1,11 @@
 import styles from "./FeatureIntro.module.css";
-function FeatureIntro({ children }) {
+
+// Title and short introduction at the top of every tool
+function FeatureIntro({ title, children }) {
   return (
     <div className={styles.intro}>
-      <h4>{children}</h4>
-      <hr className={styles.hrLine} />
+      <h1>{title}</h1>
+      <p>{children}</p>
     </div>
   );
 }

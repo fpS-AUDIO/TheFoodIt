@@ -116,7 +116,7 @@ function UnitConverter() {
 
   return (
     <>
-      <FeatureIntro>
+      <FeatureIntro title="Kitchen Unit Converter">
         Convert between various units of measurement used in cooking. Whether
         you need to switch from ounces to cups, grams to ounces, or any other
         measurement, our tool gives you quick conversions for your recipes.

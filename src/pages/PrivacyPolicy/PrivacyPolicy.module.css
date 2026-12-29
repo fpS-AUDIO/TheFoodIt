@@ -17,19 +17,17 @@
   margin-top: 6.4rem;
 }
 .mainTitle {
-  font-size: 1.8rem;
   margin-bottom: 3.2rem;
 }
 
 .block {
-  text-wrap: balance;
-  margin-bottom: 2.4rem;
+    margin-bottom: 2.4rem;
   color: var(--color-light--2);
 }
 
 .block ul {
   list-style-position: inside;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   margin: 1.2rem 0;
 }
 
@@ -47,12 +45,12 @@
 }
 
 .secondaryTitle {
-  font-size: 1.6rem;
+  font-size: 2.4rem;
   margin-bottom: 1rem;
 }
 
 .content {
-  font-size: 1.3rem;
+  font-size: 1.6rem;
 }
 /* ----- DESKTOP MEDIA QUERIES ----- */
 

@@ -1,100 +1,285 @@
-.homepage {
-  /* position */
-  position: relative;
-  z-index: 2;
+/* ----- FIRST SCREEN ----- */
 
-  /* sizes */
-  width: 100%;
-  height: 100%;
-  padding: 3rem;
-  padding-top: 10rem;
+.hero {
+  padding: clamp(3.2rem, 5vw, 5.6rem) var(--gutter);
+  color: #fff;
+  background-color: var(--color-basil);
+}
 
-  /* background */
-  /* background-image: linear-gradient(
-      0deg,
-      rgba(35, 37, 47, 1) 10%,
-      rgba(35, 37, 47, 0.6) 100%
-    ),
-    url("../../assets/ciotola-tonda-piatto.jpg");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center; */
+.heroInner,
+.inner,
+.main {
+  max-width: calc(var(--page-width) - 2 * var(--gutter));
+  margin: 0 auto;
+}
 
-  /* fonts */
-  text-wrap: balance;
-  text-align: center;
+.heroInner {
+  display: grid;
+  gap: 4rem;
+}
 
-  /* flexbox */
+.heroText h1 {
+  font-size: clamp(4.4rem, 7.2vw, 8rem);
+  line-height: 0.98;
+  color: #fff;
+}
+
+.heroText p {
+  max-width: 54ch;
+  margin-top: 2rem;
+  font-size: 1.8rem;
+}
+
+.actions {
   display: flex;
-  flex-flow: column nowrap;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 1.2rem 2.4rem;
+  margin-top: 2.8rem;
 }
 
-.bgVideo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  z-index: -1;
-
-  /* opacity: 0.75; */
-
-  overflow: hidden;
+.heroLink {
+  padding: 1.2rem 0;
+  color: #fff;
+  text-underline-offset: 0.4rem;
 }
 
-.bgVideoContent {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.heroText .facts {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  color: #d3e3cd;
 }
 
-.homeOverlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  /* background: linear-gradient(
-    0deg,
-    rgba(35, 37, 47, 1) 10%,
-    rgba(35, 37, 47, 0.7) 50%
-  ); */
+/* ----- SECTIONS ----- */
 
-  background: linear-gradient(
-    0deg,
-    var(--color-homepage-overlay--1) 10%,
-    var(--color-homepage-overlay--2) 50%
-  );
-  
-  opacity: 1;
-  z-index: 1;
+.band {
+  padding: clamp(5.6rem, 8vw, 10.4rem) var(--gutter);
 }
 
-.content {
-  position: relative;
-  z-index: 2;
-}
-.heading1 {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
-  color: var(--color-light--3);
+.raised {
+  background-color: var(--color-dark--1);
+  border-top: 0.1rem solid var(--color-dark--0);
 }
 
-.heading3 {
-  font-size: 1.75rem;
-  margin-bottom: 1rem;
-  color: var(--color-light--2);
+.band h2,
+.storyText h2 {
+  font-size: clamp(3.4rem, 5vw, 5.2rem);
 }
 
-.paragraph {
-  font-size: 1.35rem;
-  margin-bottom: 3rem;
+.lead {
+  max-width: 60ch;
+  margin-top: 1.2rem;
+  font-size: 1.8rem;
+}
+
+/* main tool */
+
+.main {
+  display: grid;
+  gap: 4rem;
+}
+
+.mainText p {
+  max-width: 48ch;
+  margin: 1.6rem 0 2.4rem;
+  font-size: 1.8rem;
+}
+
+.mainText .small {
+  margin-bottom: 0;
+  font-size: 1.5rem;
   color: var(--color-light--1);
 }
 
+.steps {
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 0 0 2.8rem 6.4rem;
+  counter-increment: step;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--on-brand);
+  background-color: var(--color-brand-darkest);
+  border-radius: 50%;
+}
+
+/* the line that joins one step to the next */
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 2.1rem;
+  top: 4.4rem;
+  bottom: 0;
+  width: 0.2rem;
+  background-color: var(--color-dark--0);
+}
+
+.steps h3,
+.tools h3 {
+  font-size: 2.6rem;
+}
+
+.steps p {
+  max-width: 52ch;
+  margin-top: 0.6rem;
+}
+
+/* other tools: one row each, all clickable */
+
+.tools {
+  margin-top: 3.2rem;
+  list-style: none;
+  border-top: 0.1rem solid var(--color-dark--0);
+}
+
+.tools li {
+  position: relative;
+  display: grid;
+  gap: 1.2rem;
+  padding: 2.8rem 0;
+  border-bottom: 0.1rem solid var(--color-dark--0);
+}
+
+.tools h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tools h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tools li:hover h3 a,
+.toolCta {
+  color: var(--color-link);
+}
+
+.toolText p {
+  max-width: 56ch;
+  margin-top: 0.6rem;
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  color: var(--color-light--1);
+}
+
+.example strong {
+  font-family: var(--font-title);
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: var(--color-light--3);
+}
+
+.toolCta {
+  font-weight: 700;
+}
+
+.tools li:hover .toolCta {
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+/* ----- WHO MAKES IT ----- */
+
+.story {
+  display: grid;
+  color: #fff;
+  background-color: var(--color-basil);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 36rem;
+  object-fit: cover;
+}
+
+.storyText {
+  padding: clamp(4rem, 7vw, 9.6rem) var(--gutter);
+}
+
+.storyText h2 {
+  color: #fff;
+}
+
+.storyText p {
+  max-width: 54ch;
+  margin-top: 1.6rem;
+  font-size: 1.7rem;
+}
+
+.storyText a {
+  margin-top: 2.8rem;
+}
+
+/* ----- LARGER SCREENS ----- */
+
+@media (min-width: 700px) {
+  .tools li {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 4rem;
+  }
+
+  .toolCta {
+    grid-column: 1;
+  }
+}
+
 @media (min-width: 900px) {
-  .homepage {
-    justify-content: center;
+  .heroInner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(4rem, 6vw, 8rem);
+  }
+
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(4rem, 6vw, 8rem);
+  }
+
+  .tools li {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.7fr);
+  }
+
+  .toolCta {
+    grid-column: auto;
+    text-align: right;
+  }
+
+  .story {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .video {
+    max-height: none;
+    min-height: 48rem;
   }
 }

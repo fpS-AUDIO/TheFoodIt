@@ -1,7 +1,16 @@
 .main {
-  background-color: var(--color-dark--2);
-  overflow-x: hidden;
-  overflow-y: scroll;
+  flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+.main:focus {
+  outline: none !important;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
 }

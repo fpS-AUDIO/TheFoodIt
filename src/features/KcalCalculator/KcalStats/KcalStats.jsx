@@ -3,7 +3,6 @@ import styles from "./KcalStats.module.css";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
-import { generatePDF } from "./KcalStatsPdfHelper";
 
 import {
   calculateBMI,
@@ -65,7 +64,9 @@ function KcalStats() {
   // path to logo file
   const logoPath = `${import.meta.env.VITE_PUBLIC_URL}TheFoodIt-logo.png`;
   // function to generate the pdf
-  function handleGeneratePDF() {
+  async function handleGeneratePDF() {
+    // the PDF library is heavy: it is downloaded only when needed
+    const { generatePDF } = await import("./KcalStatsPdfHelper");
     generatePDF(kcalCalculator.userKcalFormData, statsResults, logoPath);
   }
 

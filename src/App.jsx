@@ -1,6 +1,6 @@
 // EXTERNAL LIBRARIES
 import { Suspense, lazy } from "react";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 // REDUX (TOOLKIT)
@@ -8,7 +8,6 @@ import { Provider } from "react-redux";
 import store from "./store/store";
 
 // CUSTOM PAGE COMPONENTS
-import ProtectedRoute from "./pages/ProtectedRoute/ProtectedRoute";
 import Homepage from "./pages/Homepage/Homepage";
 
 // LAZY LOADING PAGES
@@ -28,17 +27,19 @@ import MainContent from "./components/MainContent/MainContent";
 import SpinnerFullPage from "./components/SpinnerFullPage/SpinnerFullPage";
 
 // CUSTOM FEATURE COMPONENTS
-import KcalStats from "./features/KcalCalculator/KcalStats/KcalStats";
-import KcalCalculatorForm from "./features/KcalCalculator/KcalCalculatorForm/KcalCalculatorForm";
-import Settings from "./pages/Settings/Settings";
-
-// Determine the initial theme from localStorage
-// Defaults to true (dark mode) unless explicitly set to "false"
-const initialDarkMode =
-  localStorage.getItem("TheFoodItUserIsDarkMode") !== "false";
+const KcalStats = lazy(() =>
+  import("./features/KcalCalculator/KcalStats/KcalStats")
+);
+const KcalCalculatorForm = lazy(() =>
+  import("./features/KcalCalculator/KcalCalculatorForm/KcalCalculatorForm")
+);
+const Settings = lazy(() => import("./pages/Settings/Settings"));
 
 // Apply the theme before rendering
-document.body.setAttribute("data-theme", initialDarkMode ? "dark" : "light");
+document.body.setAttribute(
+  "data-theme",
+  store.getState().appLayout.darkMode ? "dark" : "light"
+);
 
 const router = createBrowserRouter([
   {
@@ -53,50 +54,50 @@ const router = createBrowserRouter([
           },
           {
             element: <PrivacyPolicy />,
-            path: "/privacyPolicy",
+            path: "/privacypolicy",
           },
           {
-            element: <ProtectedRoute />,
+            element: <FoodCost />,
+            path: "/foodcost",
+          },
+          {
+            element: <KcalCalculator />,
+            path: "/kcalcalculator",
             children: [
               {
-                element: <FoodCost />,
-                path: "/foodcost",
+                // opening the page shows the form at once
+                index: true,
+                element: <Navigate to="/kcalcalculator/calculator" replace />,
               },
               {
-                element: <KcalCalculator />,
-                path: "/kcalCalculator",
-                children: [
-                  {
-                    element: <KcalStats />,
-                    path: "/kcalCalculator/stats",
-                  },
-                  {
-                    element: <KcalCalculatorForm />,
-                    path: "/kcalCalculator/calculator",
-                  },
-                ],
+                element: <KcalStats />,
+                path: "/kcalcalculator/stats",
               },
               {
-                element: <RecipeScaler />,
-                path: "/recipescaler",
-              },
-              {
-                element: <UnitConverter />,
-                path: "/unitconverter",
-              },
-              {
-                element: <Settings />,
-                path: "/settings",
-              },
-              {
-                element: <About />,
-                path: "/about",
-              },
-              {
-                element: <PageNotFound />,
-                path: "*",
+                element: <KcalCalculatorForm />,
+                path: "/kcalcalculator/calculator",
               },
             ],
+          },
+          {
+            element: <RecipeScaler />,
+            path: "/recipescaler",
+          },
+          {
+            element: <UnitConverter />,
+            path: "/unitconverter",
+          },
+          {
+            element: <Settings />,
+            path: "/settings",
+          },
+          {
+            element: <About />,
+            path: "/about",
+          },
+          {
+            element: <PageNotFound />,
+            path: "*",
           },
         ],
       },
