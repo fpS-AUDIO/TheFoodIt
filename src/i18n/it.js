@@ -99,15 +99,15 @@ const it = {
         },
         {
           title: "Aggiungi gli ingredienti",
-          text: "Quantità e prezzo d'acquisto al chilo, al litro o al pezzo. Puoi scrivere 12,50 o 12.50.",
+          text: "Quantità, prezzo d'acquisto e scarto. Il risultato si aggiorna mentre scrivi, con 12,50 o 12.50.",
         },
         {
           title: "Scarica la scheda in PDF",
-          text: "Dosi per porzione, costo di ogni ingrediente, costo totale e percentuale di food cost.",
+          text: "Dosi, scarti, costi, allergeni segnati e procedimento. C'è anche una copia per la cucina, senza costi.",
         },
       ],
       cta: "Crea la tua scheda",
-      note: "La scheda non comprende ancora procedimento, foto e allergeni.",
+      note: "Le schede restano nel tuo browser e puoi esportarle in un backup. Le foto non sono ancora disponibili.",
     },
 
     tools: {

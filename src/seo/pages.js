@@ -17,7 +17,7 @@ export const pages = [
     lang: "it",
     title: "Calcolo food cost con scheda in PDF | TheFoodIt",
     description:
-      "Calcola gratis il food cost di un piatto: inserisci ingredienti e prezzi, ottieni il costo per porzione e la percentuale, poi scarica la scheda in PDF.",
+      "Calcola gratis food cost, scarti, margine e prezzo di vendita di un piatto. Salva le schede tecniche nel browser e scaricale in PDF.",
   },
   {
     path: "/recipescaler",

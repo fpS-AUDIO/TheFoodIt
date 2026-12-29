@@ -1,399 +1,345 @@
 import styles from "./FoodCost.module.css";
-
-import { useCallback, useState, useMemo } from "react";
-
-import { useDispatch, useSelector } from "react-redux";
-import {
-  clearErrorMessage,
-  setErrorMessage,
-} from "../../store/slices/appLayoutSlice";
-import { updateFoodCostData } from "../../store/slices/foodCostSlice";
-
-import {
-  allowedUnits,
-  unitPriceConversion,
-  convertUnitNameToBase,
-  convertUnitToBase,
-  calculateIngredientOnePortionValue,
-  calculateIngredientCost,
-  calculateFoodCostPercentage,
-} from "./FoodCostHelper";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useDispatch } from "react-redux";
+import toast from "react-hot-toast";
 
 // general components
-import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 import Accordion from "../../components/Accordion/Accordion";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
-import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
 
 // feature components
-import FoodCostIngredientRow from "../../features/FoodCost/FoodCostIngredientRow/FoodCostIngredientRow";
-import FoodCostResults from "../../features/FoodCost/FoodCostResults/FoodCostResults";
+import Field from "../../features/FoodCost/Field";
+import IngredientsEditor from "../../features/FoodCost/IngredientsEditor";
+import ResultsPanel from "../../features/FoodCost/ResultsPanel";
+import SheetArchive from "../../features/FoodCost/SheetArchive";
+import SheetDetails from "../../features/FoodCost/SheetDetails";
+import { formatCost } from "../../features/FoodCost/formatCost";
+import {
+  calculateSheet,
+  cleanSheet,
+  createId,
+  createSheet,
+  isSheetEmpty,
+} from "../../features/FoodCost/foodCostModel";
+import {
+  deleteSheet,
+  importSheets,
+  moveOldCalculation,
+  readSheets,
+  saveSheet,
+} from "../../features/FoodCost/foodCostStorage";
 
 // texts
 import t from "../../i18n/foodCost";
+import { formatNumber } from "../../i18n";
 
-/*  ----- COMPONENT WORKFLOW DESCRIPTION -----
+function readAtStart() {
+  moveOldCalculation();
+  return readSheets();
+}
 
-1. Input Validation:
-    - Ensure all required fields for the dish and ingredients are completed.
-    - DISH: Validate that the selling price and number of servings are positive numbers greater than zero.
-    - INGREDIENTS: Validate that each ingredient has a name, quantity, unit, and price, and that quantity and price are positive numbers greater than zero.
-    - If validation fails, display an appropriate error message using the global state and halt further processing.
-
-2. Create the actualFoodCostData object:
-    - Populate the object with necessary information for calculations and UI output.
-    - Example object structure:
-      {
-        dishName: "",
-        sellingPrice: 0,
-        totalIngredientsCost: 0,
-        foodCostPercentage: 0,
-        numberInitialServings: 0,
-        ingredients: [
-          {
-            name: "",
-            originalValue: 0,
-            convertedValue: 0,
-            onePortionValue: 0,
-            price: 0,
-            originalUnit: "",
-            baseUnit: "",
-            priceUnit: "",
-            finalCostPerPortion: 0,
-          },
-        ],
-      };
-
-3. Unit Conversion:
-    - Convert ingredient quantities to base units for calculation:
-      - If the unit is kg or l, convert to g or ml: convertedValue = originalValue * 1000.
-      - Otherwise: convertedValue = originalValue.
-    - Calculate the weight/value of each ingredient per one portion:
-      - onePortionValue = convertedValue / total number of servings.
-
-4. Calculate Ingredient Costs:
-    - Loop through actualFoodCostData.ingredients to compute the actual cost for each ingredient.
-      - For non-piece units: finalCostPerPortion = (price * onePortionValue) / 1000.
-      - For piece units: finalCostPerPortion = price * onePortionValue.
-    - Round the final cost to a maximum of three decimal places.
-
-5. Calculate Total Ingredients Cost:
-    - Sum the finalCostPerPortion of each ingredient to get the total cost of ingredients.
-
-6. Calculate Food Cost Percentage:
-    - foodCostPercentage = (totalIngredientsCost / sellingPrice) * 100.
-
-7. Update Global State:
-    - Update the global state with the calculated actualFoodCostData.
-
-8. Display Results:
-    - Display the calculated food cost data in the UI using the updated global state.
-
-9. Reset Form:
-    - After successful submission and calculation, reset the local state to the initial state to clear the form.
-*/
-
+// How it works: "sheet" is the sheet on the screen. Every change recalculates
+// the result at once (foodCostModel.js) and, half a second after the last key,
+// saves the sheet in the browser (foodCostStorage.js).
 function FoodCost() {
-  // Global State
   const dispatch = useDispatch();
-  const foodCost = useSelector((store) => store.foodCost);
+  const [sheets, setSheets] = useState(readAtStart);
+  const [sheet, setSheet] = useState(() => sheets[0] ?? createSheet());
+  const [status, setStatus] = useState("saved");
+  const [isResultVisible, setIsResultVisible] = useState(true);
+  const unsavedRef = useRef(null); // the sheet with changes not saved yet
+  const resultRef = useRef(null);
 
-  // Local state initialization using useMemo for memoization
-  const initialState = useMemo(
-    () => ({
-      dishName: "",
-      sellingPrice: "",
-      numPortionsIngredients: "",
-      ingredients: [
-        {
-          name: "",
-          quantity: "",
-          unit: allowedUnits[0],
-          price: "",
-          priceUnit: "",
-        },
-        {
-          name: "",
-          quantity: "",
-          unit: allowedUnits[0],
-          price: "",
-          priceUnit: "",
-        },
-      ],
-    }),
-    []
-  );
+  const result = useMemo(() => calculateSheet(sheet), [sheet]);
 
-  const [localState, setLocalState] = useState(initialState);
+  // ----- saving -----
 
-  // Function to update local state
-  function handleUpdateLocalState(event) {
-    const { name, value } = event.target;
-    setLocalState((prevState) => ({ ...prevState, [name]: value }));
+  function saveNow() {
+    const unsaved = unsavedRef.current;
+    if (!unsaved) return;
+    unsavedRef.current = null;
+    const saved = saveSheet(unsaved, dispatch);
+    const isSaved = saved.some(
+      ({ id, updatedAt }) => id === unsaved.id && updatedAt === unsaved.updatedAt
+    );
+    setSheets(saved);
+    setStatus(isSaved ? "saved" : "error");
   }
 
-  // Function to remove ingredient
-  function handleRemoveIngredient(event) {
-    event.preventDefault();
-    if (localState.ingredients.length <= 1) return;
-    setLocalState((prevState) => ({
-      ...prevState,
-      ingredients: prevState.ingredients.slice(0, -1),
-    }));
-  }
+  // always the latest version, for the events below
+  const saveNowRef = useRef(saveNow);
+  useEffect(() => {
+    saveNowRef.current = saveNow;
+  });
 
-  // Function to add ingredient
-  function handleAddIngredient(event) {
-    event.preventDefault();
-    setLocalState((prevState) => ({
-      ...prevState,
-      ingredients: [
-        ...prevState.ingredients,
-        {
-          name: "",
-          quantity: "",
-          unit: allowedUnits[0],
-          price: "",
-          priceUnit: "",
-        },
-      ],
-    }));
-  }
+  useEffect(() => {
+    if (!unsavedRef.current) return;
+    const timer = setTimeout(() => saveNowRef.current(), 500);
+    return () => clearTimeout(timer);
+  }, [sheet]);
 
-  // Function for controlled elements in <FoodCostIngredientRow/>
-  const handleIngredientChange = useCallback(
-    function (index, event) {
-      const { name, value } = event.target;
-      const newIngredients = localState.ingredients.map((ingredient, i) =>
-        i === index ? { ...ingredient, [name]: value } : ingredient
-      );
-      setLocalState((prevState) => ({
-        ...prevState,
-        ingredients: newIngredients,
-      }));
-    },
-    [localState.ingredients]
-  );
-
-  // Validate inputs function
-  function validateInputs() {
-    // Check if dishName, sellingPrice, and numPortionsIngredients are filled
-    if (
-      !localState.dishName ||
-      !localState.sellingPrice ||
-      !localState.numPortionsIngredients
-    ) {
-      return t.errors.dish;
-    }
-
-    // Check if sellingPrice and numPortionsIngredients are positive numbers greater than zero
-    if (
-      !(Number(localState.sellingPrice) > 0) ||
-      !(Number(localState.numPortionsIngredients) > 0)
-    ) {
-      return t.errors.dishNumbers;
-    }
-
-    // Check if each ingredient has name, quantity, unit, and price filled, and that quantity and price are positive numbers
-    for (const ingredient of localState.ingredients) {
-      if (
-        !ingredient.name ||
-        !ingredient.quantity ||
-        !ingredient.price ||
-        !ingredient.unit
-      ) {
-        return t.errors.ingredient;
-      }
-      if (
-        !(Number(ingredient.quantity) > 0) ||
-        !(Number(ingredient.price) > 0)
-      ) {
-        return t.errors.ingredientNumbers;
-      }
-    }
-
-    return null;
-  }
-
-  // Function to create actualFoodCostData object
-  function createActualFoodCostData(state) {
-    const actualFoodCostData = {
-      dishName: state.dishName,
-      sellingPrice: Number(state.sellingPrice),
-      totalIngredientsCost: 0,
-      foodCostPercentage: 0,
-      numberInitialServings: Number(state.numPortionsIngredients),
-      ingredients: state.ingredients.map((ingredient) => ({
-        name: ingredient.name,
-        originalValue: Number(ingredient.quantity),
-        convertedValue: convertUnitToBase(
-          Number(ingredient.quantity),
-          ingredient.unit
-        ),
-        onePortionValue: 0,
-        price: Number(ingredient.price),
-        originalUnit: ingredient.unit,
-        baseUnit: convertUnitNameToBase(ingredient.unit),
-        priceUnit: unitPriceConversion[ingredient.unit],
-        finalCostPerPortion: 0,
-      })),
+  // leaving the page or closing the tab doesn't lose the last keys
+  useEffect(() => {
+    const save = () => saveNowRef.current();
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.removeEventListener("pagehide", save);
+      save();
     };
+  }, []);
 
-    // Calculate the weight/value of each ingredient per one portion
-    actualFoodCostData.ingredients = actualFoodCostData.ingredients.map(
-      (ingredient) => ({
-        ...ingredient,
-        onePortionValue: calculateIngredientOnePortionValue(
-          ingredient.convertedValue,
-          actualFoodCostData.numberInitialServings
-        ),
-      })
+  // on phones the result is under the form: a small bar shows it meanwhile
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsResultVisible(entry.isIntersecting)
     );
+    observer.observe(resultRef.current);
+    return () => observer.disconnect();
+  }, []);
 
-    // Calculate the actual cost for each ingredient
-    actualFoodCostData.ingredients = actualFoodCostData.ingredients.map(
-      (ingredient) => ({
-        ...ingredient,
-        finalCostPerPortion: calculateIngredientCost(
-          ingredient.originalUnit,
-          ingredient.price,
-          ingredient.onePortionValue
-        ),
-      })
-    );
+  // ----- changes -----
 
-    // Calculate totalIngredientsCost
-    actualFoodCostData.totalIngredientsCost =
-      actualFoodCostData.ingredients.reduce((totalCosts, ingredient) => {
-        return totalCosts + ingredient.finalCostPerPortion;
-      }, 0);
-
-    // Calculate actual foodCostPercentage
-    actualFoodCostData.foodCostPercentage = calculateFoodCostPercentage(
-      actualFoodCostData.totalIngredientsCost,
-      actualFoodCostData.sellingPrice
-    );
-
-    return actualFoodCostData;
+  function update(change) {
+    const next = { ...change(sheet), updatedAt: Date.now() };
+    const isKnown = sheets.some(({ id }) => id === next.id);
+    setSheet(next);
+    if (isKnown || !isSheetEmpty(next)) {
+      unsavedRef.current = next;
+      setStatus("saving");
+    }
   }
 
-  // Function to handle form submission
-  function handleSubmitFoodCost(event) {
-    event.preventDefault();
+  function handleChange(e) {
+    const { name, value } = e.target;
+    update((current) => ({ ...current, [name]: value }));
+  }
 
-    // Validate inputs
-    const error = validateInputs();
-    if (error) {
-      dispatch(setErrorMessage(error));
+  function show(next, isNew) {
+    saveNow();
+    setSheet(next);
+    setStatus("saved");
+    if (isNew) {
+      unsavedRef.current = next;
+      setStatus("saving");
+    }
+  }
+
+  function handleNew() {
+    // VAT and target are usually the same for the whole menu
+    show(createSheet({ vat: sheet.vat, target: sheet.target }), false);
+    document.getElementById("dish-name").focus();
+  }
+
+  function handleDuplicate(original) {
+    show(
+      cleanSheet({
+        ...original,
+        id: createId(),
+        updatedAt: Date.now(),
+        name: t.copyOf(original.name.trim() || t.noName),
+      }),
+      true
+    );
+  }
+
+  function handleDelete(id) {
+    if (id === sheet.id) unsavedRef.current = null;
+    else saveNow();
+    const left = deleteSheet(id, dispatch);
+    setSheets(left);
+    if (id === sheet.id) {
+      setSheet(left[0] ?? createSheet());
+      setStatus("saved");
+    }
+  }
+
+  function handleImport(imported) {
+    saveNow();
+    const { sheets: all, changed } = importSheets(imported, dispatch);
+    setSheets(all);
+    // shows the newest version of the open sheet, or the first one after an empty page
+    const current = all.find(({ id }) => id === sheet.id);
+    if (current) setSheet(current);
+    else if (isSheetEmpty(sheet) && all[0]) setSheet(all[0]);
+    return changed;
+  }
+
+  function handleExample() {
+    show(cleanSheet({ ...t.example, id: createId(), updatedAt: Date.now() }), true);
+    toast(t.exampleNote);
+  }
+
+  async function handlePdf(kitchen) {
+    if (result.portions === null || result.count === 0) {
+      toast.error(t.pdf.needData);
+      document.getElementById("portions").focus();
       return;
     }
-
-    // Clear any existing error messages
-    dispatch(clearErrorMessage());
-
-    // Create the actualFoodCostData object
-    const actualFoodCostData = createActualFoodCostData(localState);
-
-    // Update global state with the calculated actualFoodCostData
-    dispatch(updateFoodCostData(actualFoodCostData));
-
-    // Reset the form
-    setLocalState(initialState);
+    if (result.incomplete > 0) {
+      toast.error(t.pdf.needComplete);
+      const row = result.rows.find((item) => item.status === "incomplete");
+      document.getElementById(`${row.missing[0]}-${row.id}`).focus();
+      return;
+    }
+    try {
+      // the PDF library is heavy: it is downloaded only when needed
+      const { createFoodCostPdf } = await import("../../features/FoodCost/foodCostPdf");
+      const { hasUnknownCharacters } = await createFoodCostPdf(sheet, result, kitchen);
+      if (hasUnknownCharacters) toast(t.pdf.characters);
+    } catch {
+      toast.error(t.pdf.error);
+    }
   }
 
   return (
-    <>
-      <FeatureIntro title={t.title}>{t.intro}</FeatureIntro>
+    <div className={styles.page}>
+      <div className={styles.intro}>
+        <h1>{t.title}</h1>
+        <p>{t.intro}</p>
+      </div>
 
-      <div className={styles.wrapper}>
-        {foodCost.userFoodCostData ? (
-          <FoodCostResults />
-        ) : (
-          <form className={styles.contentBox} onSubmit={handleSubmitFoodCost}>
-            <div className={styles.contentHeader}>
-              <div className={styles.headerRow}>
-                <label htmlFor="dishName" className={styles.label}>
-                  {t.form.dishName}
-                </label>
-                <input
-                  id="dishName"
-                  name="dishName"
-                  type="text"
-                  required
-                  placeholder={t.form.dishPlaceholder}
-                  className={styles.inputText}
-                  value={localState.dishName}
-                  onChange={handleUpdateLocalState}
-                />
-              </div>
-              <div className={`${styles.headerRow} ${styles.long}`}>
-                <label htmlFor="sellingPrice" className={styles.label}>
-                  {t.form.sellingPrice}
-                </label>
-                <NumberInput
-                  id="sellingPrice"
-                  name="sellingPrice"
-                  required
-                  placeholder="12"
-                  className={styles.inputNumber}
-                  value={localState.sellingPrice}
-                  onChange={handleUpdateLocalState}
-                />
-                <p className={styles.label}>€</p>
-              </div>
+      <SheetArchive
+        sheets={sheets}
+        currentId={sheet.id}
+        onNew={handleNew}
+        onOpen={(next) => show(next, false)}
+        onDuplicate={handleDuplicate}
+        onDelete={handleDelete}
+        onImport={handleImport}
+      />
 
-              <div className={`${styles.headerRow} ${styles.long}`}>
-                <label
-                  htmlFor="numPortionsIngredients"
-                  className={styles.label}
-                >
-                  {t.form.servingsFor}
-                </label>
-                <NumberInput
-                  id="numPortionsIngredients"
-                  name="numPortionsIngredients"
-                  required
-                  placeholder="8"
-                  className={styles.inputNumber}
-                  value={localState.numPortionsIngredients}
-                  onChange={handleUpdateLocalState}
-                />
-                <p className={styles.label}>{t.form.servings}</p>
-              </div>
+      <div className={styles.columns}>
+        <div className={styles.form}>
+          <section className={styles.section}>
+            <h2>{t.dish.title}</h2>
+            <div className={styles.dish}>
+              <Field
+                id="dish-name"
+                label={t.dish.name}
+                className={styles.full}
+                render={(props) => (
+                  <input
+                    {...props}
+                    name="name"
+                    type="text"
+                    maxLength={80}
+                    autoComplete="off"
+                    placeholder={t.dish.namePlaceholder}
+                    value={sheet.name}
+                    onChange={handleChange}
+                  />
+                )}
+              />
+              <Field
+                id="portions"
+                label={t.dish.portions}
+                render={(props) => (
+                  <NumberInput
+                    {...props}
+                    name="portions"
+                    maxLength={6}
+                    placeholder="4"
+                    value={sheet.portions}
+                    onChange={handleChange}
+                  />
+                )}
+              />
+              <Field
+                id="selling-price"
+                label={t.dish.price}
+                suffix="€"
+                render={(props) => (
+                  <NumberInput
+                    {...props}
+                    name="price"
+                    maxLength={10}
+                    placeholder="13"
+                    value={sheet.price}
+                    onChange={handleChange}
+                  />
+                )}
+              />
+              <Field
+                id="vat"
+                label={t.dish.vat}
+                suffix="%"
+                render={(props) => (
+                  <NumberInput
+                    {...props}
+                    aria-describedby="vat-hint"
+                    name="vat"
+                    maxLength={5}
+                    placeholder="0"
+                    value={sheet.vat}
+                    onChange={handleChange}
+                  />
+                )}
+              />
+              <p id="vat-hint" className={styles.vatHint}>
+                {t.dish.vatHint}
+              </p>
             </div>
+          </section>
 
-            <div className={styles.contentBody}>
-              {localState.ingredients.map((ingredient, index) => (
-                <FoodCostIngredientRow
-                  index={index}
-                  key={index}
-                  ingredient={ingredient}
-                  units={allowedUnits}
-                  handleIngredientChange={handleIngredientChange}
-                />
-              ))}
-            </div>
-            <div className={styles.contentFooter}>
-              <div className={styles.footerBtnBox}>
-                <Button type={"add"} htmlType="button" onClick={handleAddIngredient}>
-                  {t.form.add}
-                </Button>
-                <Button type={"delete"} htmlType="button" label={t.form.remove} onClick={handleRemoveIngredient}>
-                  —
-                </Button>
-              </div>
-              <Button type={"submitLarge"} onClick={handleSubmitFoodCost}>
-                {t.form.submit}
-              </Button>
-            </div>
-          </form>
+          <section className={styles.section}>
+            <h2>{t.ingredients.title}</h2>
+            <p className={styles.hint}>{t.ingredients.hint}</p>
+            <IngredientsEditor
+              key={sheet.id}
+              ingredients={sheet.ingredients}
+              rows={result.rows}
+              onChange={(change) =>
+                update((current) => ({
+                  ...current,
+                  ingredients: change(current.ingredients),
+                }))
+              }
+            />
+          </section>
+
+          <SheetDetails
+            allergens={sheet.allergens}
+            method={sheet.method}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div id="result" ref={resultRef} className={styles.result}>
+          <ResultsPanel
+            sheet={sheet}
+            result={result}
+            status={status}
+            onChange={handleChange}
+            onExample={isSheetEmpty(sheet) ? handleExample : null}
+            onPdf={handlePdf}
+          />
+        </div>
+
+        {result.count > 0 && !isResultVisible && (
+          <a className={styles.bar} href="#result">
+            <span>
+              {t.results.portionCost}{" "}
+              <strong>
+                {result.portionCost === null ? "—" : formatCost(result.portionCost)}
+              </strong>
+            </span>
+            <span>
+              {t.results.foodCost}{" "}
+              <strong>
+                {result.foodCost === null ? "—" : `${formatNumber(result.foodCost, 1)}%`}
+              </strong>
+            </span>
+            <span className={styles.barLink}>{t.results.seeResult}</span>
+          </a>
         )}
+      </div>
 
+      <div className={styles.faq}>
         <Accordion topics={t.faq} />
         <Disclairmer message={t.disclaimer} />
       </div>
-    </>
+    </div>
   );
 }
 

@@ -19,6 +19,6 @@ export function unitName(unit) {
 // Amount written for a cook: from 1000 g or ml it becomes kg or l
 export function formatDose(value, unit) {
   if (value >= 1000 && (unit === "g" || unit === "ml"))
-    return `${formatNumber(value / 1000)} ${unit === "g" ? "kg" : "l"}`;
-  return `${formatNumber(value)} ${unitName(unit)}`;
+    return `${formatNumber(value / 1000, 0, 2)} ${unit === "g" ? "kg" : "l"}`;
+  return `${formatNumber(value, 0, 2)} ${unitName(unit)}`;
 }

@@ -12,5 +12,5 @@
 .loading {
   display: grid;
   place-items: center;
-  min-height: 80vh;
+  min-height: 100vh; /* the footer stays out of sight and does not jump */
 }

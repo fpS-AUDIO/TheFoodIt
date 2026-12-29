@@ -1,0 +1,115 @@
+.archive {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1rem;
+}
+
+.details {
+  min-width: 0;
+}
+
+/* browsers put a hidden box inside <details> that stops the inherited value */
+.details > * {
+  box-sizing: border-box;
+}
+
+.details[open] {
+  grid-column: 1 / -1;
+}
+
+.details summary,
+.new,
+.buttons button {
+  min-height: 4.4rem;
+  padding: 0.8rem 1.4rem;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-light--3);
+  background-color: var(--color-dark--1);
+  border: 0.1rem solid var(--color-control);
+  border-radius: var(--border-radius--standard);
+  cursor: pointer;
+}
+
+.details summary:hover,
+.new:hover,
+.buttons button:hover:not(:disabled) {
+  background-color: var(--color-dark--0);
+}
+
+.panel {
+  margin-top: 1rem;
+  padding: 0.4rem 1.6rem 1.6rem;
+  background-color: var(--color-dark--1);
+  border: 0.1rem solid var(--color-dark--0);
+  border-radius: var(--border-radius--standard);
+}
+
+.panel > p {
+  padding: 1.2rem 0;
+}
+
+.panel ul {
+  max-height: 42rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.panel li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.4rem;
+  padding: 1.2rem 0;
+  border-bottom: 0.1rem solid var(--color-dark--0);
+}
+
+.info {
+  display: grid;
+  flex: 1 1 20rem;
+  min-width: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.info span,
+.backup p {
+  font-size: 1.4rem;
+  color: var(--color-light--1);
+}
+
+.backup p {
+  max-width: 70ch;
+  margin: 1.4rem 0 1rem;
+  line-height: 1.45;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.buttons button {
+  font-size: 1.5rem;
+}
+
+.buttons button:disabled {
+  color: var(--color-light--1);
+  background: none;
+  border-color: transparent;
+  cursor: default;
+}
+
+.buttons .delete {
+  color: var(--color-delete--1);
+}
+
+.details[open] + .new {
+  grid-column: 1 / -1;
+  justify-self: start;
+}

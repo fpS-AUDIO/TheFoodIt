@@ -1,0 +1,230 @@
+/* The same sheet of paper of the homepage: white in the dark theme too */
+.sheet {
+  --side: 2.2rem;
+  padding: var(--side);
+  color: #232a22;
+  background-color: #fff;
+  color-scheme: light;
+  border-radius: 0.4rem;
+  box-shadow: var(--box-shadow--standrd);
+}
+
+.sheet :focus-visible {
+  outline-color: #1b5fc1 !important;
+}
+
+.title {
+  padding-bottom: 1.2rem;
+  font-size: 2.6rem;
+  color: #0f150e;
+  overflow-wrap: anywhere;
+  border-bottom: 0.3rem solid #0f150e;
+}
+
+.empty {
+  margin: 1.6rem 0;
+}
+
+.lines {
+  padding: 0.8rem 0 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 0.5rem 0;
+}
+
+.lines dd {
+  flex: none;
+}
+
+.strong {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.8rem 1.6rem;
+  margin: 0 calc(-1 * var(--side));
+  padding: 1.6rem var(--side);
+  color: #1d1a08;
+  background-color: var(--color-yolk);
+}
+
+.bandLabel {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.big {
+  font-family: var(--font-title);
+  font-size: 6.4rem;
+  font-weight: 700;
+  line-height: 0.85;
+}
+
+.wide {
+  grid-column: 1 / -1;
+  line-height: 1.4;
+}
+
+.wide strong {
+  white-space: nowrap;
+}
+
+.bar {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 1rem;
+  margin: 0.4rem 0;
+  background-color: rgba(29, 26, 8, 0.18);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background-color: #1d1a08;
+}
+
+/* the target chosen by the user */
+.bar i {
+  position: absolute;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  width: 0.3rem;
+  margin-left: -0.15rem;
+  background-color: #2f6f1c;
+  box-shadow: 0 0 0 0.1rem #fff;
+}
+
+.warning {
+  margin-top: 1.4rem;
+  font-weight: 500;
+  color: #b3261e;
+}
+
+.target {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  padding: 1.6rem 0;
+  line-height: 1.35;
+}
+
+.targetField {
+  position: relative;
+}
+
+.targetField input {
+  width: 9rem;
+  height: 4.4rem;
+  padding: 0 3rem 0 1.2rem;
+  font: inherit;
+  text-align: right;
+  color: #0f150e;
+  background-color: #fff;
+  border: 0.1rem solid #7c877a;
+  border-radius: var(--border-radius--standard);
+}
+
+.targetField span {
+  position: absolute;
+  right: 1.1rem;
+  line-height: 4.4rem;
+  color: #4a5548;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.target .secondary,
+.hint {
+  grid-column: 1 / -1;
+}
+
+.hint,
+.status {
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: #4a5548;
+}
+
+.shares {
+  padding: 1.6rem 0;
+  border-top: 0.1rem solid #dce2da;
+}
+
+.shares h3 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: #0f150e;
+}
+
+.shares ul {
+  list-style: none;
+}
+
+.shares li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1.6rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.shares li > span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.shareBar {
+  grid-column: 1 / -1;
+  height: 0.6rem;
+  background-color: #e9ede7;
+}
+
+.shareBar span {
+  display: block;
+  height: 100%;
+  background-color: #2f6f1c;
+}
+
+.actions {
+  display: grid;
+  gap: 1rem;
+  padding: 1.6rem 0;
+  border-bottom: 0.1rem solid #dce2da;
+}
+
+.secondary {
+  min-height: 4.4rem;
+  padding: 0.8rem 1.6rem;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2f6f1c;
+  background: none;
+  border: 0.2rem solid #2f6f1c;
+  border-radius: var(--border-radius--standard);
+  cursor: pointer;
+}
+
+.secondary:hover {
+  background-color: #eef4ec;
+}
+
+.status {
+  text-align: center;
+}

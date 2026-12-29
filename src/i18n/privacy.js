@@ -29,13 +29,13 @@ const it = {
         "Il sito usa la memoria locale del browser (local storage), un piccolo archivio sul tuo dispositivo, solo per far funzionare gli strumenti che scegli di usare:",
         {
           list: [
-            "Food cost: il tuo ultimo calcolo (piatto, ingredienti, quantità e prezzi).",
+            "Food cost: le schede che crei (piatto, ingredienti, quantità, scarti, prezzi, IVA, allergeni segnati e procedimento). Si salvano da sole mentre scrivi e puoi eliminarle una per una.",
             "Calcolo calorie: i dati che inserisci (sesso, altezza, peso, età, livello di attività e obiettivo).",
             "Il tema che hai scelto (chiaro o scuro).",
             "Il fatto che hai chiuso l'avviso sulla privacy.",
           ],
         },
-        "Ricalcolo porzioni e Convertitore non salvano quello che scrivi. I PDF vengono creati sul tuo dispositivo. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
+        "Ricalcolo porzioni e Convertitore non salvano quello che scrivi. I PDF e i file di backup vengono creati sul tuo dispositivo: decidi tu dove conservarli e a chi darli. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
         "Questi dati non vengono inviati a me né ad altre aziende. Restano nel tuo browser finché non li cancelli. Chi usa lo stesso dispositivo e lo stesso browser potrebbe vederli.",
       ],
     },
