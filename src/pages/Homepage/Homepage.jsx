@@ -1,15 +1,24 @@
 // 3rd party libraries
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 // styles
 import styles from "./Homepage.module.css";
 
 // add files
-import videoSrc from "../../assets/video-soia-cooked.mp4";
+import videoSrc from "../../assets/home-video.mp4";
+import posterSrc from "../../assets/home-poster.webp";
 
 // components
 import Button from "../../components/Button/Button";
+
+// users who asked for less motion or less data only get the still image
+function shouldPlayVideo() {
+  const prefersLessMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  return !prefersLessMotion && !navigator.connection?.saveData;
+}
 
 function Homepage() {
   // useNavigate just returns function to chnage route
@@ -17,6 +26,8 @@ function Homepage() {
 
   // useRef to maintain the reference to video instance across renderings
   const videoRef = useRef(null);
+
+  const [isVideoAllowed] = useState(shouldPlayVideo);
 
   // effect to adjust the playback speed of the video
   useEffect(() => {
@@ -33,16 +44,23 @@ function Homepage() {
     <>
       <div className={styles.homepage}>
         <div className={styles.bgVideo}>
-          <video
-            ref={videoRef}
-            className={styles.bgVideoContent}
-            autoPlay
-            muted
-            loop
-          >
-            <source src={videoSrc} type="video/mp4" />
-            Your browser doesn&apos;t support video
-          </video>
+          {isVideoAllowed ? (
+            <video
+              ref={videoRef}
+              className={styles.bgVideoContent}
+              src={videoSrc}
+              poster={posterSrc}
+              autoPlay
+              muted
+              loop
+              // without playsInline iPhones don't play the video inside the page
+              playsInline
+              // the video is only a decoration
+              aria-hidden="true"
+            />
+          ) : (
+            <img className={styles.bgVideoContent} src={posterSrc} alt="" />
+          )}
           <div className={styles.homeOverlay}></div>
         </div>
         <div className={styles.content}>
