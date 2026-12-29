@@ -51,3 +51,7 @@
 .mainTitle {
   margin-bottom: 3.2rem;
 }
+
+.content + .content {
+  margin-top: 1.6rem;
+}

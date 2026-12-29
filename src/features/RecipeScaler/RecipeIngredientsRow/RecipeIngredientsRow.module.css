@@ -1,7 +1,7 @@
 .ingredientRow {
   display: grid;
   grid-auto-flow: row;
-  grid-template-columns: auto auto auto;
+  grid-template-columns: 1.2fr 1.45fr 1.35fr;
   column-gap: 0.6rem;
   align-items: center;
   justify-items: start;

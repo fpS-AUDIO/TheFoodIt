@@ -12,6 +12,8 @@ import {
 } from "./calculateHelpers";
 
 import Button from "../../../components/Button/Button";
+import t from "../../../i18n/kcal";
+import { formatNumber } from "../../../i18n";
 
 function KcalStats() {
   const kcalCalculator = useSelector((store) => store.kcalCalculator);
@@ -74,8 +76,7 @@ function KcalStats() {
     return (
       <div className={styles.statsContainer}>
         <p className={styles.initialMessage}>
-          To view your personalized statistics, please complete and submit the
-          calculator form. 😊
+          {t.results.empty}
         </p>
       </div>
     );
@@ -83,111 +84,109 @@ function KcalStats() {
   return (
     <>
       <div className={styles.statsContainer}>
-        <h2 className={styles.subTitle}>Personal Stats</h2>
+        <h2 className={styles.subTitle}>{t.results.personal}</h2>
 
         <div className={styles.subContainer}>
           <div className={styles.statsRow}>
-            <p className={styles.label}>Gender: </p>
-            <p>{kcalCalculator.userKcalFormData.gender}</p>
+            <p className={styles.label}>{t.form.gender}: </p>
+            <p>{t.genders[kcalCalculator.userKcalFormData.gender]}</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Age: </p>
-            <p>{kcalCalculator.userKcalFormData.age} y.o.</p>
+            <p className={styles.label}>{t.form.age}: </p>
+            <p>{kcalCalculator.userKcalFormData.age} {t.form.years}</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Height: </p>
-            <p>{kcalCalculator.userKcalFormData.height} cm</p>
+            <p className={styles.label}>{t.form.height}: </p>
+            <p>{formatNumber(kcalCalculator.userKcalFormData.height, 0, 3)} cm</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Weight: </p>
-            <p>{kcalCalculator.userKcalFormData.weight} kg</p>
+            <p className={styles.label}>{t.form.weight}: </p>
+            <p>{formatNumber(kcalCalculator.userKcalFormData.weight, 0, 3)} kg</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Activity Multiplier: </p>
-            <p>{kcalCalculator.userKcalFormData.pal}</p>
+            <p className={styles.label}>{t.results.multiplier}: </p>
+            <p>{formatNumber(kcalCalculator.userKcalFormData.pal, 0, 3)}</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Goal: </p>
-            <p>{kcalCalculator.userKcalFormData.goal}</p>
+            <p className={styles.label}>{t.results.goal}: </p>
+            <p>{t.goals[kcalCalculator.userKcalFormData.goal]}</p>
           </div>
         </div>
 
         {kcalCalculator.userKcalFormData.goal === "weight" && (
           <div className={styles.notice}>
             <p>
-              For weight loss, a caloric deficit of 500 kcal/day has been
-              applied to your TDEE. Please consult with a healthcare provider
-              for a personalized plan.
+              {t.results.weightNotice}
             </p>
           </div>
         )}
 
-        <h2 className={styles.subTitle}>Kcal Stats</h2>
+        <h2 className={styles.subTitle}>{t.results.kcal}</h2>
 
         <div className={styles.subContainer}>
           <div className={styles.statsRow}>
-            <p className={styles.label}>BMI: </p>
+            <p className={styles.label}>{t.results.bmi}: </p>
             <p>
               {statsResults.bmi !== null
-                ? statsResults.bmi.toFixed(2)
-                : "Calculating..."}
+                ? formatNumber(statsResults.bmi)
+                : t.results.calculating}
             </p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>BMR: </p>
+            <p className={styles.label}>{t.results.bmr}: </p>
             <p>
               {statsResults.bmr !== null
-                ? `${statsResults.bmr} kcal`
-                : "Calculating..."}
+                ? `${formatNumber(statsResults.bmr, 0)} kcal`
+                : t.results.calculating}
             </p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>TDEE: </p>
+            <p className={styles.label}>{t.results.tdee}: </p>
             <p>
               {statsResults.tdee !== null
-                ? `${statsResults.tdee.toFixed(2)} kcal`
-                : "Calculating..."}
+                ? `${formatNumber(statsResults.tdee, 0)} kcal`
+                : t.results.calculating}
             </p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>TDEE with TEF:</p>
+            <p className={styles.label}>{t.results.tdeeWithTef}: </p>
             <p>
               {statsResults.tdeeWithTEF !== null
-                ? `${statsResults.tdeeWithTEF.toFixed(2)} kcal`
-                : "Calculating..."}
+                ? `${formatNumber(statsResults.tdeeWithTEF, 0)} kcal`
+                : t.results.calculating}
             </p>
           </div>
         </div>
 
-        <h2 className={styles.subTitle}>Macronutrient Distribution</h2>
+        <h2 className={styles.subTitle}>{t.results.macros}</h2>
         <div className={styles.subContainer}>
           <div className={styles.statsRow}>
-            <p className={styles.label}>Carbs: </p>
-            <p>{statsResults.macronutrientsDistribution.carbs}g</p>
+            <p className={styles.label}>{t.results.carbs}: </p>
+            <p>{statsResults.macronutrientsDistribution.carbs} g</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Proteins: </p>
-            <p>{statsResults.macronutrientsDistribution.proteins}g</p>
+            <p className={styles.label}>{t.results.proteins}: </p>
+            <p>{statsResults.macronutrientsDistribution.proteins} g</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Fats: </p>
-            <p>{statsResults.macronutrientsDistribution.fats}g</p>
+            <p className={styles.label}>{t.results.fats}: </p>
+            <p>{statsResults.macronutrientsDistribution.fats} g</p>
           </div>
         </div>
 
         <div className={styles.btnBox}>
           <Button onClick={handleGeneratePDF} type="cta">
-            Download PDF
+            {t.results.pdf}
           </Button>
         </div>
       </div>

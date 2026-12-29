@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { setStorageItem, getStorageItem } from "../storageHelpers";
+import t from "../../i18n";
 
 // Define an async thunk for handling user acceptance of privacy policy
 export const userAcceptedPrivacy = createAsyncThunk(
@@ -13,7 +14,7 @@ export const userAcceptedPrivacy = createAsyncThunk(
     } catch (error) {
       // If an error occurs, dispatch an action to set an error message in the state
       dispatch(
-        setErrorMessage(`Error setting local storage: ${error.message}`)
+        setErrorMessage(t.errors.storage)
       );
       // Return a rejected value with the error message to handle the error state
       return rejectWithValue(error.message);
@@ -30,7 +31,7 @@ export const saveUserPreferenceTheme = createAsyncThunk(
       return preferenceTheme;
     } catch (error) {
       dispatch(
-        setErrorMessage(`Error saving theme preference: ${error.message}`)
+        setErrorMessage(t.errors.storage)
       );
       return rejectWithValue(error.message);
     }
@@ -79,7 +80,7 @@ const appLayoutSlice = createSlice({
         // Return to initial state with an error message if localStorage.clear() fails
         return {
           ...initialState,
-          errorMessage: `Failed to clear local storage: ${err.message}`,
+          errorMessage: t.errors.storageDelete,
         };
       } finally {
         // Redirect to the homepage

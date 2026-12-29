@@ -1,8 +1,9 @@
-// All the Italian texts of the shared parts of the site and of the homepage.
-// To add a language: copy this file (e.g. en.js), translate it, add it to index.js
+// Italian texts of the shared parts of the site and of the homepage.
+// The texts of every tool are in the other files of this folder.
 const it = {
   lang: "it",
   locale: "it-IT",
+  decimalSeparator: ",",
 
   nav: {
     label: "Menu principale",
@@ -39,6 +40,24 @@ const it = {
     title: "Questa pagina non c'è",
     text: "Forse il collegamento è vecchio o l'indirizzo contiene un errore.",
     button: "Torna alla pagina iniziale",
+  },
+
+  back: "Indietro",
+
+  settings: {
+    title: "Impostazioni",
+    dark: "Tema scuro",
+    deleteLabel: "Cancella tutti i dati salvati in questo browser",
+    deleteButton: "Cancella",
+    deleteConfirm:
+      "Vuoi cancellare tutti i dati e le preferenze salvati? L'operazione non si può annullare.",
+  },
+
+  errors: {
+    storage: "Non è stato possibile salvare i dati in questo browser.",
+    storageFull: "La memoria del browser è piena: i dati non sono stati salvati.",
+    storageRead: "Non è stato possibile leggere i dati salvati in questo browser.",
+    storageDelete: "Non è stato possibile cancellare i dati salvati.",
   },
 
   home: {

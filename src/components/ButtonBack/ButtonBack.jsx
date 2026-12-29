@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
+import t from "../../i18n";
 
 function ButtonBack() {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ function ButtonBack() {
         navigate(-1);
       }}
     >
-      &larr; Back
+      &larr; {t.back}
     </Button>
   );
 }

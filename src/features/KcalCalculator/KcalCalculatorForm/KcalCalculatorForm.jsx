@@ -11,6 +11,10 @@ import { setUserKcalData } from "../../../store/slices/kcalCalculatorSlice";
 
 import Button from "../../../components/Button/Button";
 import NumberInput from "../../../components/NumberInput/NumberInput";
+import t from "../../../i18n/kcal";
+
+// multipliers of the basal metabolic rate, from the least to the most active
+const activityLevels = ["1.2", "1.375", "1.55", "1.725", "1.9"];
 
 function KcalCalculatorForm() {
   const dispatch = useDispatch();
@@ -61,7 +65,7 @@ function KcalCalculatorForm() {
       !(Number(formData.age) > 0) ||
       !(Number(formData.pal) > 0)
     ) {
-      dispatch(setErrorMessage("Please enter the data above zero."));
+      dispatch(setErrorMessage(t.errors.zero));
       return;
     }
 
@@ -69,7 +73,7 @@ function KcalCalculatorForm() {
     if (Number(formData.age) < 18) {
       dispatch(
         setErrorMessage(
-          "You need to be an adult (18+) to get a more accurate result."
+          t.errors.adult
         )
       );
       return;
@@ -86,7 +90,7 @@ function KcalCalculatorForm() {
     ) {
       dispatch(
         setErrorMessage(
-          "Please enter realistic values for weight, height, and age."
+          t.errors.realistic
         )
       );
 
@@ -118,14 +122,14 @@ function KcalCalculatorForm() {
     <div className={styles.formContainer}>
       <form className={styles.calculatorForm} onSubmit={handleSubmit}>
         <h2 className={styles.title}>
-          Discover Your Personalized Body Metrics
+          {t.form.title}
         </h2>
         <h3 className={styles.titleSecondary}>
-          Enter your details below to get started:
+          {t.form.subtitle}
         </h3>
 
         <div className={styles.formRadioRow}>
-          <p className={styles.formLabel}>Gender</p>
+          <p className={styles.formLabel}>{t.form.gender}</p>
           <div className={styles.radioRowChoices}>
             <div className={styles.radioRowChoice}>
               <input
@@ -139,7 +143,7 @@ function KcalCalculatorForm() {
                 onChange={handleChange}
               />
               <label className={styles.formLabel} htmlFor="male">
-                Male
+                {t.genders.male}
               </label>
             </div>
             <div className={styles.radioRowChoice}>
@@ -153,15 +157,18 @@ function KcalCalculatorForm() {
                 onChange={handleChange}
               />
               <label className={styles.formLabel} htmlFor="female">
-                Female
+                {t.genders.female}
               </label>
             </div>
           </div>
         </div>
 
         <div className={styles.formRow}>
-          <label className={styles.formLabel}>Height</label>
+          <label className={styles.formLabel} htmlFor="height">
+            {t.form.height}
+          </label>
           <NumberInput
+            id="height"
             name="height"
             required
             className={styles.formInput}
@@ -172,8 +179,11 @@ function KcalCalculatorForm() {
         </div>
 
         <div className={styles.formRow}>
-          <label className={styles.formLabel}>Weight</label>
+          <label className={styles.formLabel} htmlFor="weight">
+            {t.form.weight}
+          </label>
           <NumberInput
+            id="weight"
             name="weight"
             required
             className={styles.formInput}
@@ -184,59 +194,62 @@ function KcalCalculatorForm() {
         </div>
 
         <div className={styles.formRow}>
-          <label className={styles.formLabel}>Age</label>
+          <label className={styles.formLabel} htmlFor="age">
+            {t.form.age}
+          </label>
           <NumberInput
+            id="age"
             name="age"
             required
             className={styles.formInput}
-            placeholder="years"
+            placeholder={t.form.years}
             value={formData.age}
             onChange={handleChange}
           />
         </div>
 
         <div className={styles.formSelectRow}>
-          <label className={styles.formLabel}>Physical Activity Level</label>
+          <label className={styles.formLabel} htmlFor="pal">
+            {t.form.activity}
+          </label>
           <select
+            id="pal"
             required
             name="pal"
             value={formData.pal}
             onChange={handleChange}
           >
-            <option value="">--Please choose an option--</option>
-            <option value="1.2">Sedentary (little or no exercise)</option>
-            <option value="1.375">
-              Lightly active (light exercise/sports 1-3 days/week)
-            </option>
-            <option value="1.55">
-              Moderately active (moderate exercise/sports 3-5 days/week)
-            </option>
-            <option value="1.725">
-              Very active (hard exercise/sports 6-7 days a week)
-            </option>
-            <option value="1.9">
-              Extra active (very hard exercise/sports & a physical job)
-            </option>
+            <option value="">{t.form.choose}</option>
+            {activityLevels.map((level) => (
+              <option key={level} value={level}>
+                {t.activity[level]}
+              </option>
+            ))}
           </select>
         </div>
 
         <div className={styles.formSelectRow}>
-          <label className={styles.formLabel}>Health and fitness goal</label>
+          <label className={styles.formLabel} htmlFor="goal">
+            {t.form.goal}
+          </label>
           <select
+            id="goal"
             required
             name="goal"
             value={formData.goal}
             onChange={handleChange}
           >
-            <option value="">--Please choose an option--</option>
-            <option value="weight">Weight Loss</option>
-            <option value="muscle">Muscle Gain</option>
-            <option value="maintenance">Weight Maintenance</option>
+            <option value="">{t.form.choose}</option>
+            {Object.entries(t.goals).map(([goal, name]) => (
+              <option key={goal} value={goal}>
+                {name}
+              </option>
+            ))}
           </select>
         </div>
 
         <div className={styles.btnContainer}>
-          <Button type={"submit"}>Calculate</Button>
+          <Button type={"submit"}>{t.form.submit}</Button>
         </div>
       </form>
     </div>

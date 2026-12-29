@@ -1,4 +1,7 @@
 import jsPDF from "jspdf";
+import t from "../../../i18n/recipeScaler";
+import { formatNumber } from "../../../i18n";
+import { unitName } from "../../../i18n/units";
 
 export function generatePDF(ingredients, numPortions, logoPath) {
   const doc = new jsPDF();
@@ -15,7 +18,7 @@ export function generatePDF(ingredients, numPortions, logoPath) {
     const pageHeight = doc.internal.pageSize.height;
     doc.setFontSize(10);
     doc.setTextColor(150);
-    doc.text("Generated with https://thefoodit.com/", margin, pageHeight - 10);
+    doc.text(t.pdf.footer, margin, pageHeight - 10);
   };
 
   // Create an image element
@@ -43,14 +46,14 @@ export function generatePDF(ingredients, numPortions, logoPath) {
     // Add title below the logo
     doc.setFont("helvetica", "bold");
     doc.setFontSize(18);
-    doc.text(`Ingredients per ${numPortions} portions:`, margin, currentY);
+    doc.text(t.results.title(formatNumber(numPortions, 0, 2)), margin, currentY);
     currentY += 10;
 
     // Add ingredients details
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     ingredients.forEach((ingredient) => {
-      const ingredientLine = `${ingredient.name}: ${ingredient.quantity} ${ingredient.unit}`;
+      const ingredientLine = `${ingredient.name}: ${formatNumber(Number(ingredient.quantity))} ${unitName(ingredient.unit)}`;
       doc.text(ingredientLine, margin, currentY);
       currentY += 10;
     });
@@ -59,6 +62,6 @@ export function generatePDF(ingredients, numPortions, logoPath) {
     addFooter();
 
     // Save the PDF
-    doc.save("recipe-scaler-report.pdf");
+    doc.save(t.pdf.fileName);
   };
 }

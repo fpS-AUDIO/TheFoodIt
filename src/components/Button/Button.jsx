@@ -2,7 +2,7 @@ import styles from "./Button.module.css";
 import { Link } from "react-router-dom";
 
 // With "to" the button is a real link (search engines and keyboards can follow it)
-function Button({ children, onClick, type, htmlType, to }) {
+function Button({ children, onClick, type, htmlType, to, label }) {
   const className = `noSelect ${styles.button} ${styles[type] || ""}`;
 
   if (to)
@@ -13,7 +13,7 @@ function Button({ children, onClick, type, htmlType, to }) {
     );
 
   return (
-    <button type={htmlType} onClick={onClick} className={className}>
+    <button type={htmlType} aria-label={label} onClick={onClick} className={className}>
       {children}
     </button>
   );

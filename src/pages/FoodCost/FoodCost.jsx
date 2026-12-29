@@ -21,14 +21,17 @@ import {
 
 // general components
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
+import Accordion from "../../components/Accordion/Accordion";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
 
 // feature components
 import FoodCostIngredientRow from "../../features/FoodCost/FoodCostIngredientRow/FoodCostIngredientRow";
-import FoodCostAccordian from "../../features/FoodCost/FoodCostAccordian/FoodCostAccordian";
 import FoodCostResults from "../../features/FoodCost/FoodCostResults/FoodCostResults";
+
+// texts
+import t from "../../i18n/foodCost";
 
 /*  ----- COMPONENT WORKFLOW DESCRIPTION -----
 
@@ -181,7 +184,7 @@ function FoodCost() {
       !localState.sellingPrice ||
       !localState.numPortionsIngredients
     ) {
-      return "Please fill out all the required fields for the dish in a correct way.";
+      return t.errors.dish;
     }
 
     // Check if sellingPrice and numPortionsIngredients are positive numbers greater than zero
@@ -189,7 +192,7 @@ function FoodCost() {
       !(Number(localState.sellingPrice) > 0) ||
       !(Number(localState.numPortionsIngredients) > 0)
     ) {
-      return "Selling price and servings must be positive numbers greater than zero.";
+      return t.errors.dishNumbers;
     }
 
     // Check if each ingredient has name, quantity, unit, and price filled, and that quantity and price are positive numbers
@@ -200,13 +203,13 @@ function FoodCost() {
         !ingredient.price ||
         !ingredient.unit
       ) {
-        return "Please fill out all the required fields for each ingredient.";
+        return t.errors.ingredient;
       }
       if (
         !(Number(ingredient.quantity) > 0) ||
         !(Number(ingredient.price) > 0)
       ) {
-        return "Quantity and price for each ingredient must be positive numbers greater than zero.";
+        return t.errors.ingredientNumbers;
       }
     }
 
@@ -301,12 +304,7 @@ function FoodCost() {
 
   return (
     <>
-      <FeatureIntro title="Food Cost Calculator">
-        Easily calculate the food cost for any dish. Enter the ingredients and
-        their quantities, and our tool will provide a cost analysis, helping you
-        manage your budget and pricing with confidence. Consider verifying
-        important calculations.
-      </FeatureIntro>
+      <FeatureIntro title={t.title}>{t.intro}</FeatureIntro>
 
       <div className={styles.wrapper}>
         {foodCost.userFoodCostData ? (
@@ -316,14 +314,14 @@ function FoodCost() {
             <div className={styles.contentHeader}>
               <div className={styles.headerRow}>
                 <label htmlFor="dishName" className={styles.label}>
-                  Dish Name:
+                  {t.form.dishName}
                 </label>
                 <input
                   id="dishName"
                   name="dishName"
                   type="text"
                   required
-                  placeholder="Spaghetti Carbonara"
+                  placeholder={t.form.dishPlaceholder}
                   className={styles.inputText}
                   value={localState.dishName}
                   onChange={handleUpdateLocalState}
@@ -331,7 +329,7 @@ function FoodCost() {
               </div>
               <div className={`${styles.headerRow} ${styles.long}`}>
                 <label htmlFor="sellingPrice" className={styles.label}>
-                  Selling Price:
+                  {t.form.sellingPrice}
                 </label>
                 <NumberInput
                   id="sellingPrice"
@@ -350,7 +348,7 @@ function FoodCost() {
                   htmlFor="numPortionsIngredients"
                   className={styles.label}
                 >
-                  Ingredients for:
+                  {t.form.servingsFor}
                 </label>
                 <NumberInput
                   id="numPortionsIngredients"
@@ -361,7 +359,7 @@ function FoodCost() {
                   value={localState.numPortionsIngredients}
                   onChange={handleUpdateLocalState}
                 />
-                <p className={styles.label}>servings</p>
+                <p className={styles.label}>{t.form.servings}</p>
               </div>
             </div>
 
@@ -379,25 +377,21 @@ function FoodCost() {
             <div className={styles.contentFooter}>
               <div className={styles.footerBtnBox}>
                 <Button type={"add"} htmlType="button" onClick={handleAddIngredient}>
-                  + Add ingredient
+                  {t.form.add}
                 </Button>
-                <Button type={"delete"} htmlType="button" onClick={handleRemoveIngredient}>
+                <Button type={"delete"} htmlType="button" label={t.form.remove} onClick={handleRemoveIngredient}>
                   —
                 </Button>
               </div>
               <Button type={"submitLarge"} onClick={handleSubmitFoodCost}>
-                Calculate Food Cost
+                {t.form.submit}
               </Button>
             </div>
           </form>
         )}
 
-        <FoodCostAccordian />
-        <Disclairmer
-          message={
-            "TheFoodIt's Food Cost Calculator can make mistakes. Consider verifying important calculations."
-          }
-        />
+        <Accordion topics={t.faq} />
+        <Disclairmer message={t.disclaimer} />
       </div>
     </>
   );

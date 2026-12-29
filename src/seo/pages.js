@@ -1,7 +1,7 @@
 // Title and description of every public page. Used by the browser (Seo.jsx)
 // and by the build (scripts/seo-plugin.mjs), which writes them in the HTML files,
 // sitemap.xml and robots.txt.
-// "lang" is the language the page is written in: the tools are still in English.
+// "lang" is the language the page is written in.
 export const SITE_URL = "https://thefoodit.com";
 
 export const pages = [
@@ -14,50 +14,50 @@ export const pages = [
   },
   {
     path: "/foodcost",
-    lang: "en",
-    title: "Food Cost Calculator with PDF Sheet | TheFoodIt",
+    lang: "it",
+    title: "Calcolo food cost con scheda in PDF | TheFoodIt",
     description:
-      "Free food cost calculator for chefs and restaurants. Enter ingredients and prices, get the cost per portion and the food cost percentage, download the PDF.",
+      "Calcola gratis il food cost di un piatto: inserisci ingredienti e prezzi, ottieni il costo per porzione e la percentuale, poi scarica la scheda in PDF.",
   },
   {
     path: "/recipescaler",
-    lang: "en",
-    title: "Recipe Scaler: Adjust Recipe Portions | TheFoodIt",
+    lang: "it",
+    title: "Ricalcolo porzioni e dosi delle ricette | TheFoodIt",
     description:
-      "Scale any recipe up or down to the number of portions you need. Free, no registration, with a PDF you can take to the kitchen.",
+      "Adatta le dosi di una ricetta al numero di porzioni che ti serve. Gratis, senza registrazione e con un PDF da portare in cucina.",
   },
   {
     path: "/unitconverter",
-    lang: "en",
-    title: "Kitchen Unit Converter: Cups, Ounces, °F | TheFoodIt",
+    lang: "it",
+    title: "Convertitore cucina: cup, once e °F | TheFoodIt",
     description:
-      "Convert cups, ounces, pounds, tablespoons, millilitres, grams and oven temperatures. A free and simple converter for the kitchen.",
+      "Converti cup, once, libbre, cucchiai e gradi Fahrenheit in millilitri, grammi e gradi Celsius. Gratis e semplice, utile con le ricette straniere.",
   },
   {
     path: "/kcalcalculator",
-    lang: "en",
-    title: "Daily Calorie Calculator: BMR and TDEE | TheFoodIt",
+    lang: "it",
+    title: "Calcolo calorie giornaliere: BMR e TDEE | TheFoodIt",
     description:
-      "Estimate your BMI, BMR, TDEE and macronutrients. For adults only: the results are general estimates, not medical advice.",
+      "Stima BMI, metabolismo basale, fabbisogno calorico giornaliero e macronutrienti. Solo per adulti: sono stime generali, non un consiglio medico.",
   },
   {
     path: "/about",
-    lang: "en",
-    title: "About TheFoodIt and the Cook Behind It",
+    lang: "it",
+    title: "Chi sono: lo chef dietro TheFoodIt",
     description:
-      "TheFoodIt is made by Alexander Ivanov, a professional cook with more than 10 years of experience in the kitchen. Story, credits and contacts.",
+      "TheFoodIt è creato da Alexander Ivanov, chef professionista con più di 10 anni di esperienza in cucina. La storia del progetto, i crediti e i contatti.",
   },
   {
     path: "/privacypolicy",
-    lang: "en",
-    title: "Privacy Policy | TheFoodIt",
+    lang: "it",
+    title: "Privacy e cookie | TheFoodIt",
     description:
-      "What TheFoodIt saves in your browser, which technical data the hosting receives, and how to delete your data. No advertising or tracking cookies.",
+      "Che cosa salva TheFoodIt nel tuo browser, quali dati tecnici riceve l'hosting e come cancellare i tuoi dati. Nessun cookie pubblicitario o di tracciamento.",
   },
 ];
 
 // Pages that search engines should not list
 export const privatePages = {
-  "/settings": { lang: "en", title: "Settings | TheFoodIt" },
+  "/settings": { lang: "it", title: "Impostazioni | TheFoodIt" },
   "*": { lang: "it", title: "Pagina non trovata | TheFoodIt" },
 };

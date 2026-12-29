@@ -26,6 +26,9 @@ import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
 
+// texts
+import t from "../../i18n/recipeScaler";
+
 // feature components
 import RecipeIngredientsRow from "../../features/RecipeScaler/RecipeIngredientsRow/RecipeIngredientsRow";
 import RecipeScalerResults from "../../features/RecipeScaler/RecipeScalerResults/RecipeScalerResults";
@@ -132,7 +135,7 @@ function RecipeScaler() {
       if (!isValid1) {
         dispatch(
           setErrorMessage(
-            "Please enter valid portion numbers greater than zero for both initial and desired quantities."
+            t.errors.portions
           )
         );
         return;
@@ -142,7 +145,7 @@ function RecipeScaler() {
       if (!isValid2) {
         dispatch(
           setErrorMessage(
-            "Oops! Please check your inputs. Ensure all ingredient names are filled, quantities are positive numbers, and units are selected correctly."
+            t.errors.ingredients
           )
         );
         return;
@@ -174,24 +177,20 @@ function RecipeScaler() {
 
   return (
     <>
-      <FeatureIntro title="Recipe Scaler">
-        Adjust your recipe quantities to fit any number of servings. Simply
-        enter the initial and desired portions, and our tool will scale the
-        ingredients for you.
-      </FeatureIntro>
+      <FeatureIntro title={t.title}>{t.intro}</FeatureIntro>
 
       {recipeScaler.isUserSubmittedRecipeScaler ? (
         <RecipeScalerResults />
       ) : (
         <div className={styles.formContainer}>
           <form className={styles.recipeForm}>
-            <h2 className={styles.title}>Customize Your Recipe Portions</h2>
+            <h2 className={styles.title}>{t.form.title}</h2>
             <h3 className={styles.titleSecondary}>
-              Enter your details to adjust ingredient quantities:
+              {t.form.subtitle}
             </h3>
 
             <div className={styles.recipeHeader}>
-              <label htmlFor="initialQuantityRecipe">Initial Portions №</label>
+              <label htmlFor="initialQuantityRecipe">{t.form.initial}</label>
               <NumberInput
                 id="initialQuantityRecipe"
                 name="initialQuantityPortions"
@@ -218,14 +217,14 @@ function RecipeScaler() {
             <div className={styles.recipeFooter}>
               <div className={styles.footerBtnBox}>
                 <Button type={"add"} htmlType="button" onClick={addIngredient}>
-                  Add ingredient
+                  {t.form.add}
                 </Button>
-                <Button type={"delete"} htmlType="button" onClick={removeLastIngredient}>
+                <Button type={"delete"} htmlType="button" label={t.form.remove} onClick={removeLastIngredient}>
                   —
                 </Button>
               </div>
               <div className={styles.footerSubmitBtnBox}>
-                <label htmlFor="finalQuantityRecipe">Desired portions №</label>
+                <label htmlFor="finalQuantityRecipe">{t.form.desired}</label>
                 <NumberInput
                   id="finalQuantityRecipe"
                   name="desiredQuantityPortions"
@@ -237,16 +236,12 @@ function RecipeScaler() {
                 />
               </div>
               <Button type={"submitLarge"} onClick={handleSubmit}>
-                Calculate
+                {t.form.submit}
               </Button>
             </div>
           </form>
 
-          <Disclairmer
-            message={
-              "TheFoodIt's Recipe Scaler can make mistakes. Consider verifying important recipes adjustments."
-            }
-          />
+          <Disclairmer message={t.disclaimer} />
         </div>
       )}
     </>

@@ -1,4 +1,6 @@
 import jsPDF from "jspdf";
+import t from "../../../i18n/kcal";
+import { formatNumber } from "../../../i18n";
 
 export function generatePDF(userKcalFormData, statsResults, logoPath) {
   const doc = new jsPDF();
@@ -17,7 +19,7 @@ export function generatePDF(userKcalFormData, statsResults, logoPath) {
     const pageHeight = doc.internal.pageSize.height;
     doc.setFontSize(10);
     doc.setTextColor(150);
-    doc.text("Generated with https://thefoodit.com/", margin, pageHeight - 10);
+    doc.text(t.pdf.footer, margin, pageHeight - 10);
   };
 
   // Create an image element
@@ -45,23 +47,23 @@ export function generatePDF(userKcalFormData, statsResults, logoPath) {
     // Add title below the logo
     doc.setFont("helvetica", "bold");
     doc.setFontSize(18);
-    doc.text("Personal Stats", margin, currentY);
+    doc.text(t.results.personal, margin, currentY);
     currentY += 10;
 
     // Add personal details
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
-    doc.text(`Gender: ${userKcalFormData.gender}`, margin, currentY);
+    doc.text(`${t.form.gender}: ${t.genders[userKcalFormData.gender]}`, margin, currentY);
     currentY += 10;
-    doc.text(`Age: ${userKcalFormData.age} y.o.`, margin, currentY);
+    doc.text(`${t.form.age}: ${userKcalFormData.age} ${t.form.years}`, margin, currentY);
     currentY += 10;
-    doc.text(`Height: ${userKcalFormData.height} cm`, margin, currentY);
+    doc.text(`${t.form.height}: ${formatNumber(userKcalFormData.height, 0, 3)} cm`, margin, currentY);
     currentY += 10;
-    doc.text(`Weight: ${userKcalFormData.weight} kg`, margin, currentY);
+    doc.text(`${t.form.weight}: ${formatNumber(userKcalFormData.weight, 0, 3)} kg`, margin, currentY);
     currentY += 10;
-    doc.text(`Activity Multiplier: ${userKcalFormData.pal}`, margin, currentY);
+    doc.text(`${t.results.multiplier}: ${formatNumber(userKcalFormData.pal, 0, 3)}`, margin, currentY);
     currentY += 10;
-    doc.text(`Goal: ${userKcalFormData.goal}`, margin, currentY);
+    doc.text(`${t.results.goal}: ${t.goals[userKcalFormData.goal]}`, margin, currentY);
     currentY += 10;
 
     // Draw a line before kcal stats section
@@ -71,20 +73,20 @@ export function generatePDF(userKcalFormData, statsResults, logoPath) {
     // Add title for kcal stats
     doc.setFont("helvetica", "bold");
     doc.setFontSize(18);
-    doc.text("Kcal Stats", margin, currentY);
+    doc.text(t.results.kcal, margin, currentY);
     currentY += 10;
 
     // Add kcal stats details
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
-    doc.text(`BMI: ${statsResults.bmi.toFixed(2)}`, margin, currentY);
+    doc.text(`${t.results.bmi}: ${formatNumber(statsResults.bmi)}`, margin, currentY);
     currentY += 10;
-    doc.text(`BMR: ${statsResults.bmr} kcal`, margin, currentY);
+    doc.text(`${t.results.bmr}: ${formatNumber(statsResults.bmr, 0)} kcal`, margin, currentY);
     currentY += 10;
-    doc.text(`TDEE: ${statsResults.tdee.toFixed(2)} kcal`, margin, currentY);
+    doc.text(`${t.results.tdee}: ${formatNumber(statsResults.tdee, 0)} kcal`, margin, currentY);
     currentY += 10;
     doc.text(
-      `TDEE with TEF: ${statsResults.tdeeWithTEF.toFixed(2)} kcal`,
+      `${t.results.tdeeWithTef}: ${formatNumber(statsResults.tdeeWithTEF, 0)} kcal`,
       margin,
       currentY
     );
@@ -97,26 +99,26 @@ export function generatePDF(userKcalFormData, statsResults, logoPath) {
     // Add macronutrient distribution section
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("Macronutrient Distribution", margin, currentY);
+    doc.text(t.results.macros, margin, currentY);
     currentY += 10;
 
     // Add macronutrient distribution details
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     doc.text(
-      `Carbs: ${statsResults.macronutrientsDistribution.carbs}g`,
+      `${t.results.carbs}: ${statsResults.macronutrientsDistribution.carbs} g`,
       margin,
       currentY
     );
     currentY += 10;
     doc.text(
-      `Proteins: ${statsResults.macronutrientsDistribution.proteins}g`,
+      `${t.results.proteins}: ${statsResults.macronutrientsDistribution.proteins} g`,
       margin,
       currentY
     );
     currentY += 10;
     doc.text(
-      `Fats: ${statsResults.macronutrientsDistribution.fats}g`,
+      `${t.results.fats}: ${statsResults.macronutrientsDistribution.fats} g`,
       margin,
       currentY
     );
@@ -126,6 +128,6 @@ export function generatePDF(userKcalFormData, statsResults, logoPath) {
     addFooter();
 
     // Save the PDF
-    doc.save("kcal-stats-report.pdf");
+    doc.save(t.pdf.fileName);
   };
 }

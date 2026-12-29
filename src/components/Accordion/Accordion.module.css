@@ -30,6 +30,10 @@
 }
 
 .questionText {
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-align: left;
   font-size: 1.6rem;
   font-weight: 500;
   color: var(--color-light--3);
@@ -59,6 +63,7 @@
 }
 
 .hiddenBox .answer {
+  white-space: pre-line;
   line-height: 1.6;
   font-size: 1.6rem;
   color: var(--color-light--2);
@@ -73,6 +78,7 @@
 }
 
 .hiddenBox .answerSecondary {
+  white-space: pre-line;
   line-height: 1.6;
   font-size: 1.6rem;
   color: var(--color-light--1);

@@ -2,39 +2,30 @@ import styles from "./KcalCalculator.module.css";
 import { Outlet } from "react-router-dom";
 
 // general components
+import Accordion from "../../components/Accordion/Accordion";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 
 // feature components
 import KcalNavigation from "../../features/KcalCalculator/KcalNavigation/KcalNavigation";
-import KcalAccordian from "../../features/KcalCalculator/KcalAccordian/KcalAccordian";
+
+// texts
+import t from "../../i18n/kcal";
 
 function KcalCalculator() {
   return (
     <>
       <div className={styles.wrapper}>
-        <FeatureIntro title="Daily Calorie Calculator">
-          Receive a comprehensive analysis of your body metrics, including BMI,
-          BMR, TDEE, TDEE with TEF, and a macronutrient distribution guide
-          tailored to your fitness goals. Review personalized results to make
-          informed decisions about your nutrition.
-        </FeatureIntro>
+        <FeatureIntro title={t.title}>{t.intro}</FeatureIntro>
 
         <KcalNavigation />
         <div className={styles.content}>
           {/* Outlet will be replaced with nested Route component */}
           <Outlet />
-          <KcalAccordian />
+          <Accordion topics={t.faq} />
         </div>
 
-        <Disclairmer
-          // title={"Health Disclaimer for TheFoodIt"}
-          message={`TheFoodIt's health metrics (BMI, BMR, TDEE) and suggested
-      ratios of carbohydrates, proteins, and fats are general guides, not
-      medical advice. Individual health varies, and the results provided
-      are estimates and not guaranteed. Always consult a healthcare provider
-      for personal advice, especially for weight loss goals. Use at your own risk.`}
-        />
+        <Disclairmer message={t.disclaimer} />
       </div>
     </>
   );

@@ -1,4 +1,7 @@
 import jsPDF from "jspdf";
+import t from "../../../i18n/foodCost";
+import { formatNumber } from "../../../i18n";
+import { formatDose, unitName } from "../../../i18n/units";
 
 export function generatePDF(userFoodCostData, logoPath) {
   const doc = new jsPDF();
@@ -17,7 +20,7 @@ export function generatePDF(userFoodCostData, logoPath) {
     const pageHeight = doc.internal.pageSize.height;
     doc.setFontSize(10);
     doc.setTextColor(150);
-    doc.text("Generated with https://thefoodit.com/", margin, pageHeight - 10);
+    doc.text(t.pdf.footer, margin, pageHeight - 10);
   };
 
   // Create an image element
@@ -45,16 +48,16 @@ export function generatePDF(userFoodCostData, logoPath) {
     // Add title below the logo
     doc.setFont("helvetica", "bold");
     doc.setFontSize(18);
-    doc.text("Dish", margin, currentY);
+    doc.text(t.results.dish, margin, currentY);
     currentY += 10;
 
     // Add dish details
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
-    doc.text(`Name: ${userFoodCostData.dishName}`, margin, currentY);
+    doc.text(`${t.results.name}: ${userFoodCostData.dishName}`, margin, currentY);
     currentY += 10;
     doc.text(
-      `Selling Price: ${userFoodCostData.sellingPrice.toFixed(2)} €`,
+      `${t.results.sellingPrice}: ${formatNumber(userFoodCostData.sellingPrice)} €`,
       margin,
       currentY
     );
@@ -67,20 +70,17 @@ export function generatePDF(userFoodCostData, logoPath) {
     // Add section for ingredients
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("Ingredients (per portion)", margin, currentY);
+    doc.text(t.results.ingredients, margin, currentY);
     currentY += 10;
 
     // Add ingredients table
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     userFoodCostData.ingredients.forEach((ingredient) => {
-      const ingredientLine = `${
-        ingredient.name
-      }: ${ingredient.onePortionValue.toFixed(2)} ${ingredient.baseUnit} at ${
-        ingredient.price
-      } € / ${ingredient.priceUnit} - ${ingredient.finalCostPerPortion.toFixed(
-        2
-      )} €`;
+      const dose = formatDose(ingredient.onePortionValue, ingredient.baseUnit);
+      const price = `${formatNumber(ingredient.price, 2, 4)} € / ${unitName(ingredient.priceUnit)}`;
+      const cost = `${formatNumber(ingredient.finalCostPerPortion)} €`;
+      const ingredientLine = `${ingredient.name}: ${dose} ${t.results.at} ${price} - ${cost}`;
       doc.text(ingredientLine, margin, currentY);
       currentY += 10;
     });
@@ -93,22 +93,20 @@ export function generatePDF(userFoodCostData, logoPath) {
     // Add results section
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("Results", margin, currentY);
+    doc.text(t.results.results, margin, currentY);
     currentY += 10;
-``
+
     // Add results details
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     doc.text(
-      `Total ingredients costs: ${userFoodCostData.totalIngredientsCost.toFixed(
-        2
-      )} €`,
+      `${t.results.total}: ${formatNumber(userFoodCostData.totalIngredientsCost)} €`,
       margin,
       currentY
     );
     currentY += 10;
     doc.text(
-      `Food Cost: ${userFoodCostData.foodCostPercentage.toFixed(2)} %`,
+      `${t.results.foodCost}: ${formatNumber(userFoodCostData.foodCostPercentage)} %`,
       margin,
       currentY
     );
@@ -118,6 +116,6 @@ export function generatePDF(userFoodCostData, logoPath) {
     addFooter();
 
     // Save the PDF
-    doc.save("food-cost-report.pdf");
+    doc.save(t.pdf.fileName);
   };
 }

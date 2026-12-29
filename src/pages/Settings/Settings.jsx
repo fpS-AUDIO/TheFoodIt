@@ -12,6 +12,7 @@ import {
 import Switcher from "../../components/Switcher/Switcher";
 import ButtonBack from "../../components/ButtonBack/ButtonBack";
 import Button from "../../components/Button/Button";
+import t from "../../i18n";
 
 function Settings() {
   const dispatch = useDispatch();
@@ -29,7 +30,7 @@ function Settings() {
 
   function handleDeleteLocalData() {
     const isConfirmed = window.confirm(
-      "Delete all your saved data and preferences? This cannot be undone."
+      t.settings.deleteConfirm
     );
     if (!isConfirmed) return;
 
@@ -39,19 +40,19 @@ function Settings() {
   return (
     <div className={styles.settingsBox}>
       <ButtonBack />
-      <h1>Settings</h1>
+      <h1>{t.settings.title}</h1>
       <div className={styles.mainSettings}>
         {/* DARK MODE */}
         <div className={styles.settingsRow}>
-          <p className={styles.settingTitle}>Dark Mode</p>
-          <Switcher isOn={appLayout.darkMode} onChange={handleThemeChange} />
+          <p className={styles.settingTitle}>{t.settings.dark}</p>
+          <Switcher label={t.settings.dark} isOn={appLayout.darkMode} onChange={handleThemeChange} />
         </div>
         <div className={styles.settingsRow}>
           <p className={styles.settingTitle}>
-            Warning: Clear all locally stored data
+            {t.settings.deleteLabel}
           </p>
           <Button type="deleteLarge" onClick={handleDeleteLocalData}>
-            Delete
+            {t.settings.deleteButton}
           </Button>
         </div>
       </div>

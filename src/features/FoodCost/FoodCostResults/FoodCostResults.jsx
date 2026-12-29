@@ -7,6 +7,10 @@ import { updateFoodCostData } from "../../../store/slices/foodCostSlice";
 // general components
 import Button from "../../../components/Button/Button";
 
+// texts
+import t from "../../../i18n/foodCost";
+import { formatNumber } from "../../../i18n";
+
 // feature components
 import FoodCostResultsRow from "../FoodCostResultsRow/FoodCostResultsRow";
 
@@ -28,58 +32,51 @@ function FoodCostResults() {
   }
 
   if (!foodCost.userFoodCostData)
-    return (
-      <div className={styles.statsContainer}>
-        <p className={styles.initialMessage}>
-          To view your food cost result, please complete and submit the form
-          first. 😊
-        </p>
-      </div>
-    );
+    return null;
 
   return (
     <>
       <div className={styles.statsContainer}>
-        <h2 className={styles.subTitle}>Dish</h2>
+        <h2 className={styles.subTitle}>{t.results.dish}</h2>
         <div className={styles.subContainer}>
           <div className={styles.statsRow}>
-            <p className={styles.label}>Name: </p>
+            <p className={styles.label}>{t.results.name}: </p>
             <p>{foodCost.userFoodCostData.dishName}</p>
           </div>
 
           <div className={styles.statsRow}>
-            <p className={styles.label}>Selling Price: </p>
-            <p>{foodCost.userFoodCostData.sellingPrice.toFixed(2)} €</p>
+            <p className={styles.label}>{t.results.sellingPrice}: </p>
+            <p>{formatNumber(foodCost.userFoodCostData.sellingPrice)} €</p>
           </div>
         </div>
 
-        <h2 className={styles.subTitle}>{`Ingredients (per portion)`}</h2>
+        <h2 className={styles.subTitle}>{t.results.ingredients}</h2>
         <div className={styles.subContainer}>
           {foodCost.userFoodCostData.ingredients.map((ingredient, index) => {
             return <FoodCostResultsRow ingredient={ingredient} key={index} />;
           })}
         </div>
 
-        <h2 className={styles.subTitle}>Results</h2>
+        <h2 className={styles.subTitle}>{t.results.results}</h2>
         <div className={styles.subContainer}>
           <div className={styles.statsRow}>
-            <p className={styles.label}>Total ingredients costs: </p>
-            <p>{foodCost.userFoodCostData.totalIngredientsCost.toFixed(2)} €</p>
+            <p className={styles.label}>{t.results.total}: </p>
+            <p>{formatNumber(foodCost.userFoodCostData.totalIngredientsCost)} €</p>
           </div>
           <div className={styles.statsRow}>
-            <p className={styles.label}>Food Cost: </p>
-            <p>{foodCost.userFoodCostData.foodCostPercentage.toFixed(2)} %</p>
+            <p className={styles.label}>{t.results.foodCost}: </p>
+            <p>{formatNumber(foodCost.userFoodCostData.foodCostPercentage)} %</p>
           </div>
         </div>
       </div>
 
       <div className={styles.btnsBox}>
         <Button onClick={handleGeneratePDF} type="cta">
-          Download PDF
+          {t.results.pdf}
         </Button>
 
         <Button onClick={handleRecalculate} type="submitLarge">
-          Recalculate Food Cost
+          {t.results.again}
         </Button>
       </div>
     </>

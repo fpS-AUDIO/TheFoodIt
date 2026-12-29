@@ -1,37 +1,23 @@
 import styles from "./UnitConverter.module.css";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import convert from "convert-units";
 
 // React Redux and Store
 import { useDispatch } from "react-redux";
-import {
-  setErrorMessage,
-  clearErrorMessage,
-} from "../../store/slices/appLayoutSlice";
+import { setErrorMessage } from "../../store/slices/appLayoutSlice";
 
 // general components
 import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
 
-const kitchenUnits = [
-  "tsp", // Teaspoons
-  "Tbs", // Tablespoons
-  "fl-oz", // Fluid Ounces
-  "cup", // Cups
-  "pnt", // Pints
-  "qt", // Quarts
-  "gal", // Gallons
-  "ml", // Milliliters
-  "l", // Liters
-  "g", // Grams
-  "kg", // Kilograms
-  "oz", // Ounces
-  "lb", // Pounds
-  "C", // Celsius
-  "F", // Fahrenheit
-];
+// texts
+import t from "../../i18n/unitConverter";
+import { formatNumber } from "../../i18n";
+
+// the units a cook needs, in the order of the menu
+const kitchenUnits = Object.keys(t.units);
 
 // temperatures are the only units that can be zero or negative
 const temperatureUnits = ["C", "F"];
@@ -42,59 +28,38 @@ function UnitConverter() {
   const [fromUnit, setFromUnit] = useState("");
   const [toUnit, setToUnit] = useState("");
   const [result, setResult] = useState(null);
-  const [possibleUnits, setPossibleUnits] = useState([]);
 
   const isTemperature = temperatureUnits.includes(fromUnit);
 
   // global state
   const dispatch = useDispatch();
 
-  // effect checks all possible units the actual 'fromUnit' can be converted to
-  useEffect(() => {
-    // guard clause
-    if (!fromUnit) return;
-
-    async function checkPossibleConversions() {
-      try {
-        // check the possible conversions for current 'fromUnit'
-        const arrayOfPossibleUnits = convert().from(fromUnit).possibilities();
-
-        // update local state with all possible values
-        setPossibleUnits(arrayOfPossibleUnits);
-      } catch (err) {
-        dispatch(
-          setErrorMessage(
-            "Oops! It looks like the initial unit you entered isn't valid. Please try again with a correct unit."
-          )
-        );
-      }
-    }
-
-    // actually make a check
-    checkPossibleConversions();
-  }, [fromUnit]);
+  // the kitchen units that the first one can be converted to
+  const possibleUnits = fromUnit
+    ? convert()
+        .from(fromUnit)
+        .possibilities()
+        .filter((unit) => unit !== fromUnit && t.units[unit])
+    : [];
 
   function handleConversion() {
-    // if not all fields are completed
     if (!value || !fromUnit || !toUnit) {
-      dispatch(setErrorMessage("Please fill the required fields"));
+      dispatch(setErrorMessage(t.errors.empty));
+      return;
+    }
+    if (Number.isNaN(Number(value))) {
+      dispatch(setErrorMessage(t.errors.number));
+      return;
+    }
+    if (!isTemperature && Number(value) <= 0) {
+      dispatch(setErrorMessage(t.errors.positive));
       return;
     }
 
     try {
-      if (Number.isNaN(Number(value)))
-        throw new Error("Please insert a valid number");
-      if (!isTemperature && Number(value) <= 0)
-        throw new Error("Please insert a positive value");
-      const convertedValue = convert(Number(value)).from(fromUnit).to(toUnit);
-      setResult(convertedValue);
+      setResult(convert(Number(value)).from(fromUnit).to(toUnit));
     } catch (err) {
-      dispatch(
-        setErrorMessage(
-          err.message ||
-            "Sorry, the conversion between the selected units is not possible. Please select valid units and try again."
-        )
-      );
+      dispatch(setErrorMessage(t.errors.impossible));
     }
   }
 
@@ -116,23 +81,18 @@ function UnitConverter() {
 
   return (
     <>
-      <FeatureIntro title="Kitchen Unit Converter">
-        Convert between various units of measurement used in cooking. Whether
-        you need to switch from ounces to cups, grams to ounces, or any other
-        measurement, our tool gives you quick conversions for your recipes.
-        Results are rounded: please double-check important quantities.
-      </FeatureIntro>
+      <FeatureIntro title={t.title}>{t.intro}</FeatureIntro>
 
       <div className={styles.wrapper}>
         <div className={styles.converterHeader}>
           <label className={styles.label} htmlFor="initialValue">
-            Value:
+            {t.value}
           </label>
           <NumberInput
             id="initialValue"
             allowNegative={!fromUnit || isTemperature}
             name="initialValueNum"
-            placeholder="e.g. 4"
+            placeholder={t.placeholder}
             required
             value={value}
             onChange={(e) => handleChangeSetValue(e.target.value)}
@@ -140,16 +100,17 @@ function UnitConverter() {
           />
           <select
             id="initialUnit"
+            aria-label={t.from}
             name="initialUnitStr"
             required
             value={fromUnit}
             onChange={(e) => handleChangeSetFromUnit(e.target.value)}
             className={styles.inputSelect}
           >
-            <option value="">Select</option>
+            <option value="">{t.choose}</option>
             {kitchenUnits.map((unit) => (
               <option key={unit} value={unit}>
-                {unit}
+                {t.units[unit][0]}
               </option>
             ))}
           </select>
@@ -157,7 +118,7 @@ function UnitConverter() {
 
         <div className={styles.converterBody}>
           <label className={styles.label} htmlFor="targetUnit">
-            Can be convert to:
+            {t.to}
           </label>
           <select
             id="targetUnit"
@@ -166,24 +127,28 @@ function UnitConverter() {
             onChange={(e) => handleChangeSetToUnit(e.target.value)}
             className={styles.inputSelect}
           >
-            <option value="">Select</option>
+            <option value="">{t.choose}</option>
             {possibleUnits.map((unit) => (
               <option key={unit} value={unit}>
-                {unit}
+                {t.units[unit][0]}
               </option>
             ))}
           </select>
         </div>
         <Button type={"submitLarge"} onClick={handleConversion}>
-          Convert
+          {t.submit}
         </Button>
 
         {result !== null && (
-          <div className={styles.result}>
+          <div className={styles.result} role="status">
             <p>
-              <strong>Result:</strong>
+              <strong>{t.result}:</strong>
             </p>
-            <p>{`${value} ${fromUnit} = ${result.toFixed(2)} ${toUnit}`}</p>
+            <p>
+              {formatNumber(Number(value), 0, 4)} {t.units[fromUnit][1]} ={" "}
+              {formatNumber(result, 2, result !== 0 && Math.abs(result) < 0.1 ? 4 : 2)}{" "}
+              {t.units[toUnit][1]}
+            </p>
           </div>
         )}
       </div>

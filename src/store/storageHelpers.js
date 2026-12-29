@@ -1,4 +1,5 @@
 import { clearErrorMessage, setErrorMessage } from "./slices/appLayoutSlice";
+import t from "../i18n";
 
 const inMemoryStorage = {};
 
@@ -29,13 +30,13 @@ function setLocalStorageItem(key, value, errorHandler) {
     if (e.name === "QuotaExceededError") {
       console.error("Local storage is full.");
       if (errorHandler) {
-        errorHandler(setErrorMessage("Local storage is full."));
+        errorHandler(setErrorMessage(t.errors.storageFull));
       }
     } else {
       console.error("Error setting local storage:", e);
       if (errorHandler) {
         errorHandler(
-          setErrorMessage(`Error setting local storage: ${e.message}`)
+          setErrorMessage(t.errors.storage)
         );
       }
     }
@@ -58,7 +59,7 @@ function getLocalStorageItem(key, errorHandler) {
     console.error("Error getting local storage item:", e);
     if (errorHandler) {
       errorHandler(
-        setErrorMessage(`Error getting local storage item: ${e.message}`)
+        setErrorMessage(t.errors.storageRead)
       );
     }
     return null;
@@ -81,7 +82,7 @@ function removeStorageItem(key, errorHandler) {
       console.error("Error removing local storage item:", e);
       if (errorHandler) {
         errorHandler(
-          setErrorMessage(`Error removing local storage item: ${e.message}`)
+          setErrorMessage(t.errors.storageDelete)
         );
       }
     }

@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { setStorageItem, getStorageItem } from "../storageHelpers";
+import t from "../../i18n";
 import { setErrorMessage } from "./appLayoutSlice"; // Import the error handling action from appWrapperSlice
 
 // Define an async thunk for updating food cost data
@@ -14,7 +15,7 @@ export const updateFoodCostData = createAsyncThunk(
     } catch (error) {
       // If an error occurs, dispatch an action to set an error message in appWrapperSlice
       dispatch(
-        setErrorMessage(`Error setting food cost data: ${error.message}`)
+        setErrorMessage(t.errors.storage)
       );
       // Reject the thunk with the error message for error handling
       return rejectWithValue(error.message);

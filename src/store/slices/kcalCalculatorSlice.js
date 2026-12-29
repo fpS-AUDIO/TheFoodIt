@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { setStorageItem, getStorageItem } from "../storageHelpers";
+import t from "../../i18n";
 import { setErrorMessage } from "./appLayoutSlice"; // Import the error handling action from appWrapperSlice
 
 // Helper function to determine if a value is non-null and defined
@@ -18,7 +19,7 @@ export const setUserKcalData = createAsyncThunk(
       return userData;
     } catch (error) {
       // If an error occurs, dispatch an action to set an error message in appWrapperSlice
-      dispatch(setErrorMessage(`Error setting kcal data: ${error.message}`));
+      dispatch(setErrorMessage(t.errors.storage));
       // Reject the thunk with the error message for error handling
       return rejectWithValue(error.message);
     }

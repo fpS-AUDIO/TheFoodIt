@@ -1,15 +1,16 @@
 import { NavLink } from "react-router-dom";
+import t from "../../../i18n/kcal";
 import styles from "./KcalNavigation.module.css";
 
 function KcalNavigation() {
   return (
-    <nav className={`noSelect ${styles.kcalNav}`}>
+    <nav aria-label={t.nav.label} className={`noSelect ${styles.kcalNav}`}>
       <ul>
         <li>
-          <NavLink to="/kcalcalculator/stats">stats</NavLink>
+          <NavLink to="/kcalcalculator/stats">{t.nav.stats}</NavLink>
         </li>
         <li>
-          <NavLink to="/kcalcalculator/calculator">calculator</NavLink>
+          <NavLink to="/kcalcalculator/calculator">{t.nav.calculator}</NavLink>
         </li>
       </ul>
     </nav>
