@@ -1,15 +1,19 @@
 import styles from "./CutMap.module.css";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { HiOutlineMinus, HiOutlinePlus } from "react-icons/hi";
 import t from "../../i18n/meatCuts";
+import { MAX_SCALE } from "./mapView";
+import useMapZoom from "./useMapZoom";
 
 const text = t.map;
+const STEP = 0.5;
 
 // The drawing works with the mouse and the finger. For keyboards and screen
 // readers there is the list of the cuts, which does the same things.
 function CutMap({ animal, view, selectedId, visibleIds, onView, onSelect }) {
   const frameRef = useRef(null);
-  const [isZoomed, setIsZoomed] = useState(false);
   const { outline, viewBox, cuts } = animal;
+  const { scale, setScale, mapProps } = useMapZoom(viewBox);
   const clipId = `body-${animal.id}`;
 
   function getState(id) {
@@ -39,20 +43,40 @@ function CutMap({ animal, view, selectedId, visibleIds, onView, onSelect }) {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          className={styles.zoom}
-          aria-pressed={isZoomed}
-          onClick={() => setIsZoomed(!isZoomed)}
-        >
-          {isZoomed ? text.zoomOut : text.zoomIn}
-        </button>
+        <div className={styles.zoom}>
+          <button
+            type="button"
+            aria-label={text.zoomOut}
+            disabled={scale <= 1}
+            onClick={() => setScale(scale - STEP)}
+          >
+            <HiOutlineMinus aria-hidden="true" />
+          </button>
+          <input
+            type="range"
+            aria-label={text.zoom}
+            aria-valuetext={`${Math.round(scale * 100)}%`}
+            min="1"
+            max={MAX_SCALE}
+            step="0.05"
+            value={scale}
+            onChange={(e) => setScale(Number(e.target.value))}
+          />
+          <button
+            type="button"
+            aria-label={text.zoomIn}
+            disabled={scale >= MAX_SCALE}
+            onClick={() => setScale(scale + STEP)}
+          >
+            <HiOutlinePlus aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <div className={styles.frame} ref={frameRef}>
         <svg
-          viewBox={viewBox}
-          className={`${styles.map} ${isZoomed ? styles.zoomed : ""}`}
+          {...mapProps}
+          className={`${styles.map} ${scale > 1 ? styles.zoomed : ""}`}
           aria-hidden="true"
         >
           <clipPath id={clipId}>
@@ -96,7 +120,7 @@ function CutMap({ animal, view, selectedId, visibleIds, onView, onSelect }) {
         </svg>
       </div>
       <p className={styles.note}>
-        {view === "inside" && `${text.insideHint} `}
+        {text.zoomHint} {view === "inside" && `${text.insideHint} `}
         {text.note}
       </p>
     </section>

@@ -90,6 +90,7 @@ function MeatCuts() {
       <div className={styles.columns}>
         <div className={styles.main}>
           <CutMap
+            key={animal.id}
             animal={animal}
             view={view}
             selectedId={selectedId}

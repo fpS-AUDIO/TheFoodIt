@@ -21,8 +21,11 @@ const it = {
     inside: "Interno",
     view: "Parte da mostrare",
     insideHint: "Tagli che di lato non si vedono.",
+    zoom: "Zoom della mappa",
     zoomIn: "Ingrandisci",
     zoomOut: "Riduci",
+    zoomHint:
+      "Per ingrandire tieni premuto il cursore e spostalo, oppure usa due dita. Poi trascina la mappa per spostarti.",
     note: "Disegno semplificato: i confini tra i tagli cambiano secondo la zona e il macellaio.",
   },
 
