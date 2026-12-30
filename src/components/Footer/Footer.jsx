@@ -16,8 +16,8 @@ function Footer() {
           <h2>{t.footer.tools}</h2>
           <ul>
             <li><Link to="/foodcost">{t.nav.foodCost}</Link></li>
+            <li><Link to="/tagli-di-carne">{t.nav.meatCuts}</Link></li>
             <li><Link to="/recipescaler">{t.nav.scaler}</Link></li>
-            <li><Link to="/unitconverter">{t.nav.converter}</Link></li>
             <li><Link to="/kcalcalculator">{t.nav.kcal}</Link></li>
           </ul>
         </nav>
@@ -36,7 +36,7 @@ function Footer() {
 
       <p className={styles.copyright}>
         &copy; {new Date().getFullYear()} TheFoodIt. {t.footer.by} Alexander
-        Ivanov.
+        Ivanov. {t.footer.rights}
       </p>
     </footer>
   );

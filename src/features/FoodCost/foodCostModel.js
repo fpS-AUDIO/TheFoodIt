@@ -156,6 +156,17 @@ export function isSheetEmpty(sheet) {
   );
 }
 
+// Puts an ingredient that comes from another tool in the first empty row, or at the end
+export function addIngredient(sheet, values) {
+  const added = createIngredient(values);
+  const { rows } = calculateSheet(sheet);
+  const index = rows.findIndex(({ status }) => status === "empty");
+  const ingredients = [...sheet.ingredients];
+  if (index === -1) ingredients.push(added);
+  else ingredients[index] = added;
+  return { ...sheet, ingredients };
+}
+
 // ----- SAVED AND IMPORTED DATA -----
 
 const text = (value, max) => (typeof value === "string" ? value.slice(0, max) : "");

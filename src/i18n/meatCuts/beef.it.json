@@ -1,0 +1,217 @@
+{
+  "bov-lombata": {
+    "name": "Lombata",
+    "where": "La schiena, sopra le vertebre lombari. Sotto l'osso si trova il filetto.",
+    "cooking": "Cotture brevi e vive: griglia, piastra, padella. Intera e disossata è il classico roast beef.",
+    "dishes": ["Bistecca alla griglia", "Tagliata", "Roast beef"],
+    "foreign": {
+      "en": "Striploin",
+      "fr": "Faux-filet"
+    },
+    "aliases": ["Controfiletto", "Lombo", "Roast beef (Nord)"]
+  },
+  "bov-filetto": {
+    "name": "Filetto",
+    "where": "È nascosto: sta all'interno, sotto le vertebre lombari. È un muscolo che lavora poco, per questo è così tenero.",
+    "cooking": "Cotture rapide a fuoco vivo. La testa per le bistecche, il centro per i medaglioni, la coda per i bocconcini.",
+    "dishes": ["Medaglioni", "Filetto al pepe", "Bocconcini saltati"],
+    "foreign": {
+      "en": "Tenderloin",
+      "fr": "Filet"
+    },
+    "sameName": true
+  },
+  "bov-scamone": {
+    "name": "Scamone",
+    "where": "Vicino all'anca, dove la lombata incontra la coscia.",
+    "cooking": "Molto versatile: bistecche, arrosto, roast beef, ma anche stracotti e stufati.",
+    "dishes": ["Roast beef", "Tagliata", "Stracotto"],
+    "foreign": {
+      "en": "Rump",
+      "fr": "Rumsteck"
+    },
+    "aliases": ["Colarda (Sud)", "Pezza (Roma)", "Culaccio"]
+  },
+  "bov-girello": {
+    "name": "Girello di coscia",
+    "where": "Sul bordo posteriore della coscia. È un solo muscolo, di forma allungata e regolare.",
+    "cooking": "Magro e di fibra grossa: arrosto poco cotto e affettato sottile, oppure brasato. Troppa cottura a secco lo asciuga.",
+    "dishes": ["Roast beef freddo", "Carpaccio", "Arrosto a fette sottili"],
+    "foreign": {
+      "en": "Eye round",
+      "fr": "Rond de gîte"
+    },
+    "aliases": ["Magatello (Milano)", "Lacerto (Sud)"]
+  },
+  "bov-sottofesa": {
+    "name": "Fesa esterna (sottofesa)",
+    "where": "La parte laterale e posteriore della coscia, accanto alla noce.",
+    "cooking": "Arrosti e stracotti; tagliata sottile va bene per fettine e bistecche.",
+    "dishes": ["Arrosto", "Brasato", "Fettine"],
+    "foreign": {
+      "en": "Outside flat",
+      "fr": "Gîte noix"
+    },
+    "aliases": ["Controfesa", "Fetta di mezzo (Milano)"]
+  },
+  "bov-noce": {
+    "name": "Noce",
+    "where": "La parte anteriore della coscia, attorno al femore. Ha una forma ovale.",
+    "cooking": "Come la fesa: fettine e scaloppine in padella, oppure arrosto.",
+    "dishes": ["Scaloppine", "Fettine", "Arrosto"],
+    "foreign": {
+      "en": "Knuckle",
+      "fr": "Tranche grasse"
+    },
+    "aliases": ["Soccoscio (Firenze)", "Pezza a cannella (Campania)"]
+  },
+  "bov-fesa": {
+    "name": "Fesa interna",
+    "where": "All'interno della coscia: di lato non si vede. È formata da muscoli grandi e magri.",
+    "cooking": "Fettine e bistecche in padella o alla griglia. Magra e tenera, è usata anche per la tartare.",
+    "dishes": ["Cotolette", "Fettine", "Tartare"],
+    "foreign": {
+      "en": "Topside (inside)",
+      "fr": "Tende de tranche"
+    },
+    "aliases": ["Rosa (Milano)", "Scannello (Centro)", "Natica (Napoli)"]
+  },
+  "bov-pesce": {
+    "name": "Pesce",
+    "where": "La parte bassa della coscia, dietro la tibia. Non c'entra con il pesce: è la forma del muscolo.",
+    "cooking": "Ricco di tessuto connettivo: con una cottura lenta in umido diventa morbido.",
+    "dishes": ["Spezzatino", "Stracotto", "Stufato"],
+    "foreign": {
+      "en": "Heel muscle",
+      "fr": "Nerveux de gîte"
+    },
+    "aliases": ["Campanello", "Piccione"]
+  },
+  "bov-geretto-posteriore": {
+    "name": "Geretto posteriore",
+    "where": "La gamba posteriore, attorno alla tibia.",
+    "cooking": "Cotture lunghe e umide: il connettivo si scioglie e lega il fondo.",
+    "dishes": ["Ossibuchi", "Bollito", "Stufato"],
+    "foreign": {
+      "en": "Hind shank",
+      "fr": "Jarret arrière"
+    },
+    "aliases": ["Muscolo posteriore", "Garretto"]
+  },
+  "bov-pancia": {
+    "name": "Pancia",
+    "where": "La parete dell'addome, sotto la lombata.",
+    "cooking": "Grassa e saporita: brodo e bollito. Macinata è adatta a polpette e ragù.",
+    "dishes": ["Brodo", "Polpette", "Ragù"],
+    "foreign": {
+      "en": "Flank",
+      "fr": "Flanchet"
+    },
+    "aliases": ["Scalfo", "Biancostato di pancia"]
+  },
+  "bov-fesone": {
+    "name": "Fesone di spalla",
+    "where": "Il muscolo grande della spalla, dietro l'articolazione. Ha forma triangolare.",
+    "cooking": "Tagliato di traverso dà bistecche, scaloppine e pizzaiole. Intero è un buon arrosto.",
+    "dishes": ["Pizzaiola", "Scaloppine", "Involtini"],
+    "foreign": {
+      "en": "Blade bolar",
+      "fr": "Boule de macreuse"
+    },
+    "aliases": ["Spalla", "Polpa di spalla"]
+  },
+  "bov-copertina": {
+    "name": "Copertina (cappello del prete)",
+    "where": "Appoggiata sulla scapola, tra il fesone e il girello di spalla.",
+    "cooking": "Cotture lente con liquido: la vena di connettivo al centro si scioglie e la carne resta morbida.",
+    "dishes": ["Brasato", "Bollito", "Spezzatino"],
+    "foreign": {
+      "en": "Oyster blade",
+      "fr": "Paleron"
+    },
+    "aliases": ["Cappello del prete", "Spalla"]
+  },
+  "bov-muscolo-spalla": {
+    "name": "Muscolo di spalla (brione)",
+    "where": "Nella parte bassa e anteriore della spalla.",
+    "cooking": "Cotture lente e con liquido.",
+    "dishes": ["Spezzatino", "Brasato", "Gulasch"],
+    "aliases": ["Brione", "Polpa di spalla"]
+  },
+  "bov-girello-spalla": {
+    "name": "Girello di spalla (fusello)",
+    "where": "Sul lato anteriore della scapola. Somiglia al girello di coscia, ma è più piccolo.",
+    "cooking": "Magro: bistecche, bollito o stracotto.",
+    "dishes": ["Stracotto", "Bollito", "Bistecchine"],
+    "foreign": {
+      "en": "Chuck tender",
+      "fr": "Jumeau à bifteck"
+    },
+    "aliases": ["Fusello"]
+  },
+  "bov-taglio-reale": {
+    "name": "Taglio reale (biancostato)",
+    "where": "Sul costato, sopra le prime costole. Attenzione: a Milano \"reale\" indica di solito il sottospalla.",
+    "cooking": "Carne saporita attaccata alle costole: bollito, brodo e lunghe cotture in umido.",
+    "dishes": ["Bollito misto", "Brodo", "Costine brasate"],
+    "foreign": {
+      "en": "Short ribs",
+      "fr": "Plat de côtes"
+    },
+    "aliases": ["Biancostato (Milano)", "Spuntature (Roma)"]
+  },
+  "bov-sottospalla": {
+    "name": "Sottospalla",
+    "where": "La parte alta della schiena, tra il collo e le costate.",
+    "cooking": "Ha un po' di grasso che la tiene morbida: bollito, spezzatino e umidi.",
+    "dishes": ["Bollito", "Spezzatino", "Hamburger"],
+    "foreign": {
+      "en": "Chuck",
+      "fr": "Basse-côtes"
+    },
+    "aliases": ["Reale (Milano)"]
+  },
+  "bov-braciole": {
+    "name": "Braciole (costata)",
+    "where": "La schiena sopra le costole, tra il sottospalla e la lombata.",
+    "cooking": "Con l'osso alla griglia o alla piastra; intera, al forno.",
+    "dishes": ["Costata alla griglia", "Arrosto con l'osso"],
+    "foreign": {
+      "en": "Ribs",
+      "fr": "Train de côtes"
+    },
+    "aliases": ["Costata", "Coste"]
+  },
+  "bov-petto": {
+    "name": "Petto",
+    "where": "Sotto il collo, tra le zampe anteriori. Si divide in punta e fiocco.",
+    "cooking": "Economico e saporito, con venature di grasso: è tra i migliori per il bollito. Si presta anche a lunghe cotture al forno.",
+    "dishes": ["Bollito misto", "Brodo", "Punta di petto al forno"],
+    "foreign": {
+      "en": "Brisket",
+      "fr": "Poitrine"
+    },
+    "aliases": ["Punta di petto", "Fiocco"]
+  },
+  "bov-geretto-anteriore": {
+    "name": "Geretto anteriore",
+    "where": "La gamba anteriore, sotto il gomito.",
+    "cooking": "Molto ricco di connettivo: umidi lunghi, brodo e bollito.",
+    "dishes": ["Ossibuchi", "Gulasch", "Brodo"],
+    "foreign": {
+      "en": "Fore shank",
+      "fr": "Jarret avant"
+    },
+    "aliases": ["Muscolo anteriore", "Garretto"]
+  },
+  "bov-collo": {
+    "name": "Collo",
+    "where": "Attorno alle vertebre del collo. La parte alta è più magra, quella bassa più grassa.",
+    "cooking": "Muscoli piccoli e molto connettivo: stracotti, bollito e macinato.",
+    "dishes": ["Ragù", "Stracotto", "Polpette"],
+    "foreign": {
+      "en": "Neck",
+      "fr": "Collier"
+    }
+  }
+}

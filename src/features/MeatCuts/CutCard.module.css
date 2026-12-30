@@ -1,0 +1,114 @@
+.card {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0 2rem 2.4rem;
+  line-height: 1.5;
+}
+
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.6rem 0 1.2rem;
+  background-color: var(--color-dark--1);
+  border-bottom: 0.3rem solid var(--color-light--3);
+}
+
+.head h2 {
+  font-size: 2.8rem;
+  line-height: 1.1;
+}
+
+.head button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin: -0.6rem -0.8rem -0.6rem 0;
+  font-size: 2.4rem;
+  color: var(--color-light--2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.card h3 {
+  margin-top: 1rem;
+  font-size: 2rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin-top: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-link);
+}
+
+.facts div,
+.names div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.2rem;
+  padding: 0.5rem 0;
+  border-bottom: 0.1rem solid var(--color-dark--0);
+}
+
+.facts dt,
+.names dt {
+  color: var(--color-light--1);
+}
+
+.names dd {
+  font-weight: 500;
+}
+
+.level {
+  display: inline-flex;
+  gap: 0.3rem;
+  margin-right: 0.8rem;
+}
+
+.level i {
+  width: 1.6rem;
+  height: 0.8rem;
+  background-color: var(--color-dark--0);
+}
+
+.level i:first-child,
+.level[data-value="2"] i:nth-child(2),
+.level[data-value="3"] i {
+  background-color: var(--color-leaf);
+}
+
+.alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.alternatives button {
+  min-height: 4.4rem;
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-link);
+  background: none;
+  border: 0.1rem solid var(--color-link);
+  border-radius: var(--border-radius--standard);
+  cursor: pointer;
+}
+
+.hint {
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-light--1);
+}

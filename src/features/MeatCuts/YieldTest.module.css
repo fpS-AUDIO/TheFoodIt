@@ -1,0 +1,47 @@
+.test {
+  display: grid;
+  gap: 1.2rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem solid var(--color-dark--0);
+}
+
+.test h3 {
+  font-size: 2.2rem;
+}
+
+.hint {
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-light--1);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.fields input {
+  background-color: var(--color-dark--2);
+}
+
+.warning {
+  font-size: 1.5rem;
+  color: var(--color-delete--1);
+}
+
+.lines {
+  font-variant-numeric: tabular-nums;
+}
+
+.lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 0.4rem 0;
+}
+
+.lines dd {
+  font-weight: 700;
+  white-space: nowrap;
+}

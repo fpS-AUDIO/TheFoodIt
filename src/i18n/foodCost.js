@@ -8,6 +8,9 @@ const it = {
   noName: "Scheda senza nome",
   copyOf: (name) => `${name} (copia)`,
 
+  received: (ingredient, sheet) =>
+    `${ingredient} aggiunto a "${sheet}". Ora scrivi la quantità.`,
+
   archive: {
     title: "Le tue schede",
     empty: "La prima scheda si salva da sola appena inizi a scrivere.",

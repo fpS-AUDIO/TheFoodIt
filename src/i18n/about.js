@@ -7,7 +7,7 @@ const it = {
     {
       title: "Che cos'è TheFoodIt",
       text: [
-        "Una piccola raccolta di strumenti gratuiti per chef, cuochi e appassionati di cucina. Ti aiuta con i conti di tutti i giorni: food cost, porzioni, conversioni e stima delle calorie.",
+        "Una piccola raccolta di strumenti gratuiti per chef, cuochi e appassionati di cucina. Ti aiuta con i conti di tutti i giorni: food cost, tagli di carne, porzioni e stima delle calorie.",
       ],
     },
     {
@@ -27,13 +27,13 @@ const it = {
     {
       title: "Crediti",
       text: [
-        "Il video della pagina iniziale è di [cottonbro studio](https://www.pexels.com/@cottonbro) e viene da [Pexels](https://www.pexels.com/video/a-serving-of-cooked-soybean-pod-in-a-bowl-3298718/). È stato ridimensionato e compresso. Il sito usa anche programmi e caratteri open source: ecco le [licenze di terzi](/third-party-licenses.txt).",
+        "I disegni della pagina iniziale e dei tagli di carne sono stati creati per TheFoodIt con l'aiuto di strumenti di AI. Il sito usa programmi e caratteri open source: ecco le [licenze di terzi](/third-party-licenses.txt).",
       ],
     },
     {
       title: "Contatti",
       text: [
-        "Hai un consiglio, una domanda o hai trovato un errore? Scrivimi su [Instagram](https://www.instagram.com/mr.alex_i/), [Telegram](https://t.me/MrAlex_OFF) o [Discord](https://discordapp.com/users/SAUDIO#5715).",
+        "Hai un consiglio, una domanda o hai trovato un errore? Scrivimi su [Instagram](https://www.instagram.com/mr.alex_i/) o [Telegram](https://t.me/MrAlex_OFF).",
         "Per sapere come vengono trattati i tuoi dati, leggi la pagina [Privacy e cookie](/privacypolicy).",
       ],
     },

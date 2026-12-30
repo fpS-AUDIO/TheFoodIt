@@ -4,6 +4,7 @@ import {
   allergenCodes,
   calculateSheet,
   cleanSheet,
+  addIngredient,
   convertOldCalculation,
   createBackup,
   createIngredient,
@@ -134,4 +135,16 @@ test("a new sheet is empty and the allergens are 14", () => {
   assert.ok(isSheetEmpty(createSheet()));
   assert.ok(!isSheetEmpty(createSheet({ name: "x" })));
   assert.equal(new Set(allergenCodes).size, 14);
+});
+
+test("an ingredient from another tool takes the first empty row, then goes at the end", () => {
+  const values = { name: "Scamone", waste: "12.5", price: "18" };
+  const first = addIngredient(createSheet(), values);
+  assert.equal(first.ingredients.length, 3);
+  assert.equal(first.ingredients[0].name, "Scamone");
+  assert.equal(first.ingredients[0].waste, "12.5");
+
+  const full = createSheet({ ingredients: [first.ingredients[0]] });
+  const second = addIngredient(full, { name: "Petto" });
+  assert.deepEqual(second.ingredients.map(({ name }) => name), ["Scamone", "Petto"]);
 });

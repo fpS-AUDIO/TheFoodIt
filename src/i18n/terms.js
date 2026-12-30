@@ -37,6 +37,12 @@ const it = {
       ],
     },
     {
+      title: "Tagli di carne",
+      blocks: [
+        "Nomi, posizione e usi dei tagli sono indicativi e cambiano da zona a zona. Le rese sono calcolate solo con i pesi che scrivi tu. Le temperature sono informazioni generali e non sostituiscono il tuo piano HACCP. Le fonti sono indicate nella pagina [Tagli di carne](/tagli-di-carne).",
+      ],
+    },
+    {
       title: "Calorie e salute",
       blocks: [
         "Il Calcolo calorie è solo per adulti e dà stime generali a scopo informativo. Non serve a diagnosticare, prevenire, controllare o curare malattie e non fornisce diete personalizzate.",
@@ -60,8 +66,9 @@ const it = {
     {
       title: "Diritti d'autore e licenze",
       blocks: [
-        "Il codice è pubblicato su [GitHub](https://github.com/fpS-AUDIO/TheFoodIt) con la licenza Apache 2.0, che stabilisce che cosa puoi farne. Quella licenza non dà il diritto di usare il nome o il logo TheFoodIt, salvo per indicare l'origine del codice. Per tutto ciò che non è coperto da quella o da altre licenze, i diritti restano riservati.",
-        "Il video della pagina iniziale è di [cottonbro studio](https://www.pexels.com/@cottonbro), da Pexels, usato secondo la [licenza Pexels](https://www.pexels.com/license/). Programmi, icone e caratteri di altri autori mantengono le proprie [licenze](/third-party-licenses.txt). Gli altri nomi e marchi appartengono ai rispettivi proprietari.",
+        "© Alexander Ivanov, tutti i diritti riservati. Codice, testi, disegni, nome e logo di TheFoodIt non si possono copiare, modificare, distribuire o usare in altri progetti senza il mio permesso scritto. Restano salvi gli usi permessi dalla legge. Puoi usare liberamente gli strumenti del sito e i PDF che crei, anche per lavoro.",
+        "Le versioni del codice pubblicate su [GitHub](https://github.com/fpS-AUDIO/TheFoodIt) fino al 30 dicembre 2026 con la licenza Apache 2.0 restano utilizzabili secondo quella licenza.",
+        "Il logo è stato ideato da Alexander Ivanov. I disegni della pagina iniziale e dei tagli di carne sono originali: sono stati creati per TheFoodIt con l'aiuto di strumenti di AI. Programmi, icone e caratteri di altri autori mantengono le proprie [licenze](/third-party-licenses.txt). Gli altri nomi e marchi appartengono ai rispettivi proprietari.",
       ],
     },
     {

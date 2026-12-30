@@ -1,0 +1,124 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.toolbar button {
+  min-height: 4.4rem;
+  padding: 0.6rem 1.6rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-light--2);
+  background: none;
+  border: 0.1rem solid var(--color-control);
+  cursor: pointer;
+}
+
+.views {
+  display: flex;
+}
+
+.views button:first-child {
+  border-right: 0;
+  border-radius: var(--border-radius--standard) 0 0 var(--border-radius--standard);
+}
+
+.views button:last-child {
+  border-radius: 0 var(--border-radius--standard) var(--border-radius--standard) 0;
+}
+
+.views button[aria-pressed="true"] {
+  color: var(--on-brand);
+  background-color: var(--color-brand-darkest);
+  border-color: var(--color-brand-darkest);
+}
+
+.toolbar .zoom {
+  border-radius: var(--border-radius--standard);
+}
+
+.frame {
+  scroll-margin-top: 7.2rem;
+  overflow-x: auto;
+  background-color: var(--color-dark--1);
+  border: 0.1rem solid var(--color-dark--0);
+  border-radius: 0.4rem;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zoomed {
+  width: 200%;
+  min-width: 80rem;
+}
+
+/* the parts of the animal without a cut */
+.far {
+  fill: var(--color-dark--0);
+}
+
+.near,
+.eye {
+  pointer-events: none;
+}
+
+.near {
+  fill: var(--color-control);
+}
+
+.eye {
+  fill: var(--color-dark--1);
+}
+
+.cut {
+  cursor: pointer;
+}
+
+.cut path {
+  fill: #a8483b;
+  stroke: var(--color-dark--1);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  transition: fill 0.15s;
+}
+
+.cut text {
+  font-size: 30px; /* units of the drawing */
+  font-weight: 700;
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.cut:hover path {
+  fill: #c25a4b;
+}
+
+.dimmed path {
+  fill: #6d5a55;
+}
+
+.selected path,
+.selected:hover path {
+  fill: var(--color-yolk);
+}
+
+.selected text {
+  fill: #1d1a08;
+}
+
+.note {
+  max-width: 68ch;
+  margin-top: 0.8rem;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-light--1);
+}

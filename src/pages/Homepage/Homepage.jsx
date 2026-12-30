@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import Button from "../../components/Button/Button";
 import CostSheet from "../../components/CostSheet/CostSheet";
-import LazyVideo from "./LazyVideo";
+import MiseEnPlace from "./MiseEnPlace";
 import t from "../../i18n";
 
 const { home } = t;
@@ -79,7 +79,7 @@ function Homepage() {
       </section>
 
       <section className={styles.story}>
-        <LazyVideo className={styles.video} />
+        <MiseEnPlace className={styles.picture} />
         <div className={styles.storyText}>
           <h2>{home.story.title}</h2>
           {home.story.text.map((text) => (

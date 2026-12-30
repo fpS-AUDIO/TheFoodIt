@@ -1,6 +1,6 @@
 # TheFoodIt - Kitchen Calculators for Chefs and Cooks
 
-Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This project helps users calculate food costs, daily calorie needs, scale recipes, convert units, and more. Explore the code, suggest improvements, or use it as inspiration for your own projects.
+Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This project helps users calculate food costs, daily calorie needs, scale recipes, and more. The code is public to be read, but it is not open source: see [License](#license).
 
 ## Table of Contents
 
@@ -8,16 +8,15 @@ Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This
 - [Technologies Used](#technologies-used)
 - [Installation](#installation)
 - [Usage](#usage)
-- [Contributing](#contributing)
 - [License](#license)
 - [Contact](#contact)
 
 ## Features
 
 - **Food Cost Calculator:** Calculate the cost of food items and recipes.
+- **Meat Cuts:** Interactive maps of the beef and pork cuts, with common names and a yield test linked to the food cost.
 - **Kcal Calculator:** Determine your daily calorie needs based on personal metrics.
 - **Recipe Scaler:** Easily scale recipes up or down to suit your needs.
-- **Unit Converter:** Convert between various units of measurement for cooking and nutrition.
 
 ## Main Technologies Used
 
@@ -68,17 +67,16 @@ To preview the production build, run:
 npm run preview
 ```
 
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request if you have any improvements or suggestions.
-
 ## License
 
-This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for more details.
+Copyright (c) 2024-2026 Alexander Ivanov. All rights reserved. You may not copy, modify, distribute or use this project without written permission.
+
+Versions published up to commit `5bb99bc` were under the Apache License 2.0 and stay available under those terms. Third-party software keeps its own licenses. See the [LICENSE](LICENSE) file for details.
 
 ## Credits
 
-- Homepage video by [cottonbro studio](https://www.pexels.com/@cottonbro) on Pexels.
+- Homepage illustration and meat maps: original, drawn for TheFoodIt with the help of AI tools.
+- Meat cuts: sources are listed at the bottom of the page and in `src/i18n/meatCuts.js`.
 - Third-party software and font licenses: [public/third-party-licenses.txt](public/third-party-licenses.txt).
 
 ## Contact

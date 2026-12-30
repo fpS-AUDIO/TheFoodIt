@@ -12,8 +12,8 @@ const it = {
     close: "Chiudi il menu",
     logo: "TheFoodIt, pagina iniziale",
     foodCost: "Food cost",
+    meatCuts: "Tagli di carne",
     scaler: "Porzioni",
-    converter: "Convertitore",
     kcal: "Calorie",
     about: "Chi sono",
     settings: "Impostazioni",
@@ -35,6 +35,7 @@ const it = {
     disclaimer:
       "I risultati sono stime: verificali prima di usarli per prezzi, ordini o ricette. Non sono una consulenza fiscale, medica o nutrizionale e non sostituiscono le regole su allergeni e igiene alimentare.",
     by: "Creato da",
+    rights: "Tutti i diritti riservati.",
   },
 
   notFound: {
@@ -64,7 +65,7 @@ const it = {
   home: {
     title: "Quanto ti costa davvero quel piatto?",
     intro:
-      "Calcola il food cost, ricalcola le porzioni e converti le misure con strumenti gratuiti, pensati da uno chef professionista per chi lavora in cucina o ama la cucina tecnica.",
+      "Calcola il food cost e ricalcola le porzioni con strumenti gratuiti, pensati da uno chef professionista per chi lavora in cucina o ama la cucina tecnica.",
     cta: "Calcola il food cost",
     ctaSecondary: "Guarda tutti gli strumenti",
     facts: "Gratis e senza registrazione. I tuoi dati restano nel tuo browser.",
@@ -116,20 +117,20 @@ const it = {
       intro: "Per i conti di tutti i giorni, dal telefono in cucina o dal PC in ufficio.",
       items: [
         {
+          to: "/tagli-di-carne",
+          title: "Tagli di carne",
+          text: "Le mappe di bovino e suino da toccare: posizione, altri nomi, cotture, alternative e prova di resa collegata al food cost.",
+          from: "Coppa, al Sud",
+          result: "Capocollo",
+          cta: "Apri le mappe",
+        },
+        {
           to: "/recipescaler",
           title: "Ricalcolo porzioni",
           text: "Porta una ricetta al numero di coperti che ti serve. Tutte le dosi si aggiornano in proporzione.",
           from: "4 porzioni",
           result: "26 porzioni",
           cta: "Ricalcola una ricetta",
-        },
-        {
-          to: "/unitconverter",
-          title: "Convertitore di unità",
-          text: "Once, libbre, cup, cucchiai e gradi Fahrenheit: utile con le ricette straniere.",
-          from: "350 °F",
-          result: "176,67 °C",
-          cta: "Converti una misura",
         },
         {
           to: "/kcalcalculator/calculator",

@@ -12,11 +12,11 @@ import Homepage from "./pages/Homepage/Homepage";
 
 // LAZY LOADING PAGES
 const FoodCost = lazy(() => import("./pages/FoodCost/FoodCost"));
+const MeatCuts = lazy(() => import("./pages/MeatCuts/MeatCuts"));
 const KcalCalculator = lazy(() =>
   import("./pages/KcalCalculator/KcalCalculator")
 );
 const RecipeScaler = lazy(() => import("./pages/RecipeScaler/RecipeScaler"));
-const UnitConverter = lazy(() => import("./pages/UnitConverter/UnitConverter"));
 const About = lazy(() => import("./pages/About/About"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy/PrivacyPolicy"));
 const Terms = lazy(() => import("./pages/Terms/Terms"));
@@ -66,6 +66,10 @@ const router = createBrowserRouter([
             path: "/foodcost",
           },
           {
+            element: <MeatCuts />,
+            path: "/tagli-di-carne",
+          },
+          {
             element: <KcalCalculator />,
             path: "/kcalcalculator",
             children: [
@@ -87,10 +91,6 @@ const router = createBrowserRouter([
           {
             element: <RecipeScaler />,
             path: "/recipescaler",
-          },
-          {
-            element: <UnitConverter />,
-            path: "/unitconverter",
           },
           {
             element: <Settings />,

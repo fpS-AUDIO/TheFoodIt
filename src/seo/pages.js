@@ -10,7 +10,7 @@ export const pages = [
     lang: "it",
     title: "Calcolo food cost gratis per chef e ristoratori | TheFoodIt",
     description:
-      "Calcola il food cost dei tuoi piatti e scarica la scheda in PDF. Strumenti gratuiti creati da uno chef professionista: porzioni, conversioni e calorie.",
+      "Calcola il food cost dei tuoi piatti e scarica la scheda in PDF. Strumenti gratuiti creati da uno chef professionista, anche per porzioni e calorie.",
   },
   {
     path: "/foodcost",
@@ -20,18 +20,18 @@ export const pages = [
       "Calcola gratis food cost, scarti, margine e prezzo di vendita di un piatto. Salva le schede tecniche nel browser e scaricale in PDF.",
   },
   {
+    path: "/tagli-di-carne",
+    lang: "it",
+    title: "Tagli di carne bovina e suina: mappa e cotture | TheFoodIt",
+    description:
+      "Mappa interattiva dei tagli di bovino e suino: dove si trovano, altri nomi, cotture adatte e prova di resa da portare nel food cost.",
+  },
+  {
     path: "/recipescaler",
     lang: "it",
     title: "Ricalcolo porzioni e dosi delle ricette | TheFoodIt",
     description:
       "Adatta le dosi di una ricetta al numero di porzioni che ti serve. Gratis, senza registrazione e con un PDF da portare in cucina.",
-  },
-  {
-    path: "/unitconverter",
-    lang: "it",
-    title: "Convertitore cucina: cup, once e °F | TheFoodIt",
-    description:
-      "Converti cup, once, libbre, cucchiai e gradi Fahrenheit in millilitri, grammi e gradi Celsius. Gratis e semplice, utile con le ricette straniere.",
   },
   {
     path: "/kcalcalculator",

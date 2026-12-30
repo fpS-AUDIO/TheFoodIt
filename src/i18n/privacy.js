@@ -36,7 +36,7 @@ const it = {
             "Il fatto che hai chiuso l'avviso sulla privacy.",
           ],
         },
-        "Ricalcolo porzioni e Convertitore non salvano quello che scrivi. I PDF e i file di backup vengono creati sul tuo dispositivo: decidi tu dove conservarli e a chi darli. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
+        "Ricalcolo porzioni e Tagli di carne non salvano quello che scrivi. Se premi \"Usa in ricetta\", nome del taglio, scarto e prezzo entrano nella scheda del Food cost. I PDF e i file di backup vengono creati sul tuo dispositivo: decidi tu dove conservarli e a chi darli. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
         "Questa memoria serve solo a darti le funzioni che chiedi. Per questo uso tecnico la legge italiana richiede di informarti, ma non il tuo consenso (art. 122 del Codice privacy).",
         "Peso, altezza ed età possono dire qualcosa sulla tua salute. Se usi un dispositivo condiviso, cancellali quando hai finito con il pulsante \"Cancella questi dati\" nei risultati. Fai attenzione anche a chi dai il PDF.",
         "Questi dati non vengono inviati a me né ad altre aziende. Restano nel tuo browser finché non li cancelli. Chi usa lo stesso dispositivo e lo stesso browser potrebbe vederli.",
@@ -58,7 +58,7 @@ const it = {
           list: [
             "Il sito non usa cookie pubblicitari o di tracciamento.",
             "Caratteri e librerie software sono ospitati insieme al sito e non inviano i tuoi dati ad altre aziende.",
-            "I collegamenti ad altri siti (per esempio Instagram, Telegram, Discord o Pexels) aprono servizi con regole sulla privacy proprie.",
+            "I collegamenti ad altri siti (per esempio Instagram, Telegram o GitHub) aprono servizi con regole sulla privacy proprie.",
           ],
         },
       ],

@@ -1,6 +1,7 @@
 import styles from "./FoodCost.module.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
 // general components
@@ -16,6 +17,7 @@ import SheetArchive from "../../features/FoodCost/SheetArchive";
 import SheetDetails from "../../features/FoodCost/SheetDetails";
 import { formatCost } from "../../features/FoodCost/formatCost";
 import {
+  addIngredient,
   calculateSheet,
   cleanSheet,
   createId,
@@ -88,6 +90,25 @@ function FoodCost() {
       save();
     };
   }, []);
+
+  // "Usa in ricetta" of the meat cuts: the ingredient arrives with the page
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const receivedRef = useRef(null);
+  useEffect(() => {
+    const received = state?.ingredient;
+    if (!received || receivedRef.current === received) return;
+    receivedRef.current = received;
+    const known = new Set(sheet.ingredients.map(({ id }) => id));
+    const next = addIngredient(sheet, received);
+    const added = next.ingredients.find(({ id }) => !known.has(id));
+    update(() => next);
+    // without this, reloading the page would add it again
+    navigate(".", { replace: true, state: null });
+    toast.success(t.received(received.name, sheet.name.trim() || t.noName));
+    // the new row appears after this update: then the cursor goes to the quantity
+    setTimeout(() => document.getElementById(`quantity-${added.id}`)?.focus(), 50);
+  });
 
   // on phones the result is under the form: a small bar shows it meanwhile
   useEffect(() => {

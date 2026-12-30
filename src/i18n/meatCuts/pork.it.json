@@ -1,0 +1,130 @@
+{
+  "sui-guanciale": {
+    "name": "Guanciale",
+    "where": "La guancia e la gola. Ha più grasso della pancetta e una vena magra al centro.",
+    "cooking": "Di solito si usa stagionato: va rosolato a fuoco dolce, così il grasso si scioglie e diventa condimento.",
+    "dishes": ["Carbonara", "Amatriciana", "Gricia"],
+    "aliases": ["Gola", "Gota (Toscana)"],
+    "foreign": {
+      "en": "Jowl",
+      "fr": "Gorge"
+    }
+  },
+  "sui-coppa": {
+    "name": "Coppa",
+    "where": "La parte alta del collo, prima del lombo.",
+    "cooking": "Le venature di grasso la tengono morbida: arrosto intero, a fette alla griglia o in umido.",
+    "dishes": ["Arrosto", "Bistecche alla griglia", "Spezzatino"],
+    "aliases": ["Capocollo (Centro e Sud)"],
+    "foreign": {
+      "en": "Collar butt",
+      "fr": "Échine"
+    }
+  },
+  "sui-lombo": {
+    "name": "Lombo (carré)",
+    "where": "La schiena, dalla coppa alla coscia. Con l'osso si chiama di solito carré.",
+    "cooking": "Magro: in forno o in padella senza esagerare con i tempi, perché si asciuga. Va comunque cotto fino al centro.",
+    "dishes": ["Arista al forno", "Braciole", "Arrosto al latte"],
+    "aliases": ["Arista (Toscana)", "Lonza (Nord)"],
+    "foreign": {
+      "en": "Loin",
+      "fr": "Longe"
+    }
+  },
+  "sui-filetto": {
+    "name": "Filetto",
+    "where": "È nascosto: sta all'interno, sotto la parte finale del lombo.",
+    "cooking": "Il pezzo più tenero. Rosolatura e poi forno, oppure medaglioni in padella, cotti fino al centro.",
+    "dishes": ["Filetto in crosta", "Medaglioni", "Bocconcini"],
+    "foreign": {
+      "en": "Tenderloin",
+      "fr": "Filet mignon"
+    }
+  },
+  "sui-spalla": {
+    "name": "Spalla",
+    "where": "La parte alta della zampa anteriore, sotto la coppa.",
+    "cooking": "Saporita e versatile: lunghe cotture al forno, umidi e macinato per salsicce.",
+    "dishes": ["Arrosto", "Spezzatino", "Salsicce"],
+    "foreign": {
+      "en": "Shoulder",
+      "fr": "Épaule"
+    }
+  },
+  "sui-costine": {
+    "name": "Costine",
+    "where": "Le costole, all'interno, dietro la pancetta.",
+    "cooking": "Cotture lunghe e dolci, al forno o alla brace, finché la carne si stacca dall'osso. Bene anche in umido.",
+    "dishes": ["Costine al forno", "Grigliata", "Cassoeula"],
+    "aliases": ["Puntine", "Spuntature (Roma)", "Rosticciana (Toscana)"],
+    "foreign": {
+      "en": "Spare ribs",
+      "fr": "Plat de poitrine"
+    }
+  },
+  "sui-pancetta": {
+    "name": "Pancetta",
+    "where": "La parete della pancia, a strati di magro e grasso.",
+    "cooking": "Fresca: arrotolata al forno o a fette alla griglia. Stagionata o affumicata: base per soffritti e sughi.",
+    "dishes": ["Pancetta arrotolata", "Fette alla griglia", "Soffritti"],
+    "foreign": {
+      "en": "Belly",
+      "fr": "Poitrine"
+    }
+  },
+  "sui-coscia": {
+    "name": "Coscia",
+    "where": "La zampa posteriore. Da qui nascono i prosciutti.",
+    "cooking": "Fresca: arrosto, fettine e bocconcini. È magra, quindi serve un po' di grasso o di fondo.",
+    "dishes": ["Arrosto", "Fettine", "Bocconcini"],
+    "aliases": ["Prosciutto fresco"],
+    "foreign": {
+      "en": "Leg",
+      "fr": "Cuisse"
+    }
+  },
+  "sui-stinco-anteriore": {
+    "name": "Stinco anteriore",
+    "where": "La parte bassa della zampa anteriore. È più piccolo di quello posteriore.",
+    "cooking": "Cottura lunga al forno o brasata: il connettivo si scioglie e la carne si stacca dall'osso.",
+    "dishes": ["Stinco al forno", "Stinco brasato"],
+    "aliases": ["Geretto"],
+    "foreign": {
+      "en": "Shoulder hock",
+      "fr": "Jarret avant"
+    }
+  },
+  "sui-stinco-posteriore": {
+    "name": "Stinco posteriore",
+    "where": "La parte bassa della zampa posteriore, sotto la coscia.",
+    "cooking": "Come l'anteriore, ma è più grande e chiede più tempo.",
+    "dishes": ["Stinco al forno", "Stinco alla birra"],
+    "aliases": ["Geretto"],
+    "foreign": {
+      "en": "Leg hock",
+      "fr": "Jarret arrière"
+    }
+  },
+  "sui-piedino": {
+    "name": "Piedino",
+    "where": "La parte finale delle zampe.",
+    "cooking": "Poca carne e molta gelatina: bollito a lungo, dà corpo a brodi, umidi e gelatine.",
+    "dishes": ["Bollito", "Cassoeula", "Gelatina"],
+    "aliases": ["Zampino", "Zampetto"],
+    "foreign": {
+      "en": "Trotter",
+      "fr": "Pied"
+    }
+  },
+  "sui-lardo": {
+    "name": "Lardo",
+    "where": "Lo strato di grasso sotto la pelle della schiena.",
+    "cooking": "Stagionato si mangia a fette sottili. Fresco o battuto serve per rosolare e proteggere le carni magre.",
+    "dishes": ["Lardo stagionato", "Battuto per soffritti", "Arrosti lardellati"],
+    "foreign": {
+      "en": "Back fat",
+      "fr": "Bardière"
+    }
+  }
+}

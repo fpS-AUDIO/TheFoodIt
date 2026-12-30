@@ -10,8 +10,8 @@ import t from "../../i18n";
 
 const links = [
   { to: "/foodcost", text: t.nav.foodCost },
+  { to: "/tagli-di-carne", text: t.nav.meatCuts },
   { to: "/recipescaler", text: t.nav.scaler },
-  { to: "/unitconverter", text: t.nav.converter },
   { to: "/kcalcalculator", text: t.nav.kcal },
   { to: "/about", text: t.nav.about },
 ];
