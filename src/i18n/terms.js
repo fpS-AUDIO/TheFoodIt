@@ -10,6 +10,7 @@ const it = {
       blocks: [
         {
           list: [
+            "Il sito è un progetto personale in fase di sviluppo, nato per passione e divertimento.",
             "Gli strumenti sono gratuiti, senza registrazione e senza pubblicità.",
             "I risultati sono stime: controllali prima di usarli.",
             "Il sito non sostituisce il commercialista, l'avvocato o chi segue la sicurezza alimentare del tuo locale.",
@@ -20,7 +21,8 @@ const it = {
     {
       title: "Chi gestisce il sito",
       blocks: [
-        "TheFoodIt è un progetto personale di Alexander Ivanov. Oggi il sito non vende prodotti o servizi e non contiene pubblicità.",
+        "TheFoodIt è un progetto personale di Alexander Ivanov, nato per passione e divertimento. Oggi il sito non vende prodotti o servizi e non contiene pubblicità.",
+        "Il sito è in fase di sviluppo: strumenti, testi e contatti possono cambiare o essere incompleti. Usalo come aiuto e per fare prove, non come unica base per decisioni importanti.",
       ],
     },
     {

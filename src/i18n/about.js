@@ -1,4 +1,5 @@
 import { pick } from "./language";
+import { contactIt } from "./contacts";
 
 // Links are written as [text](address)
 const it = {
@@ -21,6 +22,7 @@ const it = {
     {
       title: "Dove voglio arrivare",
       text: [
+        "Il sito è ancora in fase di sviluppo: lo porto avanti per passione e divertimento.",
         "Voglio che TheFoodIt resti semplice, utile e rispettoso della tua privacy. Un passo alla volta, vorrei aggiungere funzioni che risolvono problemi reali della cucina. Le tue opinioni mi aiutano a capire che cosa migliorare.",
       ],
     },
@@ -33,7 +35,7 @@ const it = {
     {
       title: "Contatti",
       text: [
-        "Hai un consiglio, una domanda o hai trovato un errore? Scrivimi su [Instagram](https://www.instagram.com/mr.alex_i/) o [Telegram](https://t.me/MrAlex_OFF).",
+        `Se hai un consiglio, una domanda o hai trovato un errore, ${contactIt}.`,
         "Per sapere come vengono trattati i tuoi dati, leggi la pagina [Privacy e cookie](/privacypolicy).",
       ],
     },

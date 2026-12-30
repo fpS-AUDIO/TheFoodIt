@@ -8,4 +8,4 @@ const social =
 // "scrivimi ..." in Italian, with links in the RichText format
 export const contactIt = contactEmail
   ? `scrivimi a [${contactEmail}](mailto:${contactEmail}), su ${social}`
-  : `scrivimi su ${social}`;
+  : `scrivimi su ${social} (un indirizzo email arriverà più avanti)`;

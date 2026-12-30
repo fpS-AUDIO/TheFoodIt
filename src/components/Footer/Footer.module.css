@@ -23,6 +23,11 @@
   margin-top: 1.6rem;
 }
 
+.brand .development {
+  color: var(--color-light--3);
+  font-weight: 700;
+}
+
 .inner h2 {
   margin-bottom: 0.4rem;
   font-size: 1.6rem;

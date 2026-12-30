@@ -33,6 +33,8 @@ const it = {
     privacy: "Privacy e cookie",
     terms: "Note legali",
     licenses: "Licenze di terzi",
+    development:
+      "Progetto personale in fase di sviluppo, nato per passione e divertimento. Può cambiare e contenere errori: non prendere decisioni importanti basandoti solo su questo sito.",
     disclaimer:
       "I risultati sono stime: verificali prima di usarli per prezzi, ordini o ricette. Non sono una consulenza fiscale e non sostituiscono le regole su allergeni e igiene alimentare.",
     by: "Creato da",

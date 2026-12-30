@@ -9,6 +9,7 @@ function Footer() {
       <div className={styles.inner}>
         <div className={styles.brand}>
           <Logo />
+          <p className={styles.development}>{t.footer.development}</p>
           <p>{t.footer.disclaimer}</p>
         </div>
 
