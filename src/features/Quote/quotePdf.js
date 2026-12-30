@@ -29,7 +29,8 @@ function getInfo(quote, guests) {
 
 const getTitle = (quote) => quote.name.trim() || t.noName;
 
-// The offer: everything comes from getClientOffer, which has no costs in it
+// A draft to talk about, never a contract: no signature line. Everything comes
+// from getClientOffer, which has no costs in it
 export async function createClientPdf(quote, result) {
   const offer = getClientOffer(quote, result);
   const pdf = await createPdf({
@@ -38,6 +39,8 @@ export async function createClientPdf(quote, result) {
     title: getTitle(quote),
     info: getInfo(quote, result.guests),
   });
+  pdf.space(4);
+  pdf.text(text.draftNotice);
   pdf.space(4);
 
   [
@@ -102,8 +105,6 @@ export async function createClientPdf(quote, result) {
       .filter(Boolean)
       .join("\n")
   );
-  pdf.space(10);
-  pdf.text(text.signature);
 
   return pdf.save({
     footer: text.clientFooter,

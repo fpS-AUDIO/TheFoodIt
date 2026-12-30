@@ -119,7 +119,7 @@ const it = {
         {
           to: "/preventivi",
           title: "Preventivi per eventi",
-          text: "Menu, bevande ed extra per gruppi e feste. Tu vedi costi e margine, il cliente riceve solo l'offerta in PDF.",
+          text: "Menu, bevande ed extra per gruppi e feste. Tu vedi costi e margine, per il cliente crei una bozza in PDF.",
           from: "50 ospiti",
           result: "prezzo e margine",
           cta: "Prepara un preventivo",

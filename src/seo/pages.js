@@ -31,7 +31,7 @@ export const pages = [
     lang: "it",
     title: "Preventivo per eventi e gruppi al ristorante | TheFoodIt",
     description:
-      "Crea gratis il preventivo per matrimoni, compleanni e cene aziendali: menu, bevande, extra, costi e margine. PDF per il cliente e scheda per la cucina.",
+      "Prepara gratis la bozza di preventivo per matrimoni, compleanni e cene aziendali: menu, bevande, extra, costi e margine. PDF e scheda per la cucina.",
   },
   {
     path: "/tagli-di-carne",

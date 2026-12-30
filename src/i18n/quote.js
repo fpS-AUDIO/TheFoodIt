@@ -5,7 +5,7 @@ import { pick } from "./language";
 const it = {
   title: "Preventivi per eventi",
   intro:
-    "Matrimoni, compleanni, cene aziendali, gruppi: componi il menu dalle tue schede, aggiungi gli extra e vedi subito prezzo, costi e margine. Il cliente riceve solo l'offerta.",
+    "Matrimoni, compleanni, cene aziendali, gruppi: componi il menu dalle tue schede, aggiungi gli extra e vedi subito prezzo, costi e margine. Per il cliente crei una bozza senza i tuoi costi.",
 
   noName: "Evento senza nome",
   copyOf: (name) => `${name} (variante)`,
@@ -111,20 +111,20 @@ const it = {
     vat: "IVA compresa nel prezzo",
     vatHint:
       "Scrivi 0 se non la applichi. Ai privati il prezzo va sempre indicato con l'IVA. Per l'aliquota chiedi al tuo commercialista.",
-    expires: "Offerta valida fino al",
-    deposit: "Anticipo richiesto",
-    minimum: "Ospiti minimi garantiti",
-    confirmBy: "Numero definitivo entro il",
+    expires: "Prezzi indicativi fino al",
+    deposit: "Anticipo previsto",
+    minimum: "Numero minimo di ospiti",
+    confirmBy: "Numero ospiti da confermare entro il",
     payment: "Come si paga",
     paymentPlaceholder: "Es. bonifico alla conferma, saldo il giorno dell'evento",
     text: "Altre condizioni",
     placeholder: "Es. cosa succede in caso di disdetta, orario di chiusura, costo delle ore extra...",
-    hint: "Un preventivo firmato può valere come contratto. Acconto e caparra hanno effetti diversi: scrivi quale dei due chiedi. Per disdette e penali fatti aiutare da un professionista: il sito riporta solo quello che scrivi tu.",
+    hint: "Il PDF è una bozza non vincolante: l'accordo si conferma a parte, con un documento tuo. Acconto e caparra hanno effetti diversi: scrivi quale dei due chiedi. Per disdette e penali fatti aiutare da un professionista: il sito riporta solo quello che scrivi tu.",
   },
 
   results: {
     title: "Il tuo conto",
-    private: "Lo vedi solo tu",
+    private: "Simulazione basata sui dati che inserisci. La vedi solo tu.",
     empty: "Scrivi gli ospiti e aggiungi almeno una voce con il suo costo: il conto compare qui.",
     example: "Prova con un esempio",
     total: "Totale per il cliente",
@@ -152,23 +152,25 @@ const it = {
   },
 
   pdf: {
-    client: "PDF per il cliente",
+    client: "Bozza per il cliente",
     staff: "Scheda per cucina e sala",
     // links are written as [text](address)
     responsibility:
-      "Creando il PDF confermi di aver controllato dati, prezzi e IVA e di poter usare il nome del locale. L'offerta è tua: TheFoodIt non la verifica e non ne fa parte. [Note legali](/terms)",
+      "Il PDF è una bozza non vincolante. Creandolo confermi di aver controllato dati, prezzi e IVA e di poter usare il nome del locale. TheFoodIt non verifica la bozza e non partecipa agli accordi con il cliente. [Note legali](/terms)",
     error: food.pdf.error,
     characters: food.pdf.characters,
     needGuests: "Scrivi quanti adulti ci sono.",
     needBusiness:
-      "Scrivi nome e contatti del tuo locale: il cliente deve sapere chi gli fa l'offerta.",
+      "Scrivi nome e contatti del tuo locale: il cliente deve sapere chi gli manda la bozza.",
     needPrice: "Scrivi il prezzo per adulto.",
     needVat: "Scrivi l'IVA, oppure 0 se non la applichi: nel preventivo deve essere chiara.",
     needComplete: "Completa o togli le voci segnate prima di creare il PDF.",
-    clientKind: "Preventivo",
+    clientKind: "Bozza di preventivo",
+    draftNotice:
+      "Stima indicativa, non vincolante. Prezzi, disponibilità e condizioni sono da confermare con il locale. Questo documento non è un contratto e non va firmato.",
     staffKind: "Scheda per cucina e sala",
     guests: (count) => (count === 1 ? "1 ospite" : `${count} ospiti`),
-    from: "Proposto da",
+    from: "Preparata da",
     to: "Per",
     menu: "Menu",
     included: "Compreso nel prezzo",
@@ -176,19 +178,18 @@ const it = {
     columns: { name: "Voce", quantity: "Quantità", price: "Prezzo", total: "Totale" },
     lines: { adults: "Adulti", children: "Bambini", free: "Gratuità" },
     total: "Totale",
-    conditions: "Condizioni",
+    conditions: "Condizioni indicative",
     withVat: "I prezzi comprendono l'IVA.",
-    finalPrice: "I prezzi indicati sono finali.",
-    payment: (value) => `Pagamento: ${value.replace(/\.$/, "")}.`,
-    expires: (date) => `Offerta valida fino al ${date}.`,
-    deposit: (share, amount) => `Anticipo richiesto alla conferma: ${share}%, pari a ${amount} €.`,
-    minimum: (count) => `Numero minimo di ospiti garantito: ${count}.`,
-    confirmBy: (date) => `Numero definitivo degli ospiti da comunicare entro il ${date}.`,
+    finalPrice: "Ai prezzi indicati non si aggiunge l'IVA.",
+    payment: (value) => `Pagamento previsto: ${value.replace(/\.$/, "")}.`,
+    expires: (date) => `Prezzi indicativi fino al ${date}, salvo conferma del locale.`,
+    deposit: (share, amount) => `Anticipo previsto alla conferma: ${share}%, pari a ${amount} €.`,
+    minimum: (count) => `Numero minimo di ospiti previsto: ${count}.`,
+    confirmBy: (date) => `Numero degli ospiti da comunicare entro il ${date}.`,
     allergens:
       "Allergie e intolleranze: chiedete al locale le informazioni sugli allergeni prima della conferma.",
     clientFooter:
-      "Non è un documento fiscale. Offerta del solo locale indicato, non verificata da thefoodit.com",
-    signature: "Data e firma per accettazione: ______________________________",
+      "Bozza non vincolante, non è un documento fiscale. Preparata dal locale, non verificata da thefoodit.com",
     people: "Ospiti",
     peopleText: ({ adults, children, staff }) =>
       [`Adulti: ${adults}`, children && `bambini: ${children}`, staff && `staff: ${staff}`]
@@ -204,7 +205,7 @@ const it = {
       "Solo per le voci collegate a una scheda completa. Scarti e sfridi compresi: aggiungi il tuo margine di sicurezza.",
     staffFooter: "Uso interno - Creata con https://thefoodit.com/ - Quantità da verificare.",
     page: food.pdf.page,
-    fileName: (name, staff) => `${staff ? "scheda-evento" : "preventivo"}-${name || "evento"}.pdf`,
+    fileName: (name, staff) => `${staff ? "scheda-evento" : "bozza-preventivo"}-${name || "evento"}.pdf`,
   },
 
   example: {
@@ -232,13 +233,13 @@ const it = {
   exampleNote: "Esempio con prezzi indicativi: sostituiscili con i tuoi.",
 
   disclaimer:
-    "Il conto può contenere errori: controlla importi e condizioni prima di inviare il preventivo. Nei limiti permessi dalla legge, TheFoodIt non risponde di offerte fatte con dati falsi, sbagliati o non controllati, né degli accordi tra te e il cliente. Non è una consulenza fiscale o legale e il PDF non è una fattura. Se scrivi i dati di un cliente, sei tu a doverli trattare secondo le regole sulla privacy: usa solo quelli necessari ed eliminali quando non servono più.",
+    "Il conto è una simulazione e può contenere errori: controlla importi e condizioni prima di inviare la bozza. Nei limiti permessi dalla legge, TheFoodIt non risponde di bozze e offerte fatte con dati falsi, sbagliati o non controllati, né degli accordi tra te e il cliente. Non è una consulenza fiscale o legale e il PDF non è una fattura. Se scrivi i dati di un cliente, sei tu a doverli trattare secondo le regole sulla privacy: usa solo quelli necessari ed eliminali quando non servono più.",
 
   faq: [
     {
       question: "Il cliente vede i miei costi?",
       answer:
-        "No. Il PDF per il cliente contiene solo menu, extra visibili, prezzi e condizioni. Costi, margine e prezzo minimo restano in questa pagina.",
+        "No. La bozza per il cliente contiene solo menu, extra visibili, prezzi e condizioni. Costi, margine e prezzo minimo restano in questa pagina.",
       question2: "E gli extra senza prezzo?",
       answer2:
         "Sono compresi nel prezzo a persona. Nel PDF compaiono come \"Compreso nel prezzo\" solo se è segnato \"Il cliente lo vede\".",
@@ -260,6 +261,14 @@ const it = {
         "Personale, sala e musica costano uguale anche se vengono in meno, quindi pesano di più su ogni ospite. Per questo conviene chiedere un numero minimo garantito.",
     },
     {
+      question: "Perché il PDF è solo una bozza?",
+      answer:
+        "Serve a parlare con il cliente di menu e prezzi senza prendere impegni. Per questo dice che è una stima non vincolante e non ha la riga per la firma.",
+      question2: "Come confermo l'evento?",
+      answer2:
+        "Con un documento tuo, che contiene i dati definitivi e le condizioni preparate con un professionista. Attenzione ai messaggi: anche un accordo per email può impegnarti, qualunque cosa dica la bozza.",
+    },
+    {
       question: "Che cosa conviene scrivere nelle condizioni?",
       answer:
         "Controlla questi punti:\n1. Come e quando si paga.\n2. Se la somma richiesta è un acconto o una caparra.\n3. Che cosa succede se il cliente disdice o cambia data, e che cosa succede se devi annullare tu.\n4. Entro quando si può cambiare il numero degli ospiti.\n5. A che ora finisce il servizio e quanto costano le ore in più.\n6. Chi risponde di danni, oggetti lasciati e fornitori portati dal cliente.\n7. Se c'è musica, chi si occupa di SIAE e permessi.",
@@ -268,7 +277,7 @@ const it = {
         "In breve, per i clienti privati: prima di impegnarsi devono conoscere nome, indirizzo e telefono di chi vende, che cosa comprende il servizio, il prezzo totale con le imposte e come si paga (Codice del consumo, art. 48). Il contratto si conclude quando chi ha fatto l'offerta viene a sapere che è stata accettata (Codice civile, art. 1326). Alcune condizioni a tuo favore, come i limiti di responsabilità, valgono solo se approvate in modo specifico per iscritto (art. 1341). Non è una consulenza: fai preparare un modello di condizioni a un professionista e riusalo.",
     },
     {
-      question: "Il cliente può ripensarci dopo aver firmato?",
+      question: "Il cliente può ripensarci dopo la conferma?",
       answer:
         "Dipende da che cosa avete scritto. Per i contratti fatti a distanza o fuori dal locale, il diritto di ripensamento dei consumatori non vale per i servizi di catering e del tempo libero con una data precisa (Codice del consumo, art. 59, lettera n).",
       question2: "E se il cliente è un'azienda?",
