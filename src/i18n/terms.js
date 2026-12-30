@@ -31,6 +31,13 @@ const it = {
       ],
     },
     {
+      title: "Preventivi per eventi",
+      blocks: [
+        "I Preventivi aiutano a preparare un'offerta, ma prezzi, IVA e condizioni li decidi e li controlli tu prima di inviarla. Il PDF non è una fattura né un documento fiscale.",
+        "Il sito non fornisce clausole contrattuali: per acconti, caparre, disdette e penali rivolgiti a un professionista. TheFoodIt non partecipa agli accordi tra te e il cliente.",
+      ],
+    },
+    {
       title: "Allergeni e sicurezza alimentare",
       blocks: [
         "Il sito non riconosce gli allergeni dagli ingredienti: nella scheda compaiono solo quelli che segni tu. Se non ne segni nessuno, non significa che il piatto ne sia privo.",

@@ -1,7 +1,8 @@
 // The backup with everything the site keeps: food cost and beverage
-// cost sheets, the recipe of the scaler and the preferences. Only data here, checked with "npm test".
+// cost sheets, the quotes, the recipe of the scaler and the preferences. Only data here, checked with "npm test".
 import { readDrinksBackup } from "../BeverageCost/beverageModel.js";
 import { FULL_BACKUP_TYPE, readBackup } from "../FoodCost/foodCostModel.js";
+import { readQuotesBackup } from "../Quote/quoteModel.js";
 import { cleanRecipe, isRecipeEmpty } from "../RecipeScaler/scalerModel.js";
 
 const themes = ["auto", "light", "dark"];
@@ -21,7 +22,7 @@ export function cleanDefaults(data) {
   };
 }
 
-export function createFullBackup({ sheets, drinks, recipe, theme, defaults }) {
+export function createFullBackup({ sheets, drinks, quotes, recipe, theme, defaults }) {
   return JSON.stringify(
     {
       type: FULL_BACKUP_TYPE,
@@ -29,6 +30,7 @@ export function createFullBackup({ sheets, drinks, recipe, theme, defaults }) {
       exportedAt: new Date().toISOString(),
       sheets,
       drinks,
+      quotes,
       recipe: isRecipeEmpty(recipe) ? null : recipe,
       preferences: { theme, defaults },
     },
@@ -42,12 +44,14 @@ export function createFullBackup({ sheets, drinks, recipe, theme, defaults }) {
 export function readFullBackup(fileText) {
   const sheets = readBackup(fileText);
   const drinks = readDrinksBackup(fileText);
-  if (!sheets && !drinks) return null;
+  const quotes = readQuotesBackup(fileText);
+  if (!sheets && !drinks && !quotes) return null;
   const data = JSON.parse(fileText);
   const recipe = data.recipe ? cleanRecipe(data.recipe) : null;
   return {
     sheets: sheets ?? [],
     drinks: drinks ?? [],
+    quotes: quotes ?? [],
     recipe: recipe && !isRecipeEmpty(recipe) ? recipe : null,
     theme: themes.includes(data.preferences?.theme) ? data.preferences.theme : null,
     defaults: data.preferences?.defaults ? cleanDefaults(data.preferences.defaults) : null,

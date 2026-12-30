@@ -7,6 +7,7 @@ import {
   readDrinksBackup,
 } from "../BeverageCost/beverageModel.js";
 import { createItem, createRecipe } from "../RecipeScaler/scalerModel.js";
+import { createQuote } from "../Quote/quoteModel.js";
 import { cleanDefaults, createFullBackup, readFullBackup } from "./fullBackup.js";
 
 const sheet = createSheet({ id: "a", name: "Carbonara", portions: "4" });
@@ -15,6 +16,7 @@ const drink = createDrink({ id: "b", name: "Gin tonic" });
 const everything = {
   sheets: [sheet],
   drinks: [drink],
+  quotes: [createQuote({ name: "Cena" })],
   recipe,
   theme: "dark",
   defaults: { vat: "10", target: "28", beverageTarget: "18" },
@@ -24,6 +26,7 @@ test("the full backup comes back complete", () => {
   const backup = readFullBackup(createFullBackup(everything));
   assert.equal(backup.sheets[0].name, "Carbonara");
   assert.equal(backup.drinks[0].name, "Gin tonic");
+  assert.equal(backup.quotes[0].name, "Cena");
   assert.equal(backup.recipe.name, "Frolla");
   assert.equal(backup.theme, "dark");
   assert.deepEqual(backup.defaults, everything.defaults);

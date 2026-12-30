@@ -15,6 +15,7 @@ Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This
 
 - **Food Cost Calculator:** Calculate the cost of food items and recipes.
 - **Beverage Cost Calculator:** Cost per drink, margin and servings per bottle for cocktails, wine, beer and coffee.
+- **Event Quotes:** Menu, drinks and extras for groups, with private costs and margin and a PDF for the customer.
 - **Meat Cuts:** Interactive maps of the beef and pork cuts, with common names and a yield test linked to the food cost.
 - **Recipe Scaler:** Scale a recipe by portions, by pan or by the ingredient you have. Paste a recipe or open a food cost sheet.
 

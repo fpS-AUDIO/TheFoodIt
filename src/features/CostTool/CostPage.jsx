@@ -1,6 +1,5 @@
 import styles from "./CostPage.module.css";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useEffect, useMemo, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
@@ -17,75 +16,38 @@ import ResultsPanel from "./ResultsPanel";
 import SheetArchive from "./SheetArchive";
 import SheetDetails from "./SheetDetails";
 import { formatCost } from "./formatCost";
+import { useResultVisible } from "./useResultVisible";
+import { useSheets } from "./useSheets";
 
 // texts
 import { formatNumber } from "../../i18n";
 
+// VAT and target come from the settings or, without them, from the last sheet:
+// they are usually the same for the whole menu
+function createNewSheet(tool, last) {
+  const defaults = readDefaults();
+  const empty = tool.model.create();
+  return {
+    ...empty,
+    vat: defaults.vat || last?.vat || "",
+    target: defaults[tool.targetSetting] || last?.target || empty.target,
+  };
+}
+
 // The page of the food cost and of the beverage cost. "tool" has what changes
 // between the two: see foodCostTool.js and beverageCostTool.js.
 //
-// How it works: "sheet" is the sheet on the screen. Every change recalculates
-// the result at once and, half a second after the last key, saves the sheet in
-// the browser.
+// How it works: useSheets keeps the sheet on the screen and saves it in the
+// browser. Every change recalculates the result at once.
 function CostPage({ tool }) {
-  const { t, model, storage, IngredientsEditor } = tool;
-  const dispatch = useDispatch();
-  const [sheets, setSheets] = useState(tool.readAtStart);
-  const [sheet, setSheet] = useState(() => sheets[0] ?? createNewSheet());
-  const [status, setStatus] = useState("saved");
-  const [isResultVisible, setIsResultVisible] = useState(true);
-  const unsavedRef = useRef(null); // the sheet with changes not saved yet
-  const resultRef = useRef(null);
-
-  const result = useMemo(() => model.calculate(sheet), [model, sheet]);
-
-  // VAT and target come from the settings or, without them, from the last sheet:
-  // they are usually the same for the whole menu
-  function createNewSheet(last) {
-    const defaults = readDefaults();
-    const empty = model.create();
-    return {
-      ...empty,
-      vat: defaults.vat || last?.vat || "",
-      target: defaults[tool.targetSetting] || last?.target || empty.target,
-    };
-  }
-
-  // ----- saving -----
-
-  function saveNow() {
-    const unsaved = unsavedRef.current;
-    if (!unsaved) return;
-    unsavedRef.current = null;
-    const saved = storage.save(unsaved, dispatch);
-    const isSaved = saved.some(
-      ({ id, updatedAt }) => id === unsaved.id && updatedAt === unsaved.updatedAt
-    );
-    setSheets(saved);
-    setStatus(isSaved ? "saved" : "error");
-  }
-
-  // always the latest version, for the events below
-  const saveNowRef = useRef(saveNow);
-  useEffect(() => {
-    saveNowRef.current = saveNow;
+  const { t, model, IngredientsEditor } = tool;
+  const { sheet, status, update, handleChange, show, archiveProps } = useSheets({
+    tool,
+    createNew: (last) => createNewSheet(tool, last),
+    firstFieldId: "dish-name",
   });
-
-  useEffect(() => {
-    if (!unsavedRef.current) return;
-    const timer = setTimeout(() => saveNowRef.current(), 500);
-    return () => clearTimeout(timer);
-  }, [sheet]);
-
-  // leaving the page or closing the tab doesn't lose the last keys
-  useEffect(() => {
-    const save = () => saveNowRef.current();
-    window.addEventListener("pagehide", save);
-    return () => {
-      window.removeEventListener("pagehide", save);
-      save();
-    };
-  }, []);
+  const { resultRef, isResultVisible } = useResultVisible();
+  const result = useMemo(() => model.calculate(sheet), [model, sheet]);
 
   // "Usa in ricetta" of the meat cuts: the ingredient arrives with the page
   const navigate = useNavigate();
@@ -105,81 +67,6 @@ function CostPage({ tool }) {
     // the new row appears after this update: then the cursor goes to the quantity
     setTimeout(() => document.getElementById(`quantity-${added.id}`)?.focus(), 50);
   });
-
-  // on phones the result is under the form: a small bar shows it meanwhile
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsResultVisible(entry.isIntersecting)
-    );
-    observer.observe(resultRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // ----- changes -----
-
-  function update(change) {
-    const next = { ...change(sheet), updatedAt: Date.now() };
-    const isKnown = sheets.some(({ id }) => id === next.id);
-    setSheet(next);
-    if (isKnown || !model.isEmpty(next)) {
-      unsavedRef.current = next;
-      setStatus("saving");
-    }
-  }
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    update((current) => ({ ...current, [name]: value }));
-  }
-
-  function show(next, isNew) {
-    saveNow();
-    setSheet(next);
-    setStatus("saved");
-    if (isNew) {
-      unsavedRef.current = next;
-      setStatus("saving");
-    }
-  }
-
-  function handleNew() {
-    show(createNewSheet(sheet), false);
-    document.getElementById("dish-name").focus();
-  }
-
-  function handleDuplicate(original) {
-    show(
-      model.clean({
-        ...original,
-        id: createId(),
-        updatedAt: Date.now(),
-        name: t.copyOf(original.name.trim() || t.noName),
-      }),
-      true
-    );
-  }
-
-  function handleDelete(id) {
-    if (id === sheet.id) unsavedRef.current = null;
-    else saveNow();
-    const left = storage.remove(id, dispatch);
-    setSheets(left);
-    if (id === sheet.id) {
-      setSheet(left[0] ?? createNewSheet(sheet));
-      setStatus("saved");
-    }
-  }
-
-  function handleImport(imported) {
-    saveNow();
-    const { sheets: all, changed } = storage.add(imported, dispatch);
-    setSheets(all);
-    // shows the newest version of the open sheet, or the first one after an empty page
-    const current = all.find(({ id }) => id === sheet.id);
-    if (current) setSheet(current);
-    else if (model.isEmpty(sheet) && all[0]) setSheet(all[0]);
-    return changed;
-  }
 
   function handleExample(example) {
     show(model.clean({ ...example, id: createId(), updatedAt: Date.now() }), true);
@@ -214,16 +101,7 @@ function CostPage({ tool }) {
         <p>{t.intro}</p>
       </div>
 
-      <SheetArchive
-        tool={tool}
-        sheets={sheets}
-        currentId={sheet.id}
-        onNew={handleNew}
-        onOpen={(next) => show(next, false)}
-        onDuplicate={handleDuplicate}
-        onDelete={handleDelete}
-        onImport={handleImport}
-      />
+      <SheetArchive {...archiveProps} />
 
       <div className={styles.columns}>
         <div className={styles.form}>

@@ -32,6 +32,7 @@ const it = {
           list: [
             "Food cost: le schede che crei (piatto, ingredienti, quantità, scarti, prezzi, IVA, allergeni segnati e procedimento). Si salvano da sole mentre scrivi e puoi eliminarle una per una.",
             "Beverage cost: le schede delle bevande (nome, prodotti, dosi, prezzo e contenuto delle confezioni, sfrido, prezzi, IVA, allergeni segnati e preparazione). Anche queste si salvano da sole e puoi eliminarle una per una.",
+            "Preventivi: evento, ospiti, menu, extra, prezzi, condizioni, i dati del locale e, se li scrivi, nome e contatti del cliente.",
             "Porzioni: la ricetta su cui stai lavorando (nome, ingredienti, dosi, teglie). Si salva da sola e puoi svuotarla quando vuoi.",
             "Le impostazioni: il tema (chiaro o scuro) e i valori abituali (IVA e obiettivi di food cost e beverage cost).",
             "Il fatto che hai chiuso l'avviso sulla privacy.",
@@ -39,8 +40,15 @@ const it = {
         },
         "Tagli di carne non salva quello che scrivi. Se premi \"Usa in ricetta\", nome del taglio, scarto e prezzo entrano nella scheda del Food cost. I PDF e i file di backup vengono creati sul tuo dispositivo: decidi tu dove conservarli e a chi darli. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
         "Questa memoria serve solo a darti le funzioni che chiedi. Per questo uso tecnico la legge italiana richiede di informarti, ma non il tuo consenso (art. 122 del Codice privacy).",
-        "Il sito non chiede dati sulla salute. Il vecchio Calcolo calorie è stato eliminato: se l'avevi usato, i dati rimasti in questo browser vengono cancellati da soli alla prima visita.",
+        "Il sito non ti chiede dati sulla tua salute. Il vecchio Calcolo calorie è stato eliminato: se l'avevi usato, i dati rimasti in questo browser vengono cancellati da soli alla prima visita.",
         "Questi dati non vengono inviati a me né ad altre aziende. Restano nel tuo browser finché non li cancelli. Chi usa lo stesso dispositivo e lo stesso browser potrebbe vederli.",
+      ],
+    },
+    {
+      title: "Se scrivi i dati dei tuoi clienti",
+      blocks: [
+        "Nei Preventivi puoi scrivere nome e contatti di un cliente. Questi dati restano nel tuo browser: io non li ricevo e non li vedo. Se usi il sito per lavoro, sei tu il titolare del loro trattamento.",
+        "Scrivi solo quello che serve, proteggi il dispositivo, i PDF e i backup, ed elimina i preventivi che non usi più. Non scrivere nomi accanto ad allergie, malattie o scelte alimentari: indica solo quante persone sono.",
       ],
     },
     {

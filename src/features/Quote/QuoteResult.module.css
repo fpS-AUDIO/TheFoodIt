@@ -1,0 +1,39 @@
+.private {
+  padding-top: 1rem;
+  font-size: 1.4rem;
+  color: var(--color-light--1);
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.7rem 0.6rem;
+  font-weight: 400;
+  text-align: right;
+  border-bottom: 0.1rem solid var(--color-dark--0);
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table thead th {
+  font-size: 1.4rem;
+  color: var(--color-light--1);
+}
+
+.table .now > * {
+  font-weight: 700;
+  background-color: var(--color-dark--2);
+}
+
+.table .loss {
+  color: var(--color-delete--1);
+}

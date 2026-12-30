@@ -4,10 +4,12 @@ import toast from "react-hot-toast";
 import common, { formatNumber } from "../../i18n";
 import { downloadJson, todayForFile } from "../../utils/downloadJson";
 
-function describe(sheet, { model, t }) {
+// what is written under the name: a tool can have its own text
+function describe(sheet, { model, t, describeSheet }) {
   const text = t.archive;
   const { foodCost } = model.calculate(sheet);
   const date = new Date(sheet.updatedAt).toLocaleDateString(common.locale);
+  if (describeSheet) return `${describeSheet(sheet)}, ${date}`;
   const cost = foodCost === null ? text.noFoodCost : text.foodCost(formatNumber(foodCost, 1));
   return `${cost}, ${date}`;
 }

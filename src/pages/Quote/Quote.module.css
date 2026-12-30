@@ -1,0 +1,44 @@
+/* Six columns, so two or three fields can share a line */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.6rem 1.2rem;
+  align-items: end;
+}
+
+.fields > * {
+  grid-column: span 3;
+}
+
+.fields > .full,
+.fields > .wide,
+.fields > .half,
+.fields > .hint {
+  grid-column: 1 / -1;
+}
+
+.hint {
+  max-width: 68ch;
+  margin-top: -0.8rem;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-light--1);
+}
+
+.fields input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .fields > * {
+    grid-column: span 2;
+  }
+
+  .fields > .wide {
+    grid-column: span 2;
+  }
+
+  .fields > .half {
+    grid-column: span 3;
+  }
+}

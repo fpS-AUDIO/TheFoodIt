@@ -2,6 +2,9 @@ import { pick } from "./language";
 import { contactIt } from "./contacts";
 
 // Links are written as [text](address)
+const countDeleted = (count, one, many) =>
+  `Stai per eliminare ${count === 1 ? `1 ${one}` : `${count} ${many}`}. Senza un backup non si torna indietro.`;
+
 const it = {
   title: "Impostazioni",
   intro: "Tutto quello che scegli qui resta in questo browser.",
@@ -27,7 +30,7 @@ const it = {
 
   data: {
     title: "I tuoi dati",
-    hint: "Sono solo in questo browser. Se lo svuoti o cambi dispositivo li perdi: esporta ogni tanto un backup.",
+    hint: "Sono solo in questo browser. Se lo svuoti o cambi dispositivo li perdi: esporta ogni tanto un backup. Se usi i Preventivi, il file contiene anche i dati dei tuoi clienti.",
     export: "Esporta backup",
     import: "Importa backup",
     fileName: (date) => `thefoodit-backup-${date}.json`,
@@ -35,37 +38,41 @@ const it = {
     wrongFile: "Questo file non è un backup di TheFoodIt.",
     imported: (count) =>
       `Backup importato: ${
-        count === 0 ? "nessuna scheda nuova" : count === 1 ? "1 scheda" : `${count} schede`
+        count === 0 ? "niente di nuovo" : count === 1 ? "1 elemento" : `${count} elementi`
       }.`,
     recipeKept: "In Porzioni c'era già una ricetta: ho lasciato quella.",
 
     sheets: "Schede del food cost",
-    sheetsCount: (count) =>
-      count === 0 ? "Nessuna" : count === 1 ? "1 scheda" : `${count} schede`,
+    count: (name, count) => {
+      if (count === 0) return name === "quotes" ? "Nessuno" : "Nessuna";
+      if (name === "quotes") return count === 1 ? "1 preventivo" : `${count} preventivi`;
+      return count === 1 ? "1 scheda" : `${count} schede`;
+    },
     drinks: "Schede del beverage cost",
+    quotes: "Preventivi",
     recipe: "Ricetta in Porzioni",
     recipeNone: "Nessuna",
     recipeNoName: "Ricetta senza nome",
     delete: "Elimina",
 
     all: "Cancella tutto",
-    allHint: "Tutte le schede, ricetta, valori abituali e preferenze.",
+    allHint: "Tutte le schede, i preventivi, ricetta, valori abituali e preferenze.",
   },
 
   confirm: {
     sheets: {
       title: "Eliminare tutte le schede?",
-      text: (count) =>
-        `${
-          count === 1 ? "Stai per eliminare 1 scheda" : `Stai per eliminare ${count} schede`
-        } del food cost. Non si possono recuperare, a meno di avere un backup.`,
+      text: (count) => countDeleted(count, "scheda del food cost", "schede del food cost"),
     },
     drinks: {
       title: "Eliminare tutte le bevande?",
       text: (count) =>
-        `${
-          count === 1 ? "Stai per eliminare 1 scheda" : `Stai per eliminare ${count} schede`
-        } del beverage cost. Non si possono recuperare, a meno di avere un backup.`,
+        countDeleted(count, "scheda del beverage cost", "schede del beverage cost"),
+    },
+    quotes: {
+      title: "Eliminare tutti i preventivi?",
+      text: (count) =>
+        countDeleted(count, "preventivo", "preventivi, con i dati dei clienti che contengono"),
     },
     recipe: {
       title: "Eliminare la ricetta?",

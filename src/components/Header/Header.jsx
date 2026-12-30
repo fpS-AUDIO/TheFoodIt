@@ -11,6 +11,7 @@ import t from "../../i18n";
 const links = [
   { to: "/foodcost", text: t.nav.foodCost },
   { to: "/beverage-cost", text: t.nav.beverageCost },
+  { to: "/preventivi", text: t.nav.quotes },
   { to: "/tagli-di-carne", text: t.nav.meatCuts },
   { to: "/recipescaler", text: t.nav.scaler },
   { to: "/about", text: t.nav.about },

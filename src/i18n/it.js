@@ -13,6 +13,7 @@ const it = {
     logo: "TheFoodIt, pagina iniziale",
     foodCost: "Food cost",
     beverageCost: "Beverage cost",
+    quotes: "Preventivi",
     meatCuts: "Tagli di carne",
     scaler: "Porzioni",
     about: "Chi sono",
@@ -56,7 +57,7 @@ const it = {
   home: {
     title: "Quanto ti costa davvero quel piatto?",
     intro:
-      "Calcola food cost e beverage cost e ricalcola le porzioni con strumenti gratuiti, pensati da uno chef professionista per chi lavora in cucina o ama la cucina tecnica.",
+      "Calcola food cost e beverage cost, prepara preventivi e ricalcola le porzioni con strumenti gratuiti, pensati da uno chef professionista per chi lavora in cucina o ama la cucina tecnica.",
     cta: "Calcola il food cost",
     ctaSecondary: "Guarda tutti gli strumenti",
     facts: "Gratis e senza registrazione. I tuoi dati restano nel tuo browser.",
@@ -114,6 +115,14 @@ const it = {
           from: "Bottiglia da 70 cl, 14 €",
           result: "4 cl = 0,80 €",
           cta: "Calcola una bevanda",
+        },
+        {
+          to: "/preventivi",
+          title: "Preventivi per eventi",
+          text: "Menu, bevande ed extra per gruppi e feste. Tu vedi costi e margine, il cliente riceve solo l'offerta in PDF.",
+          from: "50 ospiti",
+          result: "prezzo e margine",
+          cta: "Prepara un preventivo",
         },
         {
           to: "/tagli-di-carne",

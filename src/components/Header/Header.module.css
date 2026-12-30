@@ -87,7 +87,7 @@
 
 /* ----- PC: links in a row ----- */
 
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .menuButton {
     display: none;
   }

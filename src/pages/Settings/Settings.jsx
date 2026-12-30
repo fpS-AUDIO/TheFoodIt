@@ -12,6 +12,7 @@ import RichText from "../../components/RichText/RichText";
 import Field from "../../components/Field/Field";
 import { beverageStorage } from "../../features/BeverageCost/beverageStorage";
 import { foodCostStorage } from "../../features/FoodCost/foodCostStorage";
+import { quoteStorage } from "../../features/Quote/quoteStorage";
 import { isRecipeEmpty } from "../../features/RecipeScaler/scalerModel";
 import {
   deleteRecipe,
@@ -39,15 +40,24 @@ const buildDate = new Date(__BUILD_DATE__).toLocaleDateString(common.locale, {
   year: "numeric",
 });
 
+// the archives of the site: the names are the same in the backup and in the texts
+const archives = {
+  sheets: foodCostStorage,
+  drinks: beverageStorage,
+  quotes: quoteStorage,
+};
+
+const readArchives = () =>
+  Object.fromEntries(Object.entries(archives).map(([name, { read }]) => [name, read()]));
+
 function Settings() {
   const dispatch = useDispatch();
   const fileRef = useRef(null);
   const [theme, setTheme] = useState(readTheme);
   const [defaults, setDefaults] = useState(readDefaults);
-  const [sheets, setSheets] = useState(foodCostStorage.read);
-  const [drinks, setDrinks] = useState(beverageStorage.read);
+  const [saved, setSaved] = useState(readArchives); // { sheets, drinks, quotes }
   const [recipe, setRecipe] = useState(readRecipe);
-  const [asking, setAsking] = useState(null); // "sheets", "drinks", "recipe" or "all"
+  const [asking, setAsking] = useState(null); // an archive, "recipe" or "all"
 
   const hasRecipe = !isRecipeEmpty(recipe);
   const cleaned = cleanDefaults(defaults);
@@ -55,7 +65,7 @@ function Settings() {
 
   // the recipe alone is quick to write again
   const canExport =
-    asking !== "recipe" && (sheets.length > 0 || drinks.length > 0 || hasRecipe);
+    asking !== "recipe" && (hasRecipe || Object.values(saved).some(({ length }) => length > 0));
 
   function handleTheme(value) {
     setTheme(value);
@@ -72,7 +82,7 @@ function Settings() {
 
   function handleExport() {
     downloadJson(
-      createFullBackup({ sheets, drinks, recipe, theme, defaults: cleaned }),
+      createFullBackup({ ...saved, recipe, theme, defaults: cleaned }),
       t.data.fileName(todayForFile())
     );
     toast.success(t.data.exported);
@@ -88,16 +98,16 @@ function Settings() {
       return;
     }
 
-    const food = foodCostStorage.add(backup.sheets, dispatch);
-    const beverage = beverageStorage.add(backup.drinks, dispatch);
-    setSheets(food.sheets);
-    setDrinks(beverage.sheets);
+    const added = Object.entries(archives).map(
+      ([name, storage]) => storage.add(backup[name], dispatch).changed
+    );
+    setSaved(readArchives());
     if (backup.theme) handleTheme(backup.theme);
     if (backup.defaults) {
       setDefaults(backup.defaults);
       saveDefaults(backup.defaults, dispatch);
     }
-    toast.success(t.data.imported(food.changed + beverage.changed));
+    toast.success(t.data.imported(added.reduce((sum, count) => sum + count, 0)));
     if (!backup.recipe) return;
     // the recipe the user is working on is never replaced
     if (hasRecipe) toast(t.data.recipeKept);
@@ -118,12 +128,9 @@ function Settings() {
       }
       toast.error(common.errors.storageDelete);
     } else {
-      if (asking === "sheets") {
-        foodCostStorage.removeAll();
-        setSheets(foodCostStorage.read());
-      } else if (asking === "drinks") {
-        beverageStorage.removeAll();
-        setDrinks(beverageStorage.read());
+      if (archives[asking]) {
+        archives[asking].removeAll();
+        setSaved(readArchives());
       } else {
         deleteRecipe();
         setRecipe(readRecipe());
@@ -207,14 +214,11 @@ function Settings() {
         </div>
 
         <ul className={styles.data}>
-          {[
-            ["sheets", sheets.length],
-            ["drinks", drinks.length],
-          ].map(([name, count]) => (
+          {Object.entries(saved).map(([name, { length: count }]) => (
             <li key={name}>
               <p>
                 <strong>{t.data[name]}</strong>
-                {t.data.sheetsCount(count)}
+                {t.data.count(name, count)}
               </p>
               <button
                 type="button"
@@ -275,7 +279,7 @@ function Settings() {
           onConfirm={handleDelete}
           onClose={() => setAsking(null)}
         >
-          {t.confirm[asking].text(asking === "drinks" ? drinks.length : sheets.length)}
+          {t.confirm[asking].text(saved[asking]?.length)}
         </ConfirmDialog>
       )}
     </div>
