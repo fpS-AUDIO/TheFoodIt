@@ -231,3 +231,7 @@
   flex-wrap: wrap;
   gap: 1rem;
 }
+
+.hint a {
+  color: var(--color-link);
+}

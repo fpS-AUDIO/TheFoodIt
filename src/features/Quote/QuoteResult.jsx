@@ -2,6 +2,7 @@ import shared from "../CostTool/ResultsPanel.module.css";
 import styles from "./QuoteResult.module.css";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
+import RichText from "../../components/RichText/RichText";
 import t from "../../i18n/quote";
 import { formatNumber } from "../../i18n";
 import { formatCost } from "../CostTool/formatCost";
@@ -77,6 +78,9 @@ function QuoteResult({ quote, result, comparison, status, onChange, onExample, o
         <button type="button" className={shared.secondary} onClick={() => onPdf(true)}>
           {t.pdf.staff}
         </button>
+        <p className={shared.hint}>
+          <RichText>{t.pdf.responsibility}</RichText>
+        </p>
         <p className={shared.status}>{t.status[status]}</p>
       </div>
 

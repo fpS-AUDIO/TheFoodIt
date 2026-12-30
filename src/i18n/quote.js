@@ -154,6 +154,9 @@ const it = {
   pdf: {
     client: "PDF per il cliente",
     staff: "Scheda per cucina e sala",
+    // links are written as [text](address)
+    responsibility:
+      "Creando il PDF confermi di aver controllato dati, prezzi e IVA e di poter usare il nome del locale. L'offerta è tua: TheFoodIt non la verifica e non ne fa parte. [Note legali](/terms)",
     error: food.pdf.error,
     characters: food.pdf.characters,
     needGuests: "Scrivi quanti adulti ci sono.",
@@ -184,7 +187,7 @@ const it = {
     allergens:
       "Allergie e intolleranze: chiedete al locale le informazioni sugli allergeni prima della conferma.",
     clientFooter:
-      "Preventivo, non è un documento fiscale. Offerta del locale indicato sopra, impaginata con thefoodit.com",
+      "Non è un documento fiscale. Offerta del solo locale indicato, non verificata da thefoodit.com",
     signature: "Data e firma per accettazione: ______________________________",
     people: "Ospiti",
     peopleText: ({ adults, children, staff }) =>
@@ -229,7 +232,7 @@ const it = {
   exampleNote: "Esempio con prezzi indicativi: sostituiscili con i tuoi.",
 
   disclaimer:
-    "Il conto può contenere errori: controlla importi e condizioni prima di inviare il preventivo. Non è una consulenza fiscale o legale e il PDF non è una fattura. Se scrivi i dati di un cliente, sei tu a doverli trattare secondo le regole sulla privacy: usa solo quelli necessari ed eliminali quando non servono più.",
+    "Il conto può contenere errori: controlla importi e condizioni prima di inviare il preventivo. Nei limiti permessi dalla legge, TheFoodIt non risponde di offerte fatte con dati falsi, sbagliati o non controllati, né degli accordi tra te e il cliente. Non è una consulenza fiscale o legale e il PDF non è una fattura. Se scrivi i dati di un cliente, sei tu a doverli trattare secondo le regole sulla privacy: usa solo quelli necessari ed eliminali quando non servono più.",
 
   faq: [
     {

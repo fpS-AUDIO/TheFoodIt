@@ -33,8 +33,20 @@ const it = {
     {
       title: "Preventivi per eventi",
       blocks: [
-        "I Preventivi aiutano a preparare un'offerta, ma prezzi, IVA e condizioni li decidi e li controlli tu prima di inviarla. Il PDF non è una fattura né un documento fiscale, ma se il cliente lo accetta può valere come contratto.",
-        "Le indicazioni sulle condizioni e sulle norme sono informazioni generali, non una consulenza legale. Il sito non fornisce clausole contrattuali: per acconti, caparre, disdette e penali rivolgiti a un professionista. Chi fa l'offerta sei tu: TheFoodIt non partecipa agli accordi tra te e il cliente.",
+        "I Preventivi sono uno strumento per calcolare e impaginare un'offerta. TheFoodIt non riceve, non vede e non controlla quello che scrivi, non verifica chi sei e non partecipa agli accordi tra te e il cliente.",
+        "Se usi questa pagina, sei tu responsabile di:",
+        {
+          list: [
+            "nome, contatti e altri dati del locale: devono essere veri e devi avere il diritto di usarli. Non puoi presentarti come un'altra persona o attività;",
+            "prezzi, quantità, costi, margine e IVA: controllali prima di inviare l'offerta;",
+            "condizioni, acconti, caparre, disdette e penali che scrivi;",
+            "informazioni ai clienti, allergeni, permessi e obblighi fiscali della tua attività;",
+            "dati personali dei clienti: come li raccogli, li conservi e li cancelli.",
+          ],
+        },
+        "Nei limiti permessi dalla legge, TheFoodIt e il suo autore non rispondono di offerte fatte con dati falsi, sbagliati o non controllati, di accordi non rispettati, di mancati guadagni o di controversie tra te e il cliente.",
+        "Se ricevi un preventivo creato con questo sito, l'offerta è solo del locale indicato nel documento: per verificarla o contestarla rivolgiti direttamente al locale.",
+        "Il PDF non è una fattura né un documento fiscale, ma se il cliente lo accetta può valere come contratto. Le indicazioni su condizioni e norme sono informazioni generali, non una consulenza legale: per clausole e penali rivolgiti a un professionista.",
       ],
     },
     {
