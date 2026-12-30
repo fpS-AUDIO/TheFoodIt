@@ -1,7 +1,7 @@
 import styles from "./TargetPanel.module.css";
 import NumberInput from "../../components/NumberInput/NumberInput";
-import Field from "../FoodCost/Field";
-import { formatCost } from "../FoodCost/formatCost";
+import Field from "../../components/Field/Field";
+import { formatCost } from "../CostTool/formatCost";
 import { formatNumber } from "../../i18n";
 import t from "../../i18n/recipeScaler";
 import { unitName } from "../../i18n/units";

@@ -1,32 +1,36 @@
 import styles from "./SheetArchive.module.css";
 import { useRef } from "react";
 import toast from "react-hot-toast";
-import { calculateSheet, createBackup, readBackup } from "./foodCostModel";
-import t from "../../i18n/foodCost";
 import common, { formatNumber } from "../../i18n";
 import { downloadJson, todayForFile } from "../../utils/downloadJson";
 
-const text = t.archive;
-
-function exportBackup(sheets) {
-  downloadJson(createBackup(sheets), text.fileName(todayForFile()));
-}
-
-function describe(sheet) {
-  const { foodCost } = calculateSheet(sheet);
+function describe(sheet, { model, t }) {
+  const text = t.archive;
+  const { foodCost } = model.calculate(sheet);
   const date = new Date(sheet.updatedAt).toLocaleDateString(common.locale);
   const cost = foodCost === null ? text.noFoodCost : text.foodCost(formatNumber(foodCost, 1));
   return `${cost}, ${date}`;
 }
 
-function SheetArchive({ sheets, currentId, onNew, onOpen, onDuplicate, onDelete, onImport }) {
+function SheetArchive({
+  tool,
+  sheets,
+  currentId,
+  onNew,
+  onOpen,
+  onDuplicate,
+  onDelete,
+  onImport,
+}) {
+  const { model, t } = tool;
+  const text = t.archive;
   const fileRef = useRef(null);
 
   async function handleFile(e) {
     const [file] = e.target.files;
     e.target.value = ""; // the same file can be chosen again
     if (!file) return;
-    const imported = file.size < 10_000_000 ? readBackup(await file.text()) : null;
+    const imported = file.size < 10_000_000 ? model.readBackup(await file.text()) : null;
     if (!imported) {
       toast.error(text.wrongFile);
       return;
@@ -54,7 +58,7 @@ function SheetArchive({ sheets, currentId, onNew, onOpen, onDuplicate, onDelete,
                   <li key={sheet.id}>
                     <div className={styles.info}>
                       <strong>{name}</strong>
-                      <span>{describe(sheet)}</span>
+                      <span>{describe(sheet, tool)}</span>
                     </div>
                     <div className={styles.buttons}>
                       <button
@@ -98,7 +102,9 @@ function SheetArchive({ sheets, currentId, onNew, onOpen, onDuplicate, onDelete,
               <button
                 type="button"
                 disabled={sheets.length === 0}
-                onClick={() => exportBackup(sheets)}
+                onClick={() =>
+                  downloadJson(model.createBackup(sheets), text.fileName(todayForFile()))
+                }
               >
                 {text.export}
               </button>

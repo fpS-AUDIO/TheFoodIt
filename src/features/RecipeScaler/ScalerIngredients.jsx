@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { HiOutlineTrash, HiPlus } from "react-icons/hi";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
-import Field from "../FoodCost/Field";
+import Field from "../../components/Field/Field";
 import t from "../../i18n/recipeScaler";
 import { unitName } from "../../i18n/units";
 import { formatScaled } from "./formatScaled";

@@ -14,11 +14,13 @@ const it = {
 
   defaults: {
     title: "Valori abituali",
-    hint: "Compaiono già scritti in ogni nuova scheda del food cost. Le schede che hai già non cambiano.",
+    hint: "Compaiono già scritti in ogni nuova scheda di food cost e beverage cost. Le schede che hai già non cambiano.",
     vat: "IVA compresa nei prezzi",
     target: "Food cost obiettivo",
+    beverageTarget: "Beverage cost obiettivo",
     vatExample: "Es. 10",
     targetExample: "Es. 30",
+    beverageTargetExample: "Es. 20",
     wrong: "Scrivi una percentuale tra 1 e 100, o lascia vuoto. L'IVA deve essere sotto 100.",
     note: "Per l'aliquota giusta chiedi al tuo commercialista.",
   },
@@ -40,13 +42,14 @@ const it = {
     sheets: "Schede del food cost",
     sheetsCount: (count) =>
       count === 0 ? "Nessuna" : count === 1 ? "1 scheda" : `${count} schede`,
+    drinks: "Schede del beverage cost",
     recipe: "Ricetta in Porzioni",
     recipeNone: "Nessuna",
     recipeNoName: "Ricetta senza nome",
     delete: "Elimina",
 
     all: "Cancella tutto",
-    allHint: "Schede, ricetta, valori abituali e preferenze.",
+    allHint: "Tutte le schede, ricetta, valori abituali e preferenze.",
   },
 
   confirm: {
@@ -56,6 +59,13 @@ const it = {
         `${
           count === 1 ? "Stai per eliminare 1 scheda" : `Stai per eliminare ${count} schede`
         } del food cost. Non si possono recuperare, a meno di avere un backup.`,
+    },
+    drinks: {
+      title: "Eliminare tutte le bevande?",
+      text: (count) =>
+        `${
+          count === 1 ? "Stai per eliminare 1 scheda" : `Stai per eliminare ${count} schede`
+        } del beverage cost. Non si possono recuperare, a meno di avere un backup.`,
     },
     recipe: {
       title: "Eliminare la ricetta?",

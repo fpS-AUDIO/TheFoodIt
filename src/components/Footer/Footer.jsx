@@ -16,6 +16,7 @@ function Footer() {
           <h2>{t.footer.tools}</h2>
           <ul>
             <li><Link to="/foodcost">{t.nav.foodCost}</Link></li>
+            <li><Link to="/beverage-cost">{t.nav.beverageCost}</Link></li>
             <li><Link to="/tagli-di-carne">{t.nav.meatCuts}</Link></li>
             <li><Link to="/recipescaler">{t.nav.scaler}</Link></li>
           </ul>

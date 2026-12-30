@@ -12,6 +12,7 @@ const it = {
     close: "Chiudi il menu",
     logo: "TheFoodIt, pagina iniziale",
     foodCost: "Food cost",
+    beverageCost: "Beverage cost",
     meatCuts: "Tagli di carne",
     scaler: "Porzioni",
     about: "Chi sono",
@@ -55,7 +56,7 @@ const it = {
   home: {
     title: "Quanto ti costa davvero quel piatto?",
     intro:
-      "Calcola il food cost e ricalcola le porzioni con strumenti gratuiti, pensati da uno chef professionista per chi lavora in cucina o ama la cucina tecnica.",
+      "Calcola food cost e beverage cost e ricalcola le porzioni con strumenti gratuiti, pensati da uno chef professionista per chi lavora in cucina o ama la cucina tecnica.",
     cta: "Calcola il food cost",
     ctaSecondary: "Guarda tutti gli strumenti",
     facts: "Gratis e senza registrazione. I tuoi dati restano nel tuo browser.",
@@ -106,6 +107,14 @@ const it = {
       title: "Altri strumenti gratuiti",
       intro: "Per i conti di tutti i giorni, dal telefono in cucina o dal PC in ufficio.",
       items: [
+        {
+          to: "/beverage-cost",
+          title: "Beverage cost",
+          text: "Cocktail, calici, birra alla spina e caffè: costo a drink, margine e quante dosi escono da una bottiglia.",
+          from: "Bottiglia da 70 cl, 14 €",
+          result: "4 cl = 0,80 €",
+          cta: "Calcola una bevanda",
+        },
         {
           to: "/tagli-di-carne",
           title: "Tagli di carne",

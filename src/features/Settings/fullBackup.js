@@ -1,9 +1,7 @@
-// The backup with everything the site keeps: food cost sheets, the recipe of
-// the scaler and the preferences. Only data here, checked with "npm test".
-import {
-  FULL_BACKUP_TYPE,
-  readBackup,
-} from "../FoodCost/foodCostModel.js";
+// The backup with everything the site keeps: food cost and beverage
+// cost sheets, the recipe of the scaler and the preferences. Only data here, checked with "npm test".
+import { readDrinksBackup } from "../BeverageCost/beverageModel.js";
+import { FULL_BACKUP_TYPE, readBackup } from "../FoodCost/foodCostModel.js";
 import { cleanRecipe, isRecipeEmpty } from "../RecipeScaler/scalerModel.js";
 
 const themes = ["auto", "light", "dark"];
@@ -14,18 +12,23 @@ function percent(value, max) {
   return /^\d{1,3}(\.\d{0,2})?$/.test(text) && number > 0 && number <= max ? text : "";
 }
 
-// VAT and target that fill every new sheet. Empty = not chosen.
+// VAT and targets that fill every new sheet. Empty = not chosen.
 export function cleanDefaults(data) {
-  return { vat: percent(data?.vat, 99), target: percent(data?.target, 100) };
+  return {
+    vat: percent(data?.vat, 99),
+    target: percent(data?.target, 100),
+    beverageTarget: percent(data?.beverageTarget, 100),
+  };
 }
 
-export function createFullBackup({ sheets, recipe, theme, defaults }) {
+export function createFullBackup({ sheets, drinks, recipe, theme, defaults }) {
   return JSON.stringify(
     {
       type: FULL_BACKUP_TYPE,
       version: 1,
       exportedAt: new Date().toISOString(),
       sheets,
+      drinks,
       recipe: isRecipeEmpty(recipe) ? null : recipe,
       preferences: { theme, defaults },
     },
@@ -34,15 +37,17 @@ export function createFullBackup({ sheets, recipe, theme, defaults }) {
   );
 }
 
-// null = not a backup of the site. A backup with only the sheets is fine too:
-// then the other parts are null and nothing changes for them.
+// null = not a backup of the site. The backups of the single pages are fine too:
+// what they don't have is empty and nothing changes for it.
 export function readFullBackup(fileText) {
   const sheets = readBackup(fileText);
-  if (!sheets) return null;
+  const drinks = readDrinksBackup(fileText);
+  if (!sheets && !drinks) return null;
   const data = JSON.parse(fileText);
   const recipe = data.recipe ? cleanRecipe(data.recipe) : null;
   return {
-    sheets,
+    sheets: sheets ?? [],
+    drinks: drinks ?? [],
     recipe: recipe && !isRecipeEmpty(recipe) ? recipe : null,
     theme: themes.includes(data.preferences?.theme) ? data.preferences.theme : null,
     defaults: data.preferences?.defaults ? cleanDefaults(data.preferences.defaults) : null,

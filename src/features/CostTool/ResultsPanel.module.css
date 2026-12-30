@@ -224,3 +224,10 @@
 .status {
   text-align: center;
 }
+
+.examples {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

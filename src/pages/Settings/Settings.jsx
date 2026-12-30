@@ -9,12 +9,9 @@ import NumberInput from "../../components/NumberInput/NumberInput";
 import RichText from "../../components/RichText/RichText";
 
 // feature components
-import Field from "../../features/FoodCost/Field";
-import {
-  deleteAllSheets,
-  importSheets,
-  readSheets,
-} from "../../features/FoodCost/foodCostStorage";
+import Field from "../../components/Field/Field";
+import { beverageStorage } from "../../features/BeverageCost/beverageStorage";
+import { foodCostStorage } from "../../features/FoodCost/foodCostStorage";
 import { isRecipeEmpty } from "../../features/RecipeScaler/scalerModel";
 import {
   deleteRecipe,
@@ -47,13 +44,18 @@ function Settings() {
   const fileRef = useRef(null);
   const [theme, setTheme] = useState(readTheme);
   const [defaults, setDefaults] = useState(readDefaults);
-  const [sheets, setSheets] = useState(readSheets);
+  const [sheets, setSheets] = useState(foodCostStorage.read);
+  const [drinks, setDrinks] = useState(beverageStorage.read);
   const [recipe, setRecipe] = useState(readRecipe);
-  const [asking, setAsking] = useState(null); // "sheets", "recipe" or "all"
+  const [asking, setAsking] = useState(null); // "sheets", "drinks", "recipe" or "all"
 
   const hasRecipe = !isRecipeEmpty(recipe);
   const cleaned = cleanDefaults(defaults);
-  const isWrong = ["vat", "target"].some((name) => defaults[name] && !cleaned[name]);
+  const isWrong = Object.keys(cleaned).some((name) => defaults[name] && !cleaned[name]);
+
+  // the recipe alone is quick to write again
+  const canExport =
+    asking !== "recipe" && (sheets.length > 0 || drinks.length > 0 || hasRecipe);
 
   function handleTheme(value) {
     setTheme(value);
@@ -70,7 +72,7 @@ function Settings() {
 
   function handleExport() {
     downloadJson(
-      createFullBackup({ sheets, recipe, theme, defaults: cleaned }),
+      createFullBackup({ sheets, drinks, recipe, theme, defaults: cleaned }),
       t.data.fileName(todayForFile())
     );
     toast.success(t.data.exported);
@@ -86,14 +88,16 @@ function Settings() {
       return;
     }
 
-    const { sheets: all, changed } = importSheets(backup.sheets, dispatch);
-    setSheets(all);
+    const food = foodCostStorage.add(backup.sheets, dispatch);
+    const beverage = beverageStorage.add(backup.drinks, dispatch);
+    setSheets(food.sheets);
+    setDrinks(beverage.sheets);
     if (backup.theme) handleTheme(backup.theme);
     if (backup.defaults) {
       setDefaults(backup.defaults);
       saveDefaults(backup.defaults, dispatch);
     }
-    toast.success(t.data.imported(changed));
+    toast.success(t.data.imported(food.changed + beverage.changed));
     if (!backup.recipe) return;
     // the recipe the user is working on is never replaced
     if (hasRecipe) toast(t.data.recipeKept);
@@ -115,8 +119,11 @@ function Settings() {
       toast.error(common.errors.storageDelete);
     } else {
       if (asking === "sheets") {
-        deleteAllSheets();
-        setSheets(readSheets());
+        foodCostStorage.removeAll();
+        setSheets(foodCostStorage.read());
+      } else if (asking === "drinks") {
+        beverageStorage.removeAll();
+        setDrinks(beverageStorage.read());
       } else {
         deleteRecipe();
         setRecipe(readRecipe());
@@ -154,6 +161,7 @@ function Settings() {
           {[
             ["vat", t.defaults.vatExample],
             ["target", t.defaults.targetExample],
+            ["beverageTarget", t.defaults.beverageTargetExample],
           ].map(([name, placeholder]) => (
             <Field
               key={name}
@@ -199,20 +207,25 @@ function Settings() {
         </div>
 
         <ul className={styles.data}>
-          <li>
-            <p>
-              <strong>{t.data.sheets}</strong>
-              {t.data.sheetsCount(sheets.length)}
-            </p>
-            <button
-              type="button"
-              aria-label={`${t.data.delete}: ${t.data.sheets}`}
-              disabled={sheets.length === 0}
-              onClick={() => setAsking("sheets")}
-            >
-              {t.data.delete}
-            </button>
-          </li>
+          {[
+            ["sheets", sheets.length],
+            ["drinks", drinks.length],
+          ].map(([name, count]) => (
+            <li key={name}>
+              <p>
+                <strong>{t.data[name]}</strong>
+                {t.data.sheetsCount(count)}
+              </p>
+              <button
+                type="button"
+                aria-label={`${t.data.delete}: ${t.data[name]}`}
+                disabled={count === 0}
+                onClick={() => setAsking(name)}
+              >
+                {t.data.delete}
+              </button>
+            </li>
+          ))}
           <li>
             <p>
               <strong>{t.data.recipe}</strong>
@@ -258,15 +271,11 @@ function Settings() {
         <ConfirmDialog
           title={t.confirm[asking].title}
           action={asking === "all" ? t.data.all : t.data.delete}
-          onExport={
-            asking === "sheets" || (asking === "all" && (sheets.length > 0 || hasRecipe))
-              ? handleExport
-              : null
-          }
+          onExport={canExport ? handleExport : null}
           onConfirm={handleDelete}
           onClose={() => setAsking(null)}
         >
-          {t.confirm[asking].text(sheets.length)}
+          {t.confirm[asking].text(asking === "drinks" ? drinks.length : sheets.length)}
         </ConfirmDialog>
       )}
     </div>

@@ -24,9 +24,10 @@ const it = {
       ],
     },
     {
-      title: "Food cost, prezzi e IVA",
+      title: "Food cost, beverage cost, prezzi e IVA",
       blocks: [
-        "I calcoli dipendono dai dati che inserisci e considerano solo gli ingredienti. Non comprendono personale, energia, affitto, imposte e altre spese. Non sono una consulenza fiscale, contabile o finanziaria. Per aliquote IVA e adempimenti rivolgiti al tuo commercialista. I prezzi degli esempi sono indicativi.",
+        "I calcoli dipendono dai dati che inserisci e considerano solo gli ingredienti e i prodotti usati. Non comprendono personale, energia, affitto, imposte e altre spese. Non sono una consulenza fiscale, contabile o finanziaria. Per aliquote IVA e adempimenti rivolgiti al tuo commercialista. I prezzi degli esempi sono indicativi.",
+        "Il Beverage cost è uno strumento di calcolo per chi lavora: non promuove il consumo di alcolici. In Italia è vietato vendere o servire alcolici ai minori di 18 anni (legge 125/2001, art. 14-ter).",
       ],
     },
     {

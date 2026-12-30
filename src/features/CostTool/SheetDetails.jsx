@@ -1,11 +1,10 @@
 import styles from "./SheetDetails.module.css";
-import Field from "./Field";
-import { allergenCodes } from "./foodCostModel";
-import t from "../../i18n/foodCost";
+import Field from "../../components/Field/Field";
+import { allergenCodes } from "../FoodCost/foodCostModel";
+import allergenNames from "../../i18n/allergens";
 
-const text = t.details;
-
-function SheetDetails({ allergens, method, onChange }) {
+function SheetDetails({ t, allergens, method, onChange }) {
+  const text = t.details;
   function toggle(code) {
     const value = allergens.includes(code)
       ? allergens.filter((item) => item !== code)
@@ -31,7 +30,7 @@ function SheetDetails({ allergens, method, onChange }) {
                 checked={allergens.includes(code)}
                 onChange={() => toggle(code)}
               />
-              {t.allergens[code]}
+              {allergenNames[code]}
             </label>
           ))}
         </div>

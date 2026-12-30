@@ -2,7 +2,7 @@ import styles from "./YieldTest.module.css";
 import { useState } from "react";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
-import Field from "../FoodCost/Field";
+import Field from "../../components/Field/Field";
 import { formatNumber } from "../../i18n";
 import t from "../../i18n/meatCuts";
 import { calculateYield } from "./meatYield";

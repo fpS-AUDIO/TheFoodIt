@@ -45,7 +45,9 @@ const it = {
     name: "Nome del piatto",
     namePlaceholder: "Es. Spaghetti alla carbonara",
     portions: "Porzioni della ricetta",
+    portionsPlaceholder: "4",
     price: "Prezzo di vendita a porzione",
+    pricePlaceholder: "13",
     vat: "IVA compresa nel prezzo",
     vatHint:
       "Se il prezzo è quello del menu, scrivi l'aliquota IVA: il food cost si calcola sul prezzo senza IVA. Se il prezzo è già senza IVA, lascia vuoto.",
@@ -81,24 +83,6 @@ const it = {
       "Segnali tu, controllando etichette e schede dei fornitori. È un promemoria per la cucina: non sostituisce le informazioni obbligatorie per i clienti e non considera le contaminazioni.",
     method: "Procedimento",
     methodPlaceholder: "Es. 1. Rosola il guanciale a fuoco dolce...",
-  },
-
-  // short names of the 14 categories of Annex II, Regulation (EU) 1169/2011
-  allergens: {
-    gluten: "Cereali con glutine",
-    crustaceans: "Crostacei",
-    eggs: "Uova",
-    fish: "Pesce",
-    peanuts: "Arachidi",
-    soy: "Soia",
-    milk: "Latte e lattosio",
-    nuts: "Frutta a guscio",
-    celery: "Sedano",
-    mustard: "Senape",
-    sesame: "Sesamo",
-    sulphites: "Solfiti oltre 10 mg/kg o l",
-    lupin: "Lupini",
-    molluscs: "Molluschi",
   },
 
   results: {

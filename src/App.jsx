@@ -13,6 +13,7 @@ import Homepage from "./pages/Homepage/Homepage";
 
 // LAZY LOADING PAGES
 const FoodCost = lazy(() => import("./pages/FoodCost/FoodCost"));
+const BeverageCost = lazy(() => import("./pages/BeverageCost/BeverageCost"));
 const MeatCuts = lazy(() => import("./pages/MeatCuts/MeatCuts"));
 const RecipeScaler = lazy(() => import("./pages/RecipeScaler/RecipeScaler"));
 const About = lazy(() => import("./pages/About/About"));
@@ -53,6 +54,10 @@ const router = createBrowserRouter([
           {
             element: <FoodCost />,
             path: "/foodcost",
+          },
+          {
+            element: <BeverageCost />,
+            path: "/beverage-cost",
           },
           {
             element: <MeatCuts />,

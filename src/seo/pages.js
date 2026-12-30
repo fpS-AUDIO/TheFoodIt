@@ -10,7 +10,7 @@ export const pages = [
     lang: "it",
     title: "Calcolo food cost gratis per chef e ristoratori | TheFoodIt",
     description:
-      "Calcola il food cost dei tuoi piatti e scarica la scheda in PDF. Strumenti gratuiti creati da uno chef professionista, anche per porzioni e tagli di carne.",
+      "Calcola il food cost dei tuoi piatti e scarica la scheda in PDF. Strumenti gratuiti creati da uno chef professionista, anche per bevande, porzioni e tagli di carne.",
   },
   {
     path: "/foodcost",
@@ -18,6 +18,13 @@ export const pages = [
     title: "Calcolo food cost con scheda in PDF | TheFoodIt",
     description:
       "Calcola gratis food cost, scarti, margine e prezzo di vendita di un piatto. Salva le schede tecniche nel browser e scaricale in PDF.",
+  },
+  {
+    path: "/beverage-cost",
+    lang: "it",
+    title: "Calcolo beverage cost: drink, vino, birra, caffè | TheFoodIt",
+    description:
+      "Calcola gratis il beverage cost di cocktail, calici, birra alla spina e caffè: costo a drink, margine, prezzo e dosi per bottiglia. Con scheda in PDF.",
   },
   {
     path: "/tagli-di-carne",

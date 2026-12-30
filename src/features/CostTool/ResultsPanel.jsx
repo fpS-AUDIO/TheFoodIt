@@ -1,14 +1,11 @@
 import styles from "./ResultsPanel.module.css";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
-import t from "../../i18n/foodCost";
 import { formatNumber } from "../../i18n";
 import { formatCost, getMarginLabel } from "./formatCost";
 
-const text = t.results;
-
 // The ingredients that weigh the most, and the sum of the others
-function mainShares(ingredients, rows) {
+function mainShares(ingredients, rows, t) {
   const shares = rows
     .map((row, index) => ({
       id: row.id,
@@ -19,22 +16,42 @@ function mainShares(ingredients, rows) {
     .sort((a, b) => b.share - a.share);
   if (shares.length <= 5) return shares;
   const others = shares.slice(4).reduce((sum, { share }) => sum + share, 0);
-  return [...shares.slice(0, 4), { id: "others", name: text.others, share: others }];
+  return [...shares.slice(0, 4), { id: "others", name: t.results.others, share: others }];
 }
 
-function ResultsPanel({ sheet, result, status, onChange, onExample, onPdf }) {
+function ResultsPanel({
+  t,
+  sheet,
+  result,
+  status,
+  examples,
+  onChange,
+  onExample,
+  onPdf,
+}) {
+  const text = t.results;
   const { portionCost, foodCost, margin, target, difference } = result;
-  const shares = mainShares(sheet.ingredients, result.rows);
+  const shares = mainShares(sheet.ingredients, result.rows, t);
 
   if (result.count === 0)
     return (
       <div className={styles.sheet}>
         <h2 className={styles.title}>{text.title}</h2>
         <p className={styles.empty}>{text.empty}</p>
-        {onExample && (
-          <button type="button" className={styles.secondary} onClick={onExample}>
-            {text.example}
-          </button>
+        {examples.length > 0 && text.startFrom && <p>{text.startFrom}</p>}
+        {examples.length > 0 && (
+          <div className={styles.examples}>
+            {examples.map(({ label, sheet: example }) => (
+              <button
+                key={label}
+                type="button"
+                className={styles.secondary}
+                onClick={() => onExample(example)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         )}
       </div>
     );
@@ -86,7 +103,7 @@ function ResultsPanel({ sheet, result, status, onChange, onExample, onPdf }) {
               </p>
             )}
             <p className={styles.wide}>
-              {getMarginLabel(result)}:{" "}
+              {getMarginLabel(result, text)}:{" "}
               <strong>{formatNumber(Math.abs(margin))} €</strong>
             </p>
           </>

@@ -1,5 +1,4 @@
 import { formatNumber } from "../../i18n";
-import t from "../../i18n/foodCost";
 
 // A pinch of pepper costs less than one cent, but not zero
 export function formatCost(value) {
@@ -8,7 +7,7 @@ export function formatCost(value) {
 }
 
 // Without a VAT rate the price may still include it: the label says so
-export function getMarginLabel({ margin, vat }) {
-  if (margin < 0) return t.results.marginNegative;
-  return vat > 0 ? t.results.margin : t.results.marginNoVat;
+export function getMarginLabel({ margin, vat }, text) {
+  if (margin < 0) return text.marginNegative;
+  return vat > 0 ? text.margin : text.marginNoVat;
 }

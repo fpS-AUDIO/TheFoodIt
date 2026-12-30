@@ -10,9 +10,9 @@ import Disclairmer from "../../components/Disclairmer/Disclairmer";
 import NumberInput from "../../components/NumberInput/NumberInput";
 
 // feature components
-import Field from "../../features/FoodCost/Field";
+import Field from "../../components/Field/Field";
 import { calculateSheet } from "../../features/FoodCost/foodCostModel";
-import { readSheets, saveSheet } from "../../features/FoodCost/foodCostStorage";
+import { foodCostStorage } from "../../features/FoodCost/foodCostStorage";
 import { readDefaults } from "../../features/Settings/defaultsStorage";
 import KitchenMode from "../../features/RecipeScaler/KitchenMode";
 import RecipeStart from "../../features/RecipeScaler/RecipeStart";
@@ -41,7 +41,7 @@ function RecipeScaler() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [recipe, setRecipe] = useState(readRecipe);
-  const [sheets] = useState(readSheets);
+  const [sheets] = useState(foodCostStorage.read);
   const [isWeighing, setIsWeighing] = useState(false);
 
   const result = useMemo(() => calculateRecipe(recipe), [recipe]);
@@ -149,7 +149,7 @@ function RecipeScaler() {
 
   function handleSave() {
     const sheet = getSheet();
-    if (!saveSheet(sheet, dispatch).some(({ id }) => id === sheet.id)) {
+    if (!foodCostStorage.save(sheet, dispatch).some(({ id }) => id === sheet.id)) {
       toast.error(t.actions.saveError);
       return;
     }

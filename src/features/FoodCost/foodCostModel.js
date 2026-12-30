@@ -56,7 +56,7 @@ export function createSheet(values = {}) {
 // ----- CALCULATION -----
 
 // null = empty or not a number
-function toNumber(text) {
+export function toNumber(text) {
   const value = String(text ?? "").trim();
   if (value === "" || !Number.isFinite(Number(value))) return null;
   return Number(value);
@@ -169,30 +169,33 @@ export function addIngredient(sheet, values) {
 
 // ----- SAVED AND IMPORTED DATA -----
 
-const text = (value, max) => (typeof value === "string" ? value.slice(0, max) : "");
+export const text = (value, max) => (typeof value === "string" ? value.slice(0, max) : "");
 
-function numberText(value) {
+export function numberText(value) {
   const cleaned = String(value ?? "").trim().replace(",", ".");
   return /^\d{0,9}(\.\d{0,6})?$/.test(cleaned) ? cleaned : "";
 }
 
+function cleanIngredient(item) {
+  return createIngredient({
+    name: text(item.name, 80),
+    quantity: numberText(item.quantity),
+    unit: units.includes(item.unit) ? item.unit : "g",
+    price: numberText(item.price),
+    waste: numberText(item.waste),
+  });
+}
+
 // Turns any object (a backup may be old, damaged or edited by hand) into a
-// sheet that is safe to use, or null when it isn't a sheet
-export function cleanSheet(data) {
+// sheet that is safe to use, or null when it isn't a sheet. The drinks have
+// other ingredients, so they pass their own function to clean them.
+export function cleanSheet(data, cleanItem = cleanIngredient) {
   if (!data || typeof data !== "object" || !Array.isArray(data.ingredients)) return null;
 
   const ingredients = data.ingredients
     .filter((item) => item && typeof item === "object")
     .slice(0, 200)
-    .map((item) =>
-      createIngredient({
-        name: text(item.name, 80),
-        quantity: numberText(item.quantity),
-        unit: units.includes(item.unit) ? item.unit : "g",
-        price: numberText(item.price),
-        waste: numberText(item.waste),
-      })
-    );
+    .map((item) => cleanItem(item));
 
   return createSheet({
     id: text(data.id, 64) || createId(),
@@ -202,7 +205,7 @@ export function cleanSheet(data) {
     price: numberText(data.price),
     vat: numberText(data.vat),
     target: numberText(data.target),
-    ingredients: ingredients.length ? ingredients : [createIngredient()],
+    ingredients: ingredients.length ? ingredients : [cleanItem({})],
     allergens: Array.isArray(data.allergens)
       ? allergenCodes.filter((code) => data.allergens.includes(code))
       : [],
@@ -232,9 +235,9 @@ export const BACKUP_TYPE = "thefoodit-food-cost";
 // the one of the settings page, with the preferences too: the sheets are the same
 export const FULL_BACKUP_TYPE = "thefoodit-backup";
 
-export function createBackup(sheets) {
+export function createBackup(sheets, type = BACKUP_TYPE) {
   return JSON.stringify(
-    { type: BACKUP_TYPE, version: 1, exportedAt: new Date().toISOString(), sheets },
+    { type, version: 1, exportedAt: new Date().toISOString(), sheets },
     null,
     2
   );
@@ -245,7 +248,7 @@ export function readBackup(fileText) {
   try {
     const data = JSON.parse(fileText);
     if (![BACKUP_TYPE, FULL_BACKUP_TYPE].includes(data?.type) || !Array.isArray(data.sheets)) return null;
-    return data.sheets.map(cleanSheet).filter(Boolean);
+    return data.sheets.map((sheet) => cleanSheet(sheet)).filter(Boolean);
   } catch {
     return null;
   }

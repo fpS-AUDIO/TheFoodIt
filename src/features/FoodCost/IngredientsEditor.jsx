@@ -1,73 +1,30 @@
 import styles from "./IngredientsEditor.module.css";
-import { useEffect, useRef, useState } from "react";
 import { HiOutlineTrash, HiPlus } from "react-icons/hi";
-import Field from "./Field";
+import Field from "../../components/Field/Field";
 import Button from "../../components/Button/Button";
 import NumberInput from "../../components/NumberInput/NumberInput";
+import { useRows } from "../CostTool/useRows";
 import { createIngredient, priceUnit, units } from "./foodCostModel";
 import t from "../../i18n/foodCost";
-import { formatCost } from "./formatCost";
+import { formatCost } from "../CostTool/formatCost";
 import { formatDose, unitName } from "../../i18n/units";
 
 const text = t.ingredients;
 
 function IngredientsEditor({ ingredients, rows, onChange }) {
-  const [removed, setRemoved] = useState(null);
-  // id of the ingredient whose name must receive the cursor
-  const focusRef = useRef(null);
-
-  useEffect(() => {
-    if (!focusRef.current) return;
-    document.getElementById(`name-${focusRef.current}`)?.focus();
-    focusRef.current = null;
-  }, [ingredients]);
+  const { removed, add, remove, undo, handleKeyDown } = useRows({
+    items: ingredients,
+    isBlank: (index) => rows[index].status === "empty",
+    // most recipes repeat the same unit
+    createItem: (last) => createIngredient({ unit: last?.unit ?? units[0] }),
+    onChange,
+  });
 
   function change(id, e) {
     const { name, value } = e.target;
     onChange((list) =>
       list.map((item) => (item.id === id ? { ...item, [name]: value } : item))
     );
-  }
-
-  function add() {
-    const item = createIngredient({
-      // most recipes repeat the same unit
-      unit: ingredients[ingredients.length - 1]?.unit ?? units[0],
-    });
-    focusRef.current = item.id;
-    setRemoved(null);
-    onChange((list) => [...list, item]);
-  }
-
-  function remove(index) {
-    const item = ingredients[index];
-    const isBlank = rows[index].status === "empty";
-    const neighbour = ingredients[index + 1] ?? ingredients[index - 1];
-    const replacement = neighbour ? null : createIngredient();
-    focusRef.current = (neighbour ?? replacement).id;
-    setRemoved(isBlank ? null : { item, index });
-    onChange((list) =>
-      replacement ? [replacement] : list.filter(({ id }) => id !== item.id)
-    );
-  }
-
-  function undo() {
-    focusRef.current = removed.item.id;
-    onChange((list) => {
-      const next = [...list];
-      next.splice(removed.index, 0, removed.item);
-      return next;
-    });
-    setRemoved(null);
-  }
-
-  // Enter goes to the next ingredient, and creates it after the last one
-  function handleKeyDown(e, index) {
-    if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
-    e.preventDefault();
-    const next = ingredients[index + 1];
-    if (next) document.getElementById(`name-${next.id}`)?.focus();
-    else add();
   }
 
   return (
