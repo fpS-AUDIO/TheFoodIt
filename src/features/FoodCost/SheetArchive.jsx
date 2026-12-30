@@ -4,21 +4,12 @@ import toast from "react-hot-toast";
 import { calculateSheet, createBackup, readBackup } from "./foodCostModel";
 import t from "../../i18n/foodCost";
 import common, { formatNumber } from "../../i18n";
+import { downloadJson, todayForFile } from "../../utils/downloadJson";
 
 const text = t.archive;
 
 function exportBackup(sheets) {
-  const url = URL.createObjectURL(
-    new Blob([createBackup(sheets)], { type: "application/json" })
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = text.fileName(
-    // year-month-day in the local time zone
-    new Date().toLocaleDateString("sv-SE")
-  );
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadJson(createBackup(sheets), text.fileName(todayForFile()));
 }
 
 function describe(sheet) {

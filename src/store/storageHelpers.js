@@ -91,7 +91,20 @@ function removeStorageItem(key, errorHandler) {
   }
 }
 
+// Deletes everything the site saved. false = the browser did not allow it
+function clearStorage() {
+  Object.keys(inMemoryStorage).forEach((key) => delete inMemoryStorage[key]);
+  if (!isLocalStorageAvailable()) return true;
+  try {
+    localStorage.clear();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export {
+  clearStorage,
   setStorageItem,
   getStorageItem,
   removeStorageItem,

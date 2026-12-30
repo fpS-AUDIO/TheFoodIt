@@ -15,6 +15,7 @@ import IngredientsEditor from "../../features/FoodCost/IngredientsEditor";
 import ResultsPanel from "../../features/FoodCost/ResultsPanel";
 import SheetArchive from "../../features/FoodCost/SheetArchive";
 import SheetDetails from "../../features/FoodCost/SheetDetails";
+import { readDefaults } from "../../features/Settings/defaultsStorage";
 import { formatCost } from "../../features/FoodCost/formatCost";
 import {
   addIngredient,
@@ -41,13 +42,23 @@ function readAtStart() {
   return readSheets();
 }
 
+// VAT and target come from the settings or, without them, from the last sheet:
+// they are usually the same for the whole menu
+function createNewSheet(last) {
+  const defaults = readDefaults();
+  return createSheet({
+    vat: defaults.vat || last?.vat || "",
+    target: defaults.target || last?.target || "30",
+  });
+}
+
 // How it works: "sheet" is the sheet on the screen. Every change recalculates
 // the result at once (foodCostModel.js) and, half a second after the last key,
 // saves the sheet in the browser (foodCostStorage.js).
 function FoodCost() {
   const dispatch = useDispatch();
   const [sheets, setSheets] = useState(readAtStart);
-  const [sheet, setSheet] = useState(() => sheets[0] ?? createSheet());
+  const [sheet, setSheet] = useState(() => sheets[0] ?? createNewSheet());
   const [status, setStatus] = useState("saved");
   const [isResultVisible, setIsResultVisible] = useState(true);
   const unsavedRef = useRef(null); // the sheet with changes not saved yet
@@ -147,8 +158,7 @@ function FoodCost() {
   }
 
   function handleNew() {
-    // VAT and target are usually the same for the whole menu
-    show(createSheet({ vat: sheet.vat, target: sheet.target }), false);
+    show(createNewSheet(sheet), false);
     document.getElementById("dish-name").focus();
   }
 
@@ -170,7 +180,7 @@ function FoodCost() {
     const left = deleteSheet(id, dispatch);
     setSheets(left);
     if (id === sheet.id) {
-      setSheet(left[0] ?? createSheet());
+      setSheet(left[0] ?? createNewSheet(sheet));
       setStatus("saved");
     }
   }

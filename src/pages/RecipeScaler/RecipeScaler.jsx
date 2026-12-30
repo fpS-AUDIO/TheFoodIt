@@ -13,6 +13,7 @@ import NumberInput from "../../components/NumberInput/NumberInput";
 import Field from "../../features/FoodCost/Field";
 import { calculateSheet } from "../../features/FoodCost/foodCostModel";
 import { readSheets, saveSheet } from "../../features/FoodCost/foodCostStorage";
+import { readDefaults } from "../../features/Settings/defaultsStorage";
 import KitchenMode from "../../features/RecipeScaler/KitchenMode";
 import RecipeStart from "../../features/RecipeScaler/RecipeStart";
 import ScalerIngredients from "../../features/RecipeScaler/ScalerIngredients";
@@ -91,7 +92,10 @@ function RecipeScaler() {
 
   function getSheet() {
     const name = recipe.name.trim() || t.noName;
-    return recipeToSheet(recipe, result, {
+    const defaults = readDefaults();
+    // a recipe that doesn't come from a sheet takes the usual values
+    const sheet = recipe.sheet ?? { vat: defaults.vat, target: defaults.target || "30" };
+    return recipeToSheet({ ...recipe, sheet }, result, {
       name: t.sheet.name(name, portionsText).slice(0, 80),
       toTaste: t.sheet.toTaste,
     });

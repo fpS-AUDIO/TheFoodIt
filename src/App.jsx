@@ -6,6 +6,7 @@ import { Toaster } from "react-hot-toast";
 // REDUX (TOOLKIT)
 import { Provider } from "react-redux";
 import store from "./store/store";
+import { startTheme } from "./store/theme";
 
 // CUSTOM PAGE COMPONENTS
 import Homepage from "./pages/Homepage/Homepage";
@@ -28,10 +29,7 @@ import SpinnerFullPage from "./components/SpinnerFullPage/SpinnerFullPage";
 const Settings = lazy(() => import("./pages/Settings/Settings"));
 
 // Apply the theme before rendering
-document.body.setAttribute(
-  "data-theme",
-  store.getState().appLayout.darkMode ? "dark" : "light"
-);
+startTheme();
 
 const router = createBrowserRouter([
   {

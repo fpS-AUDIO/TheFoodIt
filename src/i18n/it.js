@@ -45,15 +45,6 @@ const it = {
 
   back: "Indietro",
 
-  settings: {
-    title: "Impostazioni",
-    dark: "Tema scuro",
-    deleteLabel: "Cancella tutti i dati salvati in questo browser",
-    deleteButton: "Cancella",
-    deleteConfirm:
-      "Vuoi cancellare tutti i dati e le preferenze salvati? L'operazione non si può annullare.",
-  },
-
   errors: {
     storage: "Non è stato possibile salvare i dati in questo browser.",
     storageFull: "La memoria del browser è piena: i dati non sono stati salvati.",

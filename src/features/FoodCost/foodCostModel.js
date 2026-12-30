@@ -229,6 +229,8 @@ export function convertOldCalculation(old) {
 }
 
 export const BACKUP_TYPE = "thefoodit-food-cost";
+// the one of the settings page, with the preferences too: the sheets are the same
+export const FULL_BACKUP_TYPE = "thefoodit-backup";
 
 export function createBackup(sheets) {
   return JSON.stringify(
@@ -242,7 +244,7 @@ export function createBackup(sheets) {
 export function readBackup(fileText) {
   try {
     const data = JSON.parse(fileText);
-    if (data?.type !== BACKUP_TYPE || !Array.isArray(data.sheets)) return null;
+    if (![BACKUP_TYPE, FULL_BACKUP_TYPE].includes(data?.type) || !Array.isArray(data.sheets)) return null;
     return data.sheets.map(cleanSheet).filter(Boolean);
   } catch {
     return null;

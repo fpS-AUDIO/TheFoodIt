@@ -9,5 +9,7 @@ export default defineConfig({
   define: {
     "process.env": {},
     global: {},
+    // shown in the settings page
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
   },
 });

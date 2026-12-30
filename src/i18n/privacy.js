@@ -32,7 +32,7 @@ const it = {
           list: [
             "Food cost: le schede che crei (piatto, ingredienti, quantità, scarti, prezzi, IVA, allergeni segnati e procedimento). Si salvano da sole mentre scrivi e puoi eliminarle una per una.",
             "Porzioni: la ricetta su cui stai lavorando (nome, ingredienti, dosi, teglie). Si salva da sola e puoi svuotarla quando vuoi.",
-            "Il tema che hai scelto (chiaro o scuro).",
+            "Le impostazioni: il tema (chiaro o scuro) e i valori abituali del food cost (IVA e obiettivo).",
             "Il fatto che hai chiuso l'avviso sulla privacy.",
           ],
         },
@@ -75,7 +75,7 @@ const it = {
       blocks: [
         {
           list: [
-            "Puoi cancellare in qualsiasi momento tutti i dati salvati dagli strumenti, dalla pagina [Impostazioni](/settings) o dalle impostazioni del browser.",
+            "Dalla pagina [Impostazioni](/settings) puoi vedere quante schede sono salvate, esportare un backup e cancellare i dati, in parte o tutti. Puoi farlo anche dalle impostazioni del browser.",
             "Il GDPR ti permette di chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati personali e di opporti al loro trattamento. I dati inseriti negli strumenti non arrivano a me, quindi non posso vederli né recuperarli.",
             "Per i dati trattati in base al legittimo interesse puoi opporti in qualsiasi momento, per motivi legati alla tua situazione.",
             "Per usare questi diritti scrivimi: ti rispondo entro un mese, come prevede il GDPR.",

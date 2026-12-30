@@ -26,6 +26,10 @@ export function deleteSheet(id, dispatch) {
   return writeSheets(readSheets().filter((item) => item.id !== id), dispatch);
 }
 
+export function deleteAllSheets() {
+  removeStorageItem(KEY);
+}
+
 export function importSheets(imported, dispatch) {
   const { sheets, changed } = mergeSheets(readSheets(), imported);
   return { sheets: writeSheets(sheets, dispatch), changed };

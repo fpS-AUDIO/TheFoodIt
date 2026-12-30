@@ -22,31 +22,11 @@ export const userAcceptedPrivacy = createAsyncThunk(
   }
 );
 
-// async thunk for handling to set in user's preference of theme (dark/light mode) in local storage / js object storage
-export const saveUserPreferenceTheme = createAsyncThunk(
-  "appLayout/saveUserPreferenceTheme",
-  async (preferenceTheme, { rejectWithValue, dispatch }) => {
-    try {
-      setStorageItem("TheFoodItUserIsDarkMode", preferenceTheme, dispatch);
-      return preferenceTheme;
-    } catch (error) {
-      dispatch(
-        setErrorMessage(t.errors.storage)
-      );
-      return rejectWithValue(error.message);
-    }
-  }
-);
-
 const initialState = {
   isUserAcceptedPrivacy:
     getStorageItem("TheFoodItUserAcceptedPrivacy") === true,
   errorMessage: "",
   secondsAutoRemoveError: 5,
-  // the user's choice or, without one, the theme of the device
-  darkMode:
-    getStorageItem("TheFoodItUserIsDarkMode") ??
-    window.matchMedia("(prefers-color-scheme: dark)").matches,
 };
 
 const appLayoutSlice = createSlice({
@@ -61,32 +41,6 @@ const appLayoutSlice = createSlice({
     clearErrorMessage(state) {
       state.errorMessage = "";
     },
-
-    setDarkMode(state, action) {
-      state.darkMode = action.payload;
-
-      const theme = state.darkMode ? "dark" : "light";
-      document.body.setAttribute("data-theme", theme);
-    },
-
-    deleteAllLocalData() {
-      try {
-        // Clear the local storage
-        localStorage.clear();
-
-        // Return to initial state if successful
-        return { ...initialState };
-      } catch (err) {
-        // Return to initial state with an error message if localStorage.clear() fails
-        return {
-          ...initialState,
-          errorMessage: t.errors.storageDelete,
-        };
-      } finally {
-        // Redirect to the homepage
-        window.location.href = "/";
-      }
-    },
   },
 
   // Define extra reducers for handling actions outside the slice's basic reducers
@@ -99,23 +53,11 @@ const appLayoutSlice = createSlice({
     builder.addCase(userAcceptedPrivacy.rejected, (state, action) => {
       state.errorMessage = action.payload; // Set the error message if the thunk fails
     });
-
-    builder.addCase(saveUserPreferenceTheme.fulfilled, (state, action) => {
-      state.darkMode = action.payload; // Ensure the state is updated with the saved preference
-    });
-    builder.addCase(saveUserPreferenceTheme.rejected, (state, action) => {
-      state.errorMessage = action.payload; // Handle any errors from the thunk
-    });
   },
 });
 
 // named exports actions
-export const {
-  setErrorMessage,
-  clearErrorMessage,
-  setDarkMode,
-  deleteAllLocalData,
-} = appLayoutSlice.actions;
+export const { setErrorMessage, clearErrorMessage } = appLayoutSlice.actions;
 
 // default export for the reducer
 export default appLayoutSlice.reducer;
