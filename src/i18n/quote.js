@@ -41,7 +41,7 @@ const it = {
     business: "Il tuo locale",
     businessContacts: "Contatti del locale",
     businessHint:
-      "Compaiono nel PDF: indirizzo, telefono, email e, se l'hai, P.IVA. Il prossimo preventivo li trova già scritti.",
+      "Servono per il PDF del cliente: nome, indirizzo e telefono, più email e P.IVA se le hai. Il prossimo preventivo li trova già scritti.",
   },
 
   guests: {
@@ -115,9 +115,11 @@ const it = {
     deposit: "Anticipo richiesto",
     minimum: "Ospiti minimi garantiti",
     confirmBy: "Numero definitivo entro il",
+    payment: "Come si paga",
+    paymentPlaceholder: "Es. bonifico alla conferma, saldo il giorno dell'evento",
     text: "Altre condizioni",
-    placeholder: "Es. modalità di pagamento, cosa succede in caso di disdetta...",
-    hint: "Acconto e caparra hanno effetti diversi per la legge. Per le regole su disdette e penali fatti aiutare da un professionista: qui il sito scrive solo quello che scrivi tu.",
+    placeholder: "Es. cosa succede in caso di disdetta, orario di chiusura, costo delle ore extra...",
+    hint: "Un preventivo firmato può valere come contratto. Acconto e caparra hanno effetti diversi: scrivi quale dei due chiedi. Per disdette e penali fatti aiutare da un professionista: il sito riporta solo quello che scrivi tu.",
   },
 
   results: {
@@ -155,6 +157,8 @@ const it = {
     error: food.pdf.error,
     characters: food.pdf.characters,
     needGuests: "Scrivi quanti adulti ci sono.",
+    needBusiness:
+      "Scrivi nome e contatti del tuo locale: il cliente deve sapere chi gli fa l'offerta.",
     needPrice: "Scrivi il prezzo per adulto.",
     needVat: "Scrivi l'IVA, oppure 0 se non la applichi: nel preventivo deve essere chiara.",
     needComplete: "Completa o togli le voci segnate prima di creare il PDF.",
@@ -172,13 +176,15 @@ const it = {
     conditions: "Condizioni",
     withVat: "I prezzi comprendono l'IVA.",
     finalPrice: "I prezzi indicati sono finali.",
+    payment: (value) => `Pagamento: ${value.replace(/\.$/, "")}.`,
     expires: (date) => `Offerta valida fino al ${date}.`,
     deposit: (share, amount) => `Anticipo richiesto alla conferma: ${share}%, pari a ${amount} €.`,
     minimum: (count) => `Numero minimo di ospiti garantito: ${count}.`,
     confirmBy: (date) => `Numero definitivo degli ospiti da comunicare entro il ${date}.`,
     allergens:
       "Allergie e intolleranze: chiedete al locale le informazioni sugli allergeni prima della conferma.",
-    clientFooter: "Preventivo: non è una fattura né un documento fiscale.",
+    clientFooter:
+      "Preventivo, non è un documento fiscale. Offerta del locale indicato sopra, impaginata con thefoodit.com",
     signature: "Data e firma per accettazione: ______________________________",
     people: "Ospiti",
     peopleText: ({ adults, children, staff }) =>
@@ -249,6 +255,22 @@ const it = {
       question2: "Perché con meno ospiti il margine scende?",
       answer2:
         "Personale, sala e musica costano uguale anche se vengono in meno, quindi pesano di più su ogni ospite. Per questo conviene chiedere un numero minimo garantito.",
+    },
+    {
+      question: "Che cosa conviene scrivere nelle condizioni?",
+      answer:
+        "Controlla questi punti:\n1. Come e quando si paga.\n2. Se la somma richiesta è un acconto o una caparra.\n3. Che cosa succede se il cliente disdice o cambia data, e che cosa succede se devi annullare tu.\n4. Entro quando si può cambiare il numero degli ospiti.\n5. A che ora finisce il servizio e quanto costano le ore in più.\n6. Chi risponde di danni, oggetti lasciati e fornitori portati dal cliente.\n7. Se c'è musica, chi si occupa di SIAE e permessi.",
+      question2: "Che cosa dice la legge?",
+      answer2:
+        "In breve, per i clienti privati: prima di impegnarsi devono conoscere nome, indirizzo e telefono di chi vende, che cosa comprende il servizio, il prezzo totale con le imposte e come si paga (Codice del consumo, art. 48). Il contratto si conclude quando chi ha fatto l'offerta viene a sapere che è stata accettata (Codice civile, art. 1326). Alcune condizioni a tuo favore, come i limiti di responsabilità, valgono solo se approvate in modo specifico per iscritto (art. 1341). Non è una consulenza: fai preparare un modello di condizioni a un professionista e riusalo.",
+    },
+    {
+      question: "Il cliente può ripensarci dopo aver firmato?",
+      answer:
+        "Dipende da che cosa avete scritto. Per i contratti fatti a distanza o fuori dal locale, il diritto di ripensamento dei consumatori non vale per i servizi di catering e del tempo libero con una data precisa (Codice del consumo, art. 59, lettera n).",
+      question2: "E se il cliente è un'azienda?",
+      answer2:
+        "Le tutele dei consumatori non si applicano allo stesso modo: contano ancora di più le condizioni scritte. In caso di dubbio chiedi a un professionista prima di firmare.",
     },
     {
       question: "Dove finiscono i dati dei miei clienti?",

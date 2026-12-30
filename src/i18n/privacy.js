@@ -32,7 +32,7 @@ const it = {
           list: [
             "Food cost: le schede che crei (piatto, ingredienti, quantità, scarti, prezzi, IVA, allergeni segnati e procedimento). Si salvano da sole mentre scrivi e puoi eliminarle una per una.",
             "Beverage cost: le schede delle bevande (nome, prodotti, dosi, prezzo e contenuto delle confezioni, sfrido, prezzi, IVA, allergeni segnati e preparazione). Anche queste si salvano da sole e puoi eliminarle una per una.",
-            "Preventivi: evento, ospiti, menu, extra, prezzi, condizioni, i dati del locale e, se li scrivi, nome e contatti del cliente.",
+            "Preventivi: evento, ospiti, menu, extra, prezzi, condizioni, nome e contatti del locale e, se li scrivi, nome e contatti del cliente.",
             "Porzioni: la ricetta su cui stai lavorando (nome, ingredienti, dosi, teglie). Si salva da sola e puoi svuotarla quando vuoi.",
             "Le impostazioni: il tema (chiaro o scuro) e i valori abituali (IVA e obiettivi di food cost e beverage cost).",
             "Il fatto che hai chiuso l'avviso sulla privacy.",

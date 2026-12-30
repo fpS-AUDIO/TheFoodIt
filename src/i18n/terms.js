@@ -12,7 +12,7 @@ const it = {
           list: [
             "Gli strumenti sono gratuiti, senza registrazione e senza pubblicità.",
             "I risultati sono stime: controllali prima di usarli.",
-            "Il sito non sostituisce il commercialista o chi segue la sicurezza alimentare del tuo locale.",
+            "Il sito non sostituisce il commercialista, l'avvocato o chi segue la sicurezza alimentare del tuo locale.",
           ],
         },
       ],
@@ -33,8 +33,8 @@ const it = {
     {
       title: "Preventivi per eventi",
       blocks: [
-        "I Preventivi aiutano a preparare un'offerta, ma prezzi, IVA e condizioni li decidi e li controlli tu prima di inviarla. Il PDF non è una fattura né un documento fiscale.",
-        "Il sito non fornisce clausole contrattuali: per acconti, caparre, disdette e penali rivolgiti a un professionista. TheFoodIt non partecipa agli accordi tra te e il cliente.",
+        "I Preventivi aiutano a preparare un'offerta, ma prezzi, IVA e condizioni li decidi e li controlli tu prima di inviarla. Il PDF non è una fattura né un documento fiscale, ma se il cliente lo accetta può valere come contratto.",
+        "Le indicazioni sulle condizioni e sulle norme sono informazioni generali, non una consulenza legale. Il sito non fornisce clausole contrattuali: per acconti, caparre, disdette e penali rivolgiti a un professionista. Chi fa l'offerta sei tu: TheFoodIt non partecipa agli accordi tra te e il cliente.",
       ],
     },
     {

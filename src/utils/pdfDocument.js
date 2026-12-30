@@ -39,7 +39,9 @@ export function fileSlug(name) {
     .slice(0, 50);
 }
 
-export async function createPdf({ kind, title, info }) {
+// hasLogo: false for what goes to the customers of the user, who must not think
+// that the offer comes from TheFoodIt
+export async function createPdf({ kind, title, info, hasLogo = true }) {
   const doc = new jsPDF({ compress: true });
   let y = PAGE.margin;
   let hasUnknownCharacters = false;
@@ -64,8 +66,8 @@ export async function createPdf({ kind, title, info }) {
 
   // ----- head -----
   try {
-    const logo = await loadLogo();
-    doc.addImage(logo.data, "JPEG", RIGHT - 34, y - 6, 34, 34 * logo.ratio);
+    const logo = hasLogo && (await loadLogo());
+    if (logo) doc.addImage(logo.data, "JPEG", RIGHT - 34, y - 6, 34, 34 * logo.ratio);
   } catch {
     // without the logo the sheet is still useful
   }

@@ -33,6 +33,7 @@ const getTitle = (quote) => quote.name.trim() || t.noName;
 export async function createClientPdf(quote, result) {
   const offer = getClientOffer(quote, result);
   const pdf = await createPdf({
+    hasLogo: false,
     kind: text.clientKind,
     title: getTitle(quote),
     info: getInfo(quote, result.guests),
@@ -88,6 +89,7 @@ export async function createClientPdf(quote, result) {
   pdf.text(
     [
       result.vat > 0 ? text.withVat : text.finalPrice,
+      quote.payment.trim() && text.payment(quote.payment.trim()),
       quote.expires && text.expires(formatDate(quote.expires)),
       deposit > 0 &&
         deposit <= 100 &&

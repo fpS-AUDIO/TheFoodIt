@@ -69,6 +69,7 @@ export function createQuote(values = {}) {
     deposit: "",
     minimum: "",
     confirmBy: "",
+    payment: "",
     terms: "",
     ...values,
   };
@@ -79,6 +80,7 @@ export function createNextQuote(last) {
   return createQuote({
     business: last?.business ?? "",
     businessContacts: last?.businessContacts ?? "",
+    payment: last?.payment ?? "",
     terms: last?.terms ?? "",
     vat: last?.vat ?? "",
     childShare: last?.childShare ?? "50",
@@ -349,6 +351,7 @@ export function cleanQuote(data) {
       )
     ),
     diets: text(data.diets, 500),
+    payment: text(data.payment, 200),
     terms: text(data.terms, 3000),
     menu: menu.length ? menu : [createMenuItem()],
     extras: extras.length ? extras : [createExtra()],

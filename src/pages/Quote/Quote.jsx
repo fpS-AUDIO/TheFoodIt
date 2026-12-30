@@ -120,6 +120,10 @@ function Quote() {
       );
       return stop(t.pdf.needComplete, `name-${row.id}`);
     }
+    // who sells has to say who and where it is (Codice del consumo, art. 48)
+    if (!isStaff && !quote.business.trim()) return stop(t.pdf.needBusiness, "business");
+    if (!isStaff && !quote.businessContacts.trim())
+      return stop(t.pdf.needBusiness, "businessContacts");
     if (!isStaff && result.price === null) return stop(t.pdf.needPrice, "price");
     if (!isStaff && result.vat === null) return stop(t.pdf.needVat, "vat");
     try {
@@ -235,6 +239,12 @@ function Quote() {
               {input("deposit", terms.deposit, { suffix: "%" })}
               {input("minimum", terms.minimum)}
               {input("confirmBy", terms.confirmBy, { type: "date" })}
+              {input("payment", terms.payment, {
+                type: "text",
+                maxLength: 200,
+                placeholder: terms.paymentPlaceholder,
+                className: styles.full,
+              })}
               {input("terms", terms.text, {
                 rows: 5,
                 maxLength: 3000,
