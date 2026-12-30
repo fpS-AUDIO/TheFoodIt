@@ -1,6 +1,6 @@
 // EXTERNAL LIBRARIES
 import { Suspense, lazy } from "react";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 // REDUX (TOOLKIT)
@@ -13,9 +13,6 @@ import Homepage from "./pages/Homepage/Homepage";
 // LAZY LOADING PAGES
 const FoodCost = lazy(() => import("./pages/FoodCost/FoodCost"));
 const MeatCuts = lazy(() => import("./pages/MeatCuts/MeatCuts"));
-const KcalCalculator = lazy(() =>
-  import("./pages/KcalCalculator/KcalCalculator")
-);
 const RecipeScaler = lazy(() => import("./pages/RecipeScaler/RecipeScaler"));
 const About = lazy(() => import("./pages/About/About"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy/PrivacyPolicy"));
@@ -28,12 +25,6 @@ import MainContent from "./components/MainContent/MainContent";
 import SpinnerFullPage from "./components/SpinnerFullPage/SpinnerFullPage";
 
 // CUSTOM FEATURE COMPONENTS
-const KcalStats = lazy(() =>
-  import("./features/KcalCalculator/KcalStats/KcalStats")
-);
-const KcalCalculatorForm = lazy(() =>
-  import("./features/KcalCalculator/KcalCalculatorForm/KcalCalculatorForm")
-);
 const Settings = lazy(() => import("./pages/Settings/Settings"));
 
 // Apply the theme before rendering
@@ -68,25 +59,6 @@ const router = createBrowserRouter([
           {
             element: <MeatCuts />,
             path: "/tagli-di-carne",
-          },
-          {
-            element: <KcalCalculator />,
-            path: "/kcalcalculator",
-            children: [
-              {
-                // opening the page shows the form at once
-                index: true,
-                element: <Navigate to="/kcalcalculator/calculator" replace />,
-              },
-              {
-                element: <KcalStats />,
-                path: "/kcalcalculator/stats",
-              },
-              {
-                element: <KcalCalculatorForm />,
-                path: "/kcalcalculator/calculator",
-              },
-            ],
           },
           {
             element: <RecipeScaler />,

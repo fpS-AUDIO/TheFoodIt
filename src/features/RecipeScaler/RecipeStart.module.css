@@ -1,0 +1,64 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buttons > select,
+.buttons > button:not([type="submit"]) {
+  min-height: 4.8rem;
+  padding: 0.6rem 1.6rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-light--2);
+  background-color: var(--color-dark--1);
+  border: 0.1rem solid var(--color-control);
+  border-radius: var(--border-radius--standard);
+  cursor: pointer;
+}
+
+.buttons > select {
+  max-width: 100%;
+}
+
+.buttons > button:not([type="submit"]):hover {
+  background-color: var(--color-dark--0);
+}
+
+.paste {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.6rem;
+  padding: 1.6rem;
+  background-color: var(--color-dark--1);
+  border: 0.1rem solid var(--color-dark--0);
+  border-radius: 0.4rem;
+}
+
+.paste label {
+  font-weight: 700;
+}
+
+.paste textarea {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--color-light--3);
+  background-color: var(--color-dark--2);
+  border: 0.1rem solid var(--color-control);
+  border-radius: var(--border-radius--standard);
+  resize: vertical;
+}
+
+.paste textarea::placeholder {
+  color: var(--color-light--0);
+  opacity: 1;
+}
+
+.paste p {
+  max-width: 68ch;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-light--1);
+}

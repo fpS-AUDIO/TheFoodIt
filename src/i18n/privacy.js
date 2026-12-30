@@ -31,14 +31,14 @@ const it = {
         {
           list: [
             "Food cost: le schede che crei (piatto, ingredienti, quantità, scarti, prezzi, IVA, allergeni segnati e procedimento). Si salvano da sole mentre scrivi e puoi eliminarle una per una.",
-            "Calcolo calorie: i dati che inserisci (sesso, altezza, peso, età, livello di attività e obiettivo).",
+            "Porzioni: la ricetta su cui stai lavorando (nome, ingredienti, dosi, teglie). Si salva da sola e puoi svuotarla quando vuoi.",
             "Il tema che hai scelto (chiaro o scuro).",
             "Il fatto che hai chiuso l'avviso sulla privacy.",
           ],
         },
-        "Ricalcolo porzioni e Tagli di carne non salvano quello che scrivi. Se premi \"Usa in ricetta\", nome del taglio, scarto e prezzo entrano nella scheda del Food cost. I PDF e i file di backup vengono creati sul tuo dispositivo: decidi tu dove conservarli e a chi darli. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
+        "Tagli di carne non salva quello che scrivi. Se premi \"Usa in ricetta\", nome del taglio, scarto e prezzo entrano nella scheda del Food cost. I PDF e i file di backup vengono creati sul tuo dispositivo: decidi tu dove conservarli e a chi darli. Se la memoria locale non è disponibile, i dati restano solo finché non chiudi o ricarichi la pagina.",
         "Questa memoria serve solo a darti le funzioni che chiedi. Per questo uso tecnico la legge italiana richiede di informarti, ma non il tuo consenso (art. 122 del Codice privacy).",
-        "Peso, altezza ed età possono dire qualcosa sulla tua salute. Se usi un dispositivo condiviso, cancellali quando hai finito con il pulsante \"Cancella questi dati\" nei risultati. Fai attenzione anche a chi dai il PDF.",
+        "Il sito non chiede dati sulla salute. Il vecchio Calcolo calorie è stato eliminato: se l'avevi usato, i dati rimasti in questo browser vengono cancellati da soli alla prima visita.",
         "Questi dati non vengono inviati a me né ad altre aziende. Restano nel tuo browser finché non li cancelli. Chi usa lo stesso dispositivo e lo stesso browser potrebbe vederli.",
       ],
     },
@@ -87,7 +87,7 @@ const it = {
     {
       title: "Minori",
       blocks: [
-        "Il sito non è rivolto ai bambini. Il Calcolo calorie è solo per adulti (18 anni o più).",
+        "Il sito non è rivolto ai bambini.",
       ],
     },
     {

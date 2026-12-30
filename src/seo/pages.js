@@ -10,7 +10,7 @@ export const pages = [
     lang: "it",
     title: "Calcolo food cost gratis per chef e ristoratori | TheFoodIt",
     description:
-      "Calcola il food cost dei tuoi piatti e scarica la scheda in PDF. Strumenti gratuiti creati da uno chef professionista, anche per porzioni e calorie.",
+      "Calcola il food cost dei tuoi piatti e scarica la scheda in PDF. Strumenti gratuiti creati da uno chef professionista, anche per porzioni e tagli di carne.",
   },
   {
     path: "/foodcost",
@@ -31,14 +31,7 @@ export const pages = [
     lang: "it",
     title: "Ricalcolo porzioni e dosi delle ricette | TheFoodIt",
     description:
-      "Adatta le dosi di una ricetta al numero di porzioni che ti serve. Gratis, senza registrazione e con un PDF da portare in cucina.",
-  },
-  {
-    path: "/kcalcalculator",
-    lang: "it",
-    title: "Calcolo calorie giornaliere: BMR e TDEE | TheFoodIt",
-    description:
-      "Stima BMI, metabolismo basale, fabbisogno calorico giornaliero e macronutrienti. Solo per adulti: sono stime generali, non un consiglio medico.",
+      "Ricalcola le dosi di una ricetta per porzioni, per teglia o per l'ingrediente che hai. Incolla la ricetta, vedi subito le nuove dosi e scarica il PDF.",
   },
   {
     path: "/about",

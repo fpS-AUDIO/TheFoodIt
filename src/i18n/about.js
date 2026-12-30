@@ -7,7 +7,7 @@ const it = {
     {
       title: "Che cos'è TheFoodIt",
       text: [
-        "Una piccola raccolta di strumenti gratuiti per chef, cuochi e appassionati di cucina. Ti aiuta con i conti di tutti i giorni: food cost, tagli di carne, porzioni e stima delle calorie.",
+        "Una piccola raccolta di strumenti gratuiti per chef, cuochi e appassionati di cucina. Ti aiuta con i conti di tutti i giorni: food cost, tagli di carne e porzioni.",
       ],
     },
     {

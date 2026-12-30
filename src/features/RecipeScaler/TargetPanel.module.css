@@ -1,0 +1,151 @@
+.panel {
+  --side: 2rem;
+  display: grid;
+  gap: 1.6rem;
+  padding: var(--side);
+  background-color: var(--color-dark--1);
+  border: 0.1rem solid var(--color-dark--0);
+  border-radius: 0.4rem;
+}
+
+.panel h2 {
+  padding-bottom: 1.2rem;
+  font-size: 2.6rem;
+  border-bottom: 0.3rem solid var(--color-light--3);
+}
+
+.panel input,
+.panel select {
+  background-color: var(--color-dark--2);
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+}
+
+.modes button {
+  min-height: 4.4rem;
+  padding: 0.6rem 0.4rem;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-light--2);
+  background: none;
+  border: 0.1rem solid var(--color-control);
+  cursor: pointer;
+}
+
+.modes button + button {
+  border-left: 0;
+}
+
+.modes button:first-child {
+  border-radius: var(--border-radius--standard) 0 0 var(--border-radius--standard);
+}
+
+.modes button:last-child {
+  border-radius: 0 var(--border-radius--standard) var(--border-radius--standard) 0;
+}
+
+.modes button[aria-pressed="true"] {
+  color: var(--on-brand);
+  background-color: var(--color-brand-darkest);
+}
+
+/* the most used field: easy to read from a distance */
+.panel .wanted input {
+  height: 6.4rem;
+  font-family: var(--font-title);
+  font-size: 3.6rem;
+  font-weight: 700;
+}
+
+.fields,
+.pan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  align-items: end;
+  min-width: 0;
+}
+
+.pan {
+  border: 0;
+}
+
+.pan legend {
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
+
+.full,
+.fields .hint {
+  grid-column: 1 / -1;
+}
+
+.hint {
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-light--1);
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  min-height: 8.8rem;
+  margin: 0 calc(-1 * var(--side));
+  padding: 1.4rem var(--side);
+  line-height: 1.4;
+  color: #1d1a08;
+  background-color: var(--color-yolk);
+}
+
+.bandLabel strong {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.big {
+  font-family: var(--font-title);
+  font-size: 5.6rem;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.big::before {
+  content: "× ";
+}
+
+.lines {
+  font-variant-numeric: tabular-nums;
+}
+
+.lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 0.4rem 0;
+}
+
+.lines dd {
+  font-weight: 700;
+}
+
+.lines + .hint {
+  margin-top: -1.2rem;
+}
+
+.warning {
+  font-weight: 500;
+  color: var(--color-delete--1);
+}
+
+.advice {
+  padding-top: 1.4rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  border-top: 0.1rem solid var(--color-dark--0);
+}

@@ -12,7 +12,7 @@ const it = {
           list: [
             "Gli strumenti sono gratuiti, senza registrazione e senza pubblicità.",
             "I risultati sono stime: controllali prima di usarli.",
-            "Il sito non sostituisce il commercialista, il medico, il dietista o chi segue la sicurezza alimentare del tuo locale.",
+            "Il sito non sostituisce il commercialista o chi segue la sicurezza alimentare del tuo locale.",
           ],
         },
       ],
@@ -43,10 +43,10 @@ const it = {
       ],
     },
     {
-      title: "Calorie e salute",
+      title: "Ricalcolo porzioni",
       blocks: [
-        "Il Calcolo calorie è solo per adulti e dà stime generali a scopo informativo. Non serve a diagnosticare, prevenire, controllare o curare malattie e non fornisce diete personalizzate.",
-        "Non usarlo in gravidanza o allattamento, se hai o pensi di avere un disturbo alimentare, o se hai una malattia o una condizione che influisce su peso, altezza o alimentazione. In questi casi, e prima di cambiare alimentazione, parla con un medico o un dietista.",
+        "Le nuove dosi sono una proporzione matematica. Sale, spezie, lieviti, addensanti, liquidi e tempi di cottura possono richiedere una correzione: assaggia e controlla prima di preparare grandi quantità.",
+        "Se incolli una ricetta, controlla che ingredienti e dosi siano stati letti bene e usa solo testi che hai il diritto di usare.",
       ],
     },
     {

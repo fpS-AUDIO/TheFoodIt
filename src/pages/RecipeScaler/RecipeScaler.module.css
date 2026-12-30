@@ -1,139 +1,161 @@
-/* ----- MAIN STYLES ----- */
+.page {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(2.8rem, 4vw, 4.8rem) var(--gutter) 0;
+}
 
-.formContainer {
+.intro {
+  max-width: 68ch;
+  margin-bottom: 2.4rem;
+  font-size: 1.7rem;
+  color: var(--color-light--1);
+}
+
+.intro h1 {
+  margin-bottom: 1rem;
+}
+
+/* phones: recipe, how much, ingredients with the new doses, buttons */
+.columns {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  min-height: 80vh;
-  max-width: 50rem;
-  margin: 1.2rem auto;
-  padding: var(--padding--medium);
-  /* background-color: violet; */
+  gap: 3.2rem;
+  margin-top: 3.2rem;
 }
 
-.formContainer > :last-child {
-  margin-top: auto;
+.side {
+  display: contents;
 }
 
-.title {
-  color: var(--color-light--2);
-  font-size: 2.4rem;
-  font-weight: 800;
+.recipe {
+  order: 1;
 }
 
-.titleSecondary {
-  margin-top: 0.6rem;
-  font-family: inherit;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--color-light--0);
-  font-size: 1.6rem;
-  font-weight: 800;
-  padding-bottom: var(--padding--medium);
+.target {
+  order: 2;
+  scroll-margin-top: 8rem;
 }
 
-/* ----- INPUTS ----- */
-
-.inputNumber {
-  width: 100%;
-  padding: 0.6rem 1.2rem;
-
-  background-color: var(--color-dark--2);
-
-  font-family: inherit;
-  font-size: 1.6rem;
-  color: var(--color-light--3);
-
-  border: 0.1rem solid var(--color-control);
-  border-radius: var(--border-radius--standard);
-
-  transition: all 0.3s ease;
+.ingredients {
+  order: 3;
 }
 
-.inputNumber:focus {
-  outline: none;
-  border: 0.2rem solid var(--color-brand-darkest);
-  background-color: var(--color-dark--2);
-}
-
-.inputNumber::-webkit-input-placeholder {
-  color: var(--color-light--0);
-}
-
-/* ----- RECIPE HEADER ----- */
-
-.recipeHeader {
+.actions {
+  order: 4;
   display: grid;
-  grid-auto-flow: row;
-  grid-template-columns: auto 1fr;
-  column-gap: var(--padding--standard);
-  align-items: center;
-  justify-items: start;
+  gap: 1rem;
+}
+
+.actions p {
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-light--1);
+}
+
+.section {
+  min-width: 0;
+}
+
+.section h2 {
+  padding-top: 1.4rem;
   margin-bottom: 1.6rem;
-}
-.recipeHeader .inputNumber {
-  max-width: 8rem;
-}
-
-.recipeHeader label {
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-size: 2.6rem;
+  border-top: 0.3rem solid var(--color-light--3);
 }
 
-/* ----- RECIPE BODY ----- */
-.recipeForm {
-  margin-bottom: 8rem;
+.fields {
+  display: grid;
+  gap: 1.6rem 1.2rem;
 }
 
-.ingredientsRowWrapper {
-  border-radius: var(--border-radius--standard);
-  overflow: hidden;
-  margin-bottom: 0.6rem;
+.hint {
+  max-width: 68ch;
+  margin: -0.6rem 0 1.6rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--color-light--1);
 }
 
-/* ----- RECIPE FOOTER ----- */
-
-.recipeFooter {
+/* the result stays in sight while scrolling the ingredients */
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
   display: flex;
-  flex-flow: column nowrap;
-}
-.footerBtnBox {
-  margin-bottom: 3.6rem;
-  display: grid;
-  grid-auto-flow: row;
-  grid-template-columns: 1fr auto;
-  column-gap: 1.2rem;
-}
-
-.footerSubmitBtnBox {
-  display: grid;
-  grid-auto-flow: row;
-  grid-template-columns: auto 1fr;
-  column-gap: var(--padding--standard);
   align-items: center;
-  justify-items: start;
-  margin-bottom: 1.2rem;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin: 2.4rem calc(-1 * var(--gutter)) 0;
+  padding: 1rem var(--gutter);
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  color: #1d1a08;
+  background-color: var(--color-yolk);
+  box-shadow: 0 -0.6rem 1.6rem rgba(0, 0, 0, 0.18);
 }
 
-.recipeFooter .inputNumber {
-  max-width: 8rem;
+.bar a {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: inherit;
+  text-decoration: none;
 }
 
-.recipeFooter label {
-  font-size: 1.6rem;
-  font-weight: 600;
+.bar span {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 400;
+  text-decoration: underline;
 }
 
-/* ----- DESKTOP MEDIA QUERIES ----- */
+.bar button {
+  min-height: 4.4rem;
+  padding: 0.6rem 1.6rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background-color: #1d1a08;
+  border: 0;
+  border-radius: var(--border-radius--standard);
+  cursor: pointer;
+}
 
-@media (min-width: 600px) {
-  .formContainer {
-    max-width: 60rem;
+.bar :focus-visible {
+  outline-color: #1d1a08 !important;
+}
+
+@media (min-width: 700px) {
+  .fields {
+    grid-template-columns: 2fr 1fr;
   }
 }
 
-@media (min-width: 1200px) {
-  .formContainer {
-    max-width: 70rem;
+/* ----- PC: recipe on the left, target always visible on the right ----- */
+
+@media (min-width: 1100px) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36rem;
+    grid-template-rows: auto 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .side {
+    position: sticky;
+    top: 8rem;
+    display: grid;
+    grid-row: 1 / 3;
+    grid-column: 2;
+    gap: 2rem;
+    max-height: calc(100vh - 9.6rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-control) transparent;
+  }
+
+  .bar {
+    display: none;
   }
 }

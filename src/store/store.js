@@ -3,8 +3,6 @@ import { configureStore } from "@reduxjs/toolkit";
 // default imports of reducers
 import appLayoutReducer from "./slices/appLayoutSlice";
 import navigationReducer from "./slices/navigationSlice";
-import kcalCalculatorReducer from "./slices/kcalCalculatorSlice";
-import recipeScalerReducer from "./slices/recipeScalerSlice";
 
 /* ----- configureStore() automatically:
 - combine the reducers
@@ -19,8 +17,6 @@ const store = configureStore({
   reducer: {
     appLayout: appLayoutReducer,
     navigation: navigationReducer,
-    kcalCalculator: kcalCalculatorReducer,
-    recipeScaler: recipeScalerReducer,
   },
 });
 

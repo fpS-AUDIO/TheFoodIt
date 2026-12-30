@@ -1,250 +1,283 @@
 import styles from "./RecipeScaler.module.css";
-
-import { useCallback, useMemo, useState } from "react";
-
-import { useDispatch, useSelector } from "react-redux";
-import {
-  clearErrorMessage,
-  setErrorMessage,
-} from "../../store/slices/appLayoutSlice";
-
-import {
-  validatePortionsFields,
-  validateIngredientsScalerSubmit,
-  recalcNewIngredientsQuantities,
-} from "./recipeScalerHelpers";
-
-import {
-  setIsUserSubmittedRecipeScaler,
-  updateRecipeScalerIngredients,
-  updateRecipeScalerTotPortions,
-} from "../../store/slices/recipeScalerSlice";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 // general components
-import FeatureIntro from "../../components/FeatureIntro/FeatureIntro";
 import Button from "../../components/Button/Button";
-import NumberInput from "../../components/NumberInput/NumberInput";
 import Disclairmer from "../../components/Disclairmer/Disclairmer";
+import NumberInput from "../../components/NumberInput/NumberInput";
+
+// feature components
+import Field from "../../features/FoodCost/Field";
+import { calculateSheet } from "../../features/FoodCost/foodCostModel";
+import { readSheets, saveSheet } from "../../features/FoodCost/foodCostStorage";
+import KitchenMode from "../../features/RecipeScaler/KitchenMode";
+import RecipeStart from "../../features/RecipeScaler/RecipeStart";
+import ScalerIngredients from "../../features/RecipeScaler/ScalerIngredients";
+import TargetPanel from "../../features/RecipeScaler/TargetPanel";
+import { formatFactor, formatScaled } from "../../features/RecipeScaler/formatScaled";
+import {
+  calculateRecipe,
+  cleanRecipe,
+  createItem,
+  createRecipe,
+  isRecipeEmpty,
+  recipeFromSheet,
+  recipeToSheet,
+} from "../../features/RecipeScaler/scalerModel";
+import { readRecipe, saveRecipe } from "../../features/RecipeScaler/scalerStorage";
 
 // texts
 import t from "../../i18n/recipeScaler";
+import { formatNumber } from "../../i18n";
+import { unitName } from "../../i18n/units";
 
-// feature components
-import RecipeIngredientsRow from "../../features/RecipeScaler/RecipeIngredientsRow/RecipeIngredientsRow";
-import RecipeScalerResults from "../../features/RecipeScaler/RecipeScalerResults/RecipeScalerResults";
-
-const units = ["ml", "l", "g", "kg", "piece", "tsp", "tbsp"];
-
+// How it works: "recipe" is what the user writes. Every change recalculates the
+// doses at once (scalerModel.js) and is saved in the browser (scalerStorage.js).
 function RecipeScaler() {
   const dispatch = useDispatch();
-  const recipeScaler = useSelector((store) => store.recipeScaler);
+  const navigate = useNavigate();
+  const [recipe, setRecipe] = useState(readRecipe);
+  const [sheets] = useState(readSheets);
+  const [isWeighing, setIsWeighing] = useState(false);
 
-  const initialState = useMemo(
-    () => ({
-      initialQuantityPortions: "",
-      desiredQuantityPortions: "",
-      ingredients: [
-        { name: "", quantity: "", unit: units[0] },
-        { name: "", quantity: "", unit: units[0] },
-      ],
-    }),
-    []
-  ); // No dependencies, so the object is created only once
+  const result = useMemo(() => calculateRecipe(recipe), [recipe]);
+  const isReady = result.factor !== null && result.count > 0 && result.missing === 0;
+  const isEmpty = isRecipeEmpty(recipe);
+  const portionsText =
+    result.portions === null
+      ? null
+      : t.result.portions(formatNumber(result.portions, 0, 1));
 
-  // component's local state containing recipe object
-  const [recipeData, setRecipeData] = useState(initialState);
+  // ----- saving -----
 
-  // function for controlled elements
-  const handleChange = useCallback(function (e) {
-    // destructure from event
-    const { name, value } = e.target;
+  const isFirstRef = useRef(true);
+  useEffect(() => {
+    if (isFirstRef.current) {
+      isFirstRef.current = false;
+      return;
+    }
+    saveRecipe(recipe, dispatch);
+  }, [recipe, dispatch]);
 
-    // update local state object
-    setRecipeData((currentState) => ({
-      ...currentState,
-      [name]: value,
-    }));
-  }, []); // No dependencies, so the function is created only once
+  // ----- changes -----
 
-  // function for <RecipeIngredientsRow/> component controlled elements
-  const handleIngredientChange = useCallback(
-    function (index, e) {
-      // destructure the name and value from the event target
-      const { name, value } = e.target;
+  const change = (values) => setRecipe((current) => ({ ...current, ...values }));
 
-      // map over the current ingredients array
-      const newIngredients = recipeData.ingredients.map((ingredient, i) => {
-        // Check if the current index matches the provided index
-        if (i === index) {
-          // return a new ingredient object with the updated field
-          return { ...ingredient, [name]: value };
-        }
-        // for other ingredients, return them unchanged
-        return ingredient;
-      });
+  // before losing what is on the screen
+  const canReplace = () => isEmpty || window.confirm(t.start.replaceConfirm);
 
-      // update the recipeData state with the new ingredients array
-      setRecipeData((currentState) => ({
-        ...currentState,
-        ingredients: newIngredients,
-      }));
-    },
-    [recipeData.ingredients]
-  ); // Dependencies array includes recipeData.ingredients
+  function handleOpen(sheet) {
+    if (!sheet || !canReplace()) return;
+    setRecipe({ ...recipeFromSheet(sheet), wanted: recipe.wanted });
+  }
 
-  // function adds more <RecipeIngredientsRow/> components and updates local state
-  const addIngredient = useCallback(function (e) {
-    e.preventDefault();
-    // use a functional update to ensure we work with the most recent state
-    setRecipeData((prevState) => ({
-      ...prevState,
-      ingredients: [
-        ...prevState.ingredients,
-        { name: "", quantity: "", unit: units[0] },
-      ],
-    }));
-  }, []); // No dependencies, so the function is created only once
-
-  const removeLastIngredient = useCallback(
-    function (e) {
-      e.preventDefault();
-      // guard clause to leave at least one ingredient
-      if (recipeData.ingredients.length <= 1) return;
-      // update state by removing only the last ingredient
-      setRecipeData((prevState) => ({
-        ...prevState,
-        ingredients: prevState.ingredients.slice(0, -1),
-      }));
-    },
-    [recipeData.ingredients]
-  ); // Dependencies array includes recipeData.ingredients
-
-  // function controls submit process
-  const handleSubmit = useCallback(
-    function (e) {
-      e.preventDefault();
-
-      // first remove error message to be sure
-      dispatch(clearErrorMessage());
-
-      // validations
-      const isValid1 = validatePortionsFields(
-        Number(recipeData.initialQuantityPortions),
-        Number(recipeData.desiredQuantityPortions)
+  function handlePaste(items) {
+    setRecipe((current) => {
+      const written = current.ingredients.filter(
+        ({ name, quantity }) => name.trim() || quantity
       );
-      if (!isValid1) {
-        dispatch(
-          setErrorMessage(
-            t.errors.portions
-          )
-        );
-        return;
-      }
+      return { ...current, ingredients: [...written, ...items.map(createItem)] };
+    });
+  }
 
-      const isValid2 = validateIngredientsScalerSubmit(recipeData.ingredients);
-      if (!isValid2) {
-        dispatch(
-          setErrorMessage(
-            t.errors.ingredients
-          )
-        );
-        return;
-      }
+  function handleClear() {
+    if (window.confirm(t.start.clearConfirm)) setRecipe(createRecipe());
+  }
 
-      // calculate new ingredients
-      const updatedIngredients = recalcNewIngredientsQuantities(
-        recipeData.ingredients,
-        Number(recipeData.initialQuantityPortions),
-        Number(recipeData.desiredQuantityPortions)
-      );
+  // ----- the new sheet, for the cost and for the food cost page -----
 
-      // update global state
-      dispatch(
-        updateRecipeScalerTotPortions(
-          Number(recipeData.desiredQuantityPortions)
-        )
-      );
+  function getSheet() {
+    const name = recipe.name.trim() || t.noName;
+    return recipeToSheet(recipe, result, {
+      name: t.sheet.name(name, portionsText).slice(0, 80),
+      toTaste: t.sheet.toTaste,
+    });
+  }
 
-      dispatch(updateRecipeScalerIngredients(updatedIngredients));
+  // only when every ingredient has its price
+  function getCost() {
+    if (!isReady || !recipe.ingredients.some(({ price }) => price)) return null;
+    const { totalCost, incomplete } = calculateSheet(getSheet());
+    return incomplete === 0 ? totalCost : null;
+  }
 
-      dispatch(setIsUserSubmittedRecipeScaler(true));
+  // ----- actions -----
 
-      // reset input fields
-      setRecipeData(initialState);
-    },
-    [dispatch, recipeData, initialState]
-  ); // Dependencies array includes dispatch and recipeData
+  const doses = recipe.ingredients.flatMap((item, index) => {
+    const row = result.rows[index];
+    const name = item.name.trim() || t.ingredients.row(index + 1);
+    if (row.status === "toTaste") return { id: item.id, name, dose: unitName("toTaste") };
+    if (row.status !== "ok" || row.scaled === null) return [];
+    return { id: item.id, name, dose: formatScaled(row.scaled, row.base) };
+  });
+
+  function whenReady(action) {
+    if (isReady) return action();
+    toast.error(t.actions.needData);
+    const missing = result.rows.find(({ status }) => status === "missing");
+    if (missing) document.getElementById(`quantity-${missing.id}`).focus();
+  }
+
+  async function handleCopy() {
+    const title = [recipe.name.trim() || t.noName, portionsText].filter(Boolean).join(", ");
+    const list = doses.map(({ name, dose }) => `- ${name}: ${dose}`);
+    try {
+      await navigator.clipboard.writeText([title, ...list].join("\n"));
+      toast.success(t.actions.copied);
+    } catch {
+      toast.error(t.actions.copyError);
+    }
+  }
+
+  async function handlePdf() {
+    try {
+      // the PDF library is heavy: it is downloaded only when needed
+      const { createScalerPdf } = await import("../../features/RecipeScaler/scalerPdf");
+      const { hasUnknownCharacters } = await createScalerPdf(recipe, result);
+      if (hasUnknownCharacters) toast(t.pdf.characters);
+    } catch {
+      toast.error(t.pdf.error);
+    }
+  }
+
+  function handleSave() {
+    const sheet = getSheet();
+    if (!saveSheet(sheet, dispatch).some(({ id }) => id === sheet.id)) {
+      toast.error(t.actions.saveError);
+      return;
+    }
+    // the food cost page opens the most recent sheet: this one
+    navigate("/foodcost");
+    toast.success(t.actions.saved(sheet.name));
+  }
 
   return (
-    <>
-      <FeatureIntro title={t.title}>{t.intro}</FeatureIntro>
+    <div className={styles.page}>
+      <div className={styles.intro}>
+        <h1>{t.title}</h1>
+        <p>{t.intro}</p>
+      </div>
 
-      {recipeScaler.isUserSubmittedRecipeScaler ? (
-        <RecipeScalerResults />
-      ) : (
-        <div className={styles.formContainer}>
-          <form className={styles.recipeForm}>
-            <h2 className={styles.title}>{t.form.title}</h2>
-            <h3 className={styles.titleSecondary}>
-              {t.form.subtitle}
-            </h3>
+      <RecipeStart
+        sheets={sheets}
+        isEmpty={isEmpty}
+        onOpen={handleOpen}
+        onPaste={handlePaste}
+        onExample={() => setRecipe(cleanRecipe(t.example))}
+        onClear={handleClear}
+      />
 
-            <div className={styles.recipeHeader}>
-              <label htmlFor="initialQuantityRecipe">{t.form.initial}</label>
-              <NumberInput
-                id="initialQuantityRecipe"
-                name="initialQuantityPortions"
-                placeholder="4"
-                required
-                value={recipeData.initialQuantityPortions}
-                onChange={handleChange}
-                className={styles.inputNumber}
-              />
-            </div>
-
-            <div className={styles.ingredientsRowWrapper}>
-              {recipeData.ingredients.map((ingredient, index) => (
-                <RecipeIngredientsRow
-                  index={index}
-                  key={index}
-                  ingredient={ingredient}
-                  units={units}
-                  handleIngredientChange={handleIngredientChange}
+      <div className={styles.columns}>
+        <section className={`${styles.section} ${styles.recipe}`}>
+          <h2>{t.recipe.title}</h2>
+          <div className={styles.fields}>
+            <Field
+              id="recipe-name"
+              label={t.recipe.name}
+              render={(props) => (
+                <input
+                  {...props}
+                  type="text"
+                  maxLength={80}
+                  autoComplete="off"
+                  placeholder={t.recipe.namePlaceholder}
+                  value={recipe.name}
+                  onChange={(e) => change({ name: e.target.value })}
                 />
-              ))}
-            </div>
-
-            <div className={styles.recipeFooter}>
-              <div className={styles.footerBtnBox}>
-                <Button type={"add"} htmlType="button" onClick={addIngredient}>
-                  {t.form.add}
-                </Button>
-                <Button type={"delete"} htmlType="button" label={t.form.remove} onClick={removeLastIngredient}>
-                  —
-                </Button>
-              </div>
-              <div className={styles.footerSubmitBtnBox}>
-                <label htmlFor="finalQuantityRecipe">{t.form.desired}</label>
+              )}
+            />
+            <Field
+              id="recipe-portions"
+              label={t.recipe.portions}
+              render={(props) => (
                 <NumberInput
-                  id="finalQuantityRecipe"
-                  name="desiredQuantityPortions"
-                  placeholder="7"
-                  required
-                  value={recipeData.desiredQuantityPortions}
-                  onChange={handleChange}
-                  className={styles.inputNumber}
+                  {...props}
+                  maxLength={6}
+                  placeholder="4"
+                  value={recipe.portions}
+                  onChange={(e) => change({ portions: e.target.value })}
                 />
-              </div>
-              <Button type={"submitLarge"} onClick={handleSubmit}>
-                {t.form.submit}
-              </Button>
-            </div>
-          </form>
+              )}
+            />
+          </div>
+        </section>
 
-          <Disclairmer message={t.disclaimer} />
+        <section className={`${styles.section} ${styles.ingredients}`}>
+          <h2>{t.ingredients.title}</h2>
+          <p className={styles.hint}>{t.ingredients.hint}</p>
+          <ScalerIngredients
+            ingredients={recipe.ingredients}
+            rows={result.rows}
+            onChange={(edit) =>
+              setRecipe((current) => ({
+                ...current,
+                ingredients: edit(current.ingredients),
+              }))
+            }
+          />
+        </section>
+
+        <div className={styles.side}>
+          <div id="target" className={styles.target}>
+            <TargetPanel
+              recipe={recipe}
+              result={result}
+              cost={getCost()}
+              onChange={change}
+            />
+          </div>
+          <div className={styles.actions}>
+            <Button
+              type="submitLarge"
+              htmlType="button"
+              onClick={() => whenReady(() => setIsWeighing(true))}
+            >
+              {t.actions.kitchen}
+            </Button>
+            <Button type="add" htmlType="button" onClick={() => whenReady(handlePdf)}>
+              {t.actions.pdf}
+            </Button>
+            <Button type="add" htmlType="button" onClick={() => whenReady(handleCopy)}>
+              {t.actions.copy}
+            </Button>
+            <Button type="add" htmlType="button" onClick={() => whenReady(handleSave)}>
+              {t.actions.save}
+            </Button>
+            <p>
+              {t.actions.saveHint} {t.actions.draft}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {isReady && (
+        <div className={styles.bar}>
+          <a href="#target">
+            × {formatFactor(result.factor)}
+            {portionsText && <span>{portionsText}</span>}
+          </a>
+          <button type="button" onClick={() => setIsWeighing(true)}>
+            {t.actions.kitchen}
+          </button>
         </div>
       )}
-    </>
+
+      <Disclairmer message={t.disclaimer} />
+
+      {isWeighing && (
+        <KitchenMode
+          title={recipe.name.trim() || t.kitchen.title}
+          subtitle={[portionsText, `× ${formatFactor(result.factor)}`]
+            .filter(Boolean)
+            .join(", ")}
+          items={doses}
+          onClose={() => setIsWeighing(false)}
+        />
+      )}
+    </div>
   );
 }
 

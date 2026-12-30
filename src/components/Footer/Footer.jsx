@@ -18,7 +18,6 @@ function Footer() {
             <li><Link to="/foodcost">{t.nav.foodCost}</Link></li>
             <li><Link to="/tagli-di-carne">{t.nav.meatCuts}</Link></li>
             <li><Link to="/recipescaler">{t.nav.scaler}</Link></li>
-            <li><Link to="/kcalcalculator">{t.nav.kcal}</Link></li>
           </ul>
         </nav>
 

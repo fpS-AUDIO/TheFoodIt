@@ -6,7 +6,7 @@ function findPage(pathname) {
   const path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
   return (
     pages.find((page) => page.path === path) ||
-    // inner pages (e.g. /kcalcalculator/stats) belong to their main page
+    // inner pages belong to their main page
     pages.find((page) => page.path !== "/" && path.startsWith(`${page.path}/`)) || {
       ...(privatePages[path] || privatePages["*"]),
       noindex: true,

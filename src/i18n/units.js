@@ -9,6 +9,7 @@ const names = pick({
     KG: "kg",
     tsp: "cucchiaini",
     tbsp: "cucchiai",
+    toTaste: "q.b.",
   },
 });
 

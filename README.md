@@ -1,6 +1,6 @@
 # TheFoodIt - Kitchen Calculators for Chefs and Cooks
 
-Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This project helps users calculate food costs, daily calorie needs, scale recipes, and more. The code is public to be read, but it is not open source: see [License](#license).
+Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This project helps users calculate food costs, learn the meat cuts, scale recipes, and more. The code is public to be read, but it is not open source: see [License](#license).
 
 ## Table of Contents
 
@@ -15,8 +15,7 @@ Welcome to the repository for TheFoodIt, a set of free kitchen calculators. This
 
 - **Food Cost Calculator:** Calculate the cost of food items and recipes.
 - **Meat Cuts:** Interactive maps of the beef and pork cuts, with common names and a yield test linked to the food cost.
-- **Kcal Calculator:** Determine your daily calorie needs based on personal metrics.
-- **Recipe Scaler:** Easily scale recipes up or down to suit your needs.
+- **Recipe Scaler:** Scale a recipe by portions, by pan or by the ingredient you have. Paste a recipe or open a food cost sheet.
 
 ## Main Technologies Used
 
